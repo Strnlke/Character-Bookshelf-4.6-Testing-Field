@@ -1,0 +1,105 @@
+v4.5.10 fresh browser runs
+## timeline
+PASS loaded application reports v4.5.10
+PASS standard opens by default, list preserved
+PASS opening timeline is read-only, legacy and custom data intact
+PASS graph optional, standard hidden
+PASS graph shows all events including unknown dates
+PASS chronological graph uses actual elapsed years
+PASS sequential graph mode
+PASS graph export valid standalone SVG, includes all records
+PASS legacy dialog fields untouched, precision optional
+PASS hourly opens shared timeline with character lanes collapsed
+PASS hourly has 00:00 through 24:00 and exact point time
+PASS overlapping events get separate lanes
+PASS unspecified time remains available but unplaced
+PASS unscheduled quick list remains collapsed and available
+PASS unplaced event can be edited without scrolling the entire day
+PASS opt-in character lanes show linked event without new records
+PASS collapse returns to shared timeline
+PASS interval changes grid
+PASS zoom changes visual dimensions
+PASS overnight continues next day with exact end
+PASS calendar date navigation isolates date events
+PASS calendar next day
+PASS character filter uses existing links
+PASS hourly full screen fills real viewport
+PASS hourly full screen retains settings and lanes
+PASS hourly canvas viewport grows
+PASS Escape exits actual full screen
+PASS graph full screen fills real viewport
+PASS graph button exits full screen
+PASS event dialog works while expanded
+PASS full screen can exit after event dialog
+PASS hourly export includes overnight, unplaced, shared view
+PASS add from hourly prefills selected story day
+PASS invalid duration rejected without write
+PASS new event saved with exact timing, linked character and color
+PASS reopen loads precision
+PASS editing event updates same record
+PASS undo restores timing through verified existing path
+PASS standard list shows new timed event and original freeform date
+PASS editing legacy event preserves arbitrary fields and does not invent precision
+PASS Character Creator event dialog unchanged, precision hidden and disabled
+PASS Creator add retains linked character and standard fields
+PASS re-enter Timeline resets to standard
+PASS calendar-year mismatch requires deliberate correction
+PASS explicit date supplies blank year
+PASS mobile viewport retains optional hourly navigation and scroll grid
+PASS no data writes from view switching or export
+PASS 500 event graph render-only stress fixture
+500 graph events render ms: 49
+PASS failed tracked timeline write keeps dialog and leaves verified file unchanged
+PASS failed timeline write is retained in existing recovery pending bytes
+PASS retry verifies save and clears pending data
+PASS no browser page errors
+
+## ms
+PASS reader is default and existing annotations / mentions visible
+PASS no draft or marking files created by viewing
+PASS original chapter recognized with word count
+PASS chapter marker is persisted separately
+PASS chapter heading and word counts appear in reader
+PASS green highlight persists exact text offsets
+PASS highlight is visibly registered
+PASS character mention decoration and saved highlight coexist
+PASS second color independent
+PASS color filtering keeps chapter and matching highlight
+PASS read-only imported reference bytes unchanged
+PASS existing passage annotation still saves independently
+PASS extended export defaults to no page breaks
+PASS custom export defaults to no page breaks
+PASS default DOCX contains no forced page breaks
+PASS default PDF keeps short chapters together
+PASS Word export genuine DOCX with heading, shading and page breaks
+PASS TXT export contains explicit highlight notation
+PASS direct PDF preserves visual marking and heading
+PASS new download session resets page breaks to unchecked
+PASS Writing Desk opens independently of reader
+PASS draft word count and unsaved state
+PASS draft verified in separate recoverable JSON
+PASS focus mode opens
+PASS Escape closes focus mode
+PASS draft TXT export exact
+PASS draft Word export includes both lines
+PASS switching to reader verifies unsaved draft first
+PASS reopening loads saved draft
+PASS markings relocate to unique unchanged paragraph and context
+PASS ambiguous highlight stays review-needed rather than guessed
+PASS explicit reattachment persists revised source
+PASS failed marking write preserves last verified record and pending marking
+PASS pending marking included in snapshot
+PASS retry commits pending marking
+PASS DOCX source loads via real importer and parser
+PASS unmatched markings kept across DOCX replacement
+PASS DOCX text can be highlighted
+PASS removing a marking never removes source text
+PASS failed handle lookup retains dirty draft
+PASS recovery snapshot contains unsaved draft before handle lookup
+PASS direct recovery includes new draft without original drive
+PASS continue working loads recovered writing draft
+PASS recovered copy does not pretend excluded reference exists
+PASS normal writer ZIP includes draft and marking sidecars
+PASS external draft conflict refuses overwrite
+PASS mobile writing controls remain available
+PASS no browser page errors

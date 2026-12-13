@@ -1,0 +1,2171 @@
+{
+  "type": "character-bookshelf-qa-novel-bundle",
+  "version": 1,
+  "applicationVersion": "4.5.7",
+  "title": "4.5.7",
+  "description": "Fictional Lantern Bay test novel. Complete multi-file library represented as JSON; restore the companion writer ZIP in Character Bookshelf.",
+  "backup": {
+    "type": "character-bookshelf-writer-backup",
+    "version": 1,
+    "writer": {
+      "name": "4.5.7 QA",
+      "id": "qa457-writer"
+    },
+    "exportedAt": "2026-12-13T12:00:00.000Z",
+    "files": 27
+  },
+  "files": {
+    "4.5.7/characters/character-01.json": {
+      "encoding": "utf-8",
+      "data": {
+        "schema": 1,
+        "id": "qa457-c00",
+        "name": "Mara Vale",
+        "createdAt": "2026-12-13T12:00:00.000Z",
+        "updatedAt": "2026-12-13T12:00:00.000Z",
+        "portraitFile": "portrait-0.png",
+        "basic": {
+          "fullName": "Mara Vale",
+          "age": "42",
+          "yearBorn": "1984",
+          "yearDied": "",
+          "aliases": "Mara",
+          "occupation": "Harbor engineer",
+          "appearance": "Dark raincoat, weathered boots",
+          "notes": "Fictional QA character; all details may be edited."
+        },
+        "developmentPrompts": 2,
+        "tags": [
+          "Family",
+          "Harbor"
+        ],
+        "personality": {
+          "traits": "Methodical, guarded",
+          "fears": "Being blamed for another failure",
+          "lie": "Only I can fix things",
+          "truth": "Trust makes repair possible",
+          "want": "Restore the lighthouse",
+          "need": "Share responsibility",
+          "notes": "Motivation changes as the storm approaches."
+        },
+        "background": {
+          "history": "Mara Vale has a long connection to Lantern Bay. Her father vanished during a storm.",
+          "experiences": "The island festival and the old lighthouse are recurring memories.",
+          "formativeExperience": "Her father vanished during a storm",
+          "startingCircumstances": "Returns to the island after twelve years",
+          "notes": "Check continuity against the historical timeline."
+        },
+        "relationships": {
+          "links": [
+            {
+              "id": "qa457-c01",
+              "type": "partner",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c02",
+              "type": "parent",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c03",
+              "type": "parent",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c04",
+              "type": "child",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c05",
+              "type": "child",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c06",
+              "type": "friend",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c08",
+              "type": "rival",
+              "notes": "Lantern Bay connection."
+            }
+          ],
+          "notes": "See linked profiles and the Character Tree."
+        },
+        "story": {
+          "role": "Protagonist",
+          "timeline": "Before the festival and the storm, 2026.",
+          "events": "The missing log, the storm warning, and the restored beacon.",
+          "arcType": "Positive change",
+          "notes": "Test profile search, revision comparison and exports."
+        },
+        "freeform": {
+          "notes": "Disposable test data. Try editing this field, saving, and using Undo."
+        }
+      }
+    },
+    "4.5.7/characters/character-02.json": {
+      "encoding": "utf-8",
+      "data": {
+        "schema": 1,
+        "id": "qa457-c01",
+        "name": "Elias Vale",
+        "createdAt": "2026-12-13T12:00:00.000Z",
+        "updatedAt": "2026-12-13T12:00:00.000Z",
+        "portraitFile": "portrait-1.png",
+        "basic": {
+          "fullName": "Elias Vale",
+          "age": "44",
+          "yearBorn": "1982",
+          "yearDied": "",
+          "aliases": "Eli",
+          "occupation": "Ferry captain",
+          "appearance": "Blue wool jacket, silver watch",
+          "notes": "Fictional QA character; all details may be edited."
+        },
+        "developmentPrompts": 2,
+        "tags": [
+          "Family",
+          "Harbor"
+        ],
+        "personality": {
+          "traits": "Patient, resourceful",
+          "fears": "Losing his family",
+          "lie": "Silence keeps everyone safe",
+          "truth": "Truth can protect people",
+          "want": "Keep the ferry running",
+          "need": "Speak honestly",
+          "notes": "Motivation changes as the storm approaches."
+        },
+        "background": {
+          "history": "Elias Vale has a long connection to Lantern Bay. A childhood evacuation.",
+          "experiences": "The island festival and the old lighthouse are recurring memories.",
+          "formativeExperience": "A childhood evacuation",
+          "startingCircumstances": "Preparing the morning crossing",
+          "notes": "Check continuity against the historical timeline."
+        },
+        "relationships": {
+          "links": [
+            {
+              "id": "qa457-c00",
+              "type": "partner",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c02",
+              "type": "parent",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c03",
+              "type": "parent",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c08",
+              "type": "ally",
+              "notes": "Lantern Bay connection."
+            }
+          ],
+          "notes": "See linked profiles and the Character Tree."
+        },
+        "story": {
+          "role": "Co-protagonist",
+          "timeline": "Before the festival and the storm, 2026.",
+          "events": "The missing log, the storm warning, and the restored beacon.",
+          "arcType": "Positive change",
+          "notes": "Test profile search, revision comparison and exports."
+        },
+        "freeform": {
+          "notes": "Disposable test data. Try editing this field, saving, and using Undo."
+        }
+      }
+    },
+    "4.5.7/characters/character-03.json": {
+      "encoding": "utf-8",
+      "data": {
+        "schema": 1,
+        "id": "qa457-c02",
+        "name": "Nora Vale",
+        "createdAt": "2026-12-13T12:00:00.000Z",
+        "updatedAt": "2026-12-13T12:00:00.000Z",
+        "portraitFile": "portrait-2.png",
+        "basic": {
+          "fullName": "Nora Vale",
+          "age": "18",
+          "yearBorn": "2008",
+          "yearDied": "",
+          "aliases": "Nora",
+          "occupation": "Student",
+          "appearance": "Green scarf, notebook",
+          "notes": "Fictional QA character; all details may be edited."
+        },
+        "developmentPrompts": 2,
+        "tags": [
+          "Family",
+          "Harbor"
+        ],
+        "personality": {
+          "traits": "Curious, brave",
+          "fears": "Being ignored",
+          "lie": "Adults never listen",
+          "truth": "Evidence matters more than age",
+          "want": "Find the missing log",
+          "need": "Ask for help",
+          "notes": "Motivation changes as the storm approaches."
+        },
+        "background": {
+          "history": "Nora Vale has a long connection to Lantern Bay. Found a tide chart in the attic.",
+          "experiences": "The island festival and the old lighthouse are recurring memories.",
+          "formativeExperience": "Found a tide chart in the attic",
+          "startingCircumstances": "Visiting for the winter festival",
+          "notes": "Check continuity against the historical timeline."
+        },
+        "relationships": {
+          "links": [
+            {
+              "id": "qa457-c00",
+              "type": "child",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c01",
+              "type": "child",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c03",
+              "type": "sibling",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c07",
+              "type": "student",
+              "notes": "Lantern Bay connection."
+            }
+          ],
+          "notes": "See linked profiles and the Character Tree."
+        },
+        "story": {
+          "role": "Supporting",
+          "timeline": "Before the festival and the storm, 2026.",
+          "events": "The missing log, the storm warning, and the restored beacon.",
+          "arcType": "Supporting arc",
+          "notes": "Test profile search, revision comparison and exports."
+        },
+        "freeform": {
+          "notes": "Disposable test data. Try editing this field, saving, and using Undo."
+        }
+      }
+    },
+    "4.5.7/characters/character-04.json": {
+      "encoding": "utf-8",
+      "data": {
+        "schema": 1,
+        "id": "qa457-c03",
+        "name": "Finn Vale",
+        "createdAt": "2026-12-13T12:00:00.000Z",
+        "updatedAt": "2026-12-13T12:00:00.000Z",
+        "portraitFile": null,
+        "basic": {
+          "fullName": "Finn Vale",
+          "age": "15",
+          "yearBorn": "2011",
+          "yearDied": "",
+          "aliases": "Finn",
+          "occupation": "Student",
+          "appearance": "Dark raincoat, weathered boots",
+          "notes": "Fictional QA character; all details may be edited."
+        },
+        "developmentPrompts": 2,
+        "tags": [
+          "Family",
+          "Harbor"
+        ],
+        "personality": {
+          "traits": "Playful, observant",
+          "fears": "Deep water",
+          "lie": "Courage means no fear",
+          "truth": "Courage can coexist with fear",
+          "want": "Help his sister",
+          "need": "Know his limits",
+          "notes": "Motivation changes as the storm approaches."
+        },
+        "background": {
+          "history": "Finn Vale has a long connection to Lantern Bay. A ferry delay as a child.",
+          "experiences": "The island festival and the old lighthouse are recurring memories.",
+          "formativeExperience": "A ferry delay as a child",
+          "startingCircumstances": "Collecting shells at the quay",
+          "notes": "Check continuity against the historical timeline."
+        },
+        "relationships": {
+          "links": [
+            {
+              "id": "qa457-c00",
+              "type": "child",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c01",
+              "type": "child",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c02",
+              "type": "sibling",
+              "notes": "Lantern Bay connection."
+            }
+          ],
+          "notes": "See linked profiles and the Character Tree."
+        },
+        "story": {
+          "role": "Supporting",
+          "timeline": "Before the festival and the storm, 2026.",
+          "events": "The missing log, the storm warning, and the restored beacon.",
+          "arcType": "Supporting arc",
+          "notes": "Test profile search, revision comparison and exports."
+        },
+        "freeform": {
+          "notes": "Disposable test data. Try editing this field, saving, and using Undo."
+        }
+      }
+    },
+    "4.5.7/characters/character-05.json": {
+      "encoding": "utf-8",
+      "data": {
+        "schema": 1,
+        "id": "qa457-c04",
+        "name": "Silas Vale",
+        "createdAt": "2026-12-13T12:00:00.000Z",
+        "updatedAt": "2026-12-13T12:00:00.000Z",
+        "portraitFile": null,
+        "basic": {
+          "fullName": "Silas Vale",
+          "age": "59",
+          "yearBorn": "1955",
+          "yearDied": "2014",
+          "aliases": "Silas",
+          "occupation": "Former lighthouse keeper",
+          "appearance": "Blue wool jacket, silver watch",
+          "notes": "Fictional QA character; all details may be edited."
+        },
+        "developmentPrompts": 2,
+        "tags": [
+          "Family",
+          "Harbor"
+        ],
+        "personality": {
+          "traits": "Diligent, secretive",
+          "fears": "A failed rescue",
+          "lie": "Keeping records alone is enough",
+          "truth": "Knowledge must be shared",
+          "want": "Protect the harbor",
+          "need": "Trust his successor",
+          "notes": "Motivation changes as the storm approaches."
+        },
+        "background": {
+          "history": "Silas Vale has a long connection to Lantern Bay. The 1998 storm.",
+          "experiences": "The island festival and the old lighthouse are recurring memories.",
+          "formativeExperience": "The 1998 storm",
+          "startingCircumstances": "Appears in old logs",
+          "notes": "Check continuity against the historical timeline."
+        },
+        "relationships": {
+          "links": [
+            {
+              "id": "qa457-c05",
+              "type": "partner",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c00",
+              "type": "parent",
+              "notes": "Lantern Bay connection."
+            }
+          ],
+          "notes": "See linked profiles and the Character Tree."
+        },
+        "story": {
+          "role": "Historical figure",
+          "timeline": "Before the festival and the storm, 2026.",
+          "events": "The missing log, the storm warning, and the restored beacon.",
+          "arcType": "Supporting arc",
+          "notes": "Test profile search, revision comparison and exports."
+        },
+        "freeform": {
+          "notes": "Disposable test data. Try editing this field, saving, and using Undo."
+        }
+      }
+    },
+    "4.5.7/characters/character-06.json": {
+      "encoding": "utf-8",
+      "data": {
+        "schema": 1,
+        "id": "qa457-c05",
+        "name": "Inez Vale",
+        "createdAt": "2026-12-13T12:00:00.000Z",
+        "updatedAt": "2026-12-13T12:00:00.000Z",
+        "portraitFile": null,
+        "basic": {
+          "fullName": "Inez Vale",
+          "age": "68",
+          "yearBorn": "1958",
+          "yearDied": "",
+          "aliases": "Inez",
+          "occupation": "Retired teacher",
+          "appearance": "Green scarf, notebook",
+          "notes": "Fictional QA character; all details may be edited."
+        },
+        "developmentPrompts": 2,
+        "tags": [
+          "Family",
+          "Harbor"
+        ],
+        "personality": {
+          "traits": "Warm, direct",
+          "fears": "Family estrangement",
+          "lie": "Avoiding conflict preserves peace",
+          "truth": "Honest conflict can heal",
+          "want": "Reunite the family",
+          "need": "Speak about the past",
+          "notes": "Motivation changes as the storm approaches."
+        },
+        "background": {
+          "history": "Inez Vale has a long connection to Lantern Bay. Losing Silas.",
+          "experiences": "The island festival and the old lighthouse are recurring memories.",
+          "formativeExperience": "Losing Silas",
+          "startingCircumstances": "Organizing the festival",
+          "notes": "Check continuity against the historical timeline."
+        },
+        "relationships": {
+          "links": [
+            {
+              "id": "qa457-c04",
+              "type": "partner",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c00",
+              "type": "parent",
+              "notes": "Lantern Bay connection."
+            }
+          ],
+          "notes": "See linked profiles and the Character Tree."
+        },
+        "story": {
+          "role": "Supporting",
+          "timeline": "Before the festival and the storm, 2026.",
+          "events": "The missing log, the storm warning, and the restored beacon.",
+          "arcType": "Supporting arc",
+          "notes": "Test profile search, revision comparison and exports."
+        },
+        "freeform": {
+          "notes": "Disposable test data. Try editing this field, saving, and using Undo."
+        }
+      }
+    },
+    "4.5.7/characters/character-07.json": {
+      "encoding": "utf-8",
+      "data": {
+        "schema": 1,
+        "id": "qa457-c06",
+        "name": "Theo Mercer",
+        "createdAt": "2026-12-13T12:00:00.000Z",
+        "updatedAt": "2026-12-13T12:00:00.000Z",
+        "portraitFile": null,
+        "basic": {
+          "fullName": "Theo Mercer",
+          "age": "46",
+          "yearBorn": "1980",
+          "yearDied": "",
+          "aliases": "Theo",
+          "occupation": "Radio technician",
+          "appearance": "Dark raincoat, weathered boots",
+          "notes": "Fictional QA character; all details may be edited."
+        },
+        "developmentPrompts": 2,
+        "tags": [
+          "Harbor",
+          "Allies"
+        ],
+        "personality": {
+          "traits": "Inventive, dry humor",
+          "fears": "Equipment failure",
+          "lie": "Machines are predictable",
+          "truth": "People can be dependable too",
+          "want": "Repair the transmitter",
+          "need": "Accept help",
+          "notes": "Motivation changes as the storm approaches."
+        },
+        "background": {
+          "history": "Theo Mercer has a long connection to Lantern Bay. Built a radio as a child.",
+          "experiences": "The island festival and the old lighthouse are recurring memories.",
+          "formativeExperience": "Built a radio as a child",
+          "startingCircumstances": "Testing the emergency channel",
+          "notes": "Check continuity against the historical timeline."
+        },
+        "relationships": {
+          "links": [
+            {
+              "id": "qa457-c07",
+              "type": "sibling",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c00",
+              "type": "friend",
+              "notes": "Lantern Bay connection."
+            }
+          ],
+          "notes": "See linked profiles and the Character Tree."
+        },
+        "story": {
+          "role": "Ally",
+          "timeline": "Before the festival and the storm, 2026.",
+          "events": "The missing log, the storm warning, and the restored beacon.",
+          "arcType": "Supporting arc",
+          "notes": "Test profile search, revision comparison and exports."
+        },
+        "freeform": {
+          "notes": "Disposable test data. Try editing this field, saving, and using Undo."
+        }
+      }
+    },
+    "4.5.7/characters/character-08.json": {
+      "encoding": "utf-8",
+      "data": {
+        "schema": 1,
+        "id": "qa457-c07",
+        "name": "Ada Mercer",
+        "createdAt": "2026-12-13T12:00:00.000Z",
+        "updatedAt": "2026-12-13T12:00:00.000Z",
+        "portraitFile": null,
+        "basic": {
+          "fullName": "Ada Mercer",
+          "age": "41",
+          "yearBorn": "1985",
+          "yearDied": "",
+          "aliases": "Ada",
+          "occupation": "Archivist",
+          "appearance": "Blue wool jacket, silver watch",
+          "notes": "Fictional QA character; all details may be edited."
+        },
+        "developmentPrompts": 2,
+        "tags": [
+          "Harbor",
+          "Allies"
+        ],
+        "personality": {
+          "traits": "Precise, empathetic",
+          "fears": "Losing historical records",
+          "lie": "Facts speak for themselves",
+          "truth": "Context gives facts meaning",
+          "want": "Recover the logbook",
+          "need": "Tell its story",
+          "notes": "Motivation changes as the storm approaches."
+        },
+        "background": {
+          "history": "Ada Mercer has a long connection to Lantern Bay. A flood destroyed the old archive.",
+          "experiences": "The island festival and the old lighthouse are recurring memories.",
+          "formativeExperience": "A flood destroyed the old archive",
+          "startingCircumstances": "Cataloguing harbor records",
+          "notes": "Check continuity against the historical timeline."
+        },
+        "relationships": {
+          "links": [
+            {
+              "id": "qa457-c06",
+              "type": "sibling",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c02",
+              "type": "mentor",
+              "notes": "Lantern Bay connection."
+            }
+          ],
+          "notes": "See linked profiles and the Character Tree."
+        },
+        "story": {
+          "role": "Ally",
+          "timeline": "Before the festival and the storm, 2026.",
+          "events": "The missing log, the storm warning, and the restored beacon.",
+          "arcType": "Supporting arc",
+          "notes": "Test profile search, revision comparison and exports."
+        },
+        "freeform": {
+          "notes": "Disposable test data. Try editing this field, saving, and using Undo."
+        }
+      }
+    },
+    "4.5.7/characters/character-09.json": {
+      "encoding": "utf-8",
+      "data": {
+        "schema": 1,
+        "id": "qa457-c08",
+        "name": "Jun Park",
+        "createdAt": "2026-12-13T12:00:00.000Z",
+        "updatedAt": "2026-12-13T12:00:00.000Z",
+        "portraitFile": null,
+        "basic": {
+          "fullName": "Jun Park",
+          "age": "36",
+          "yearBorn": "1990",
+          "yearDied": "",
+          "aliases": "Jun",
+          "occupation": "Harbor master",
+          "appearance": "Green scarf, notebook",
+          "notes": "Fictional QA character; all details may be edited."
+        },
+        "developmentPrompts": 2,
+        "tags": [
+          "Harbor",
+          "Allies"
+        ],
+        "personality": {
+          "traits": "Practical, stubborn",
+          "fears": "A preventable accident",
+          "lie": "Rules solve every problem",
+          "truth": "Judgment also matters",
+          "want": "Keep the harbor open",
+          "need": "Listen to Mara",
+          "notes": "Motivation changes as the storm approaches."
+        },
+        "background": {
+          "history": "Jun Park has a long connection to Lantern Bay. An earlier grounding.",
+          "experiences": "The island festival and the old lighthouse are recurring memories.",
+          "formativeExperience": "An earlier grounding",
+          "startingCircumstances": "Monitoring the weather",
+          "notes": "Check continuity against the historical timeline."
+        },
+        "relationships": {
+          "links": [
+            {
+              "id": "qa457-c00",
+              "type": "rival",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c09",
+              "type": "coworker",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c01",
+              "type": "ally",
+              "notes": "Lantern Bay connection."
+            }
+          ],
+          "notes": "See linked profiles and the Character Tree."
+        },
+        "story": {
+          "role": "Rival / ally",
+          "timeline": "Before the festival and the storm, 2026.",
+          "events": "The missing log, the storm warning, and the restored beacon.",
+          "arcType": "Positive change",
+          "notes": "Test profile search, revision comparison and exports."
+        },
+        "freeform": {
+          "notes": "Disposable test data. Try editing this field, saving, and using Undo."
+        }
+      }
+    },
+    "4.5.7/characters/character-10.json": {
+      "encoding": "utf-8",
+      "data": {
+        "schema": 1,
+        "id": "qa457-c09",
+        "name": "Rowan Alexandria Bellweather",
+        "createdAt": "2026-12-13T12:00:00.000Z",
+        "updatedAt": "2026-12-13T12:00:00.000Z",
+        "portraitFile": null,
+        "basic": {
+          "fullName": "Rowan Alexandria Bellweather",
+          "age": "49",
+          "yearBorn": "1977",
+          "yearDied": "",
+          "aliases": "Rowan",
+          "occupation": "Weather observer",
+          "appearance": "Dark raincoat, weathered boots",
+          "notes": "Fictional QA character; all details may be edited."
+        },
+        "developmentPrompts": 2,
+        "tags": [
+          "Harbor",
+          "Allies"
+        ],
+        "personality": {
+          "traits": "Patient, analytical",
+          "fears": "A missed warning",
+          "lie": "One forecast is enough",
+          "truth": "Uncertainty must be communicated",
+          "want": "Warn the town",
+          "need": "Explain uncertainty",
+          "notes": "Motivation changes as the storm approaches."
+        },
+        "background": {
+          "history": "Rowan Alexandria Bellweather has a long connection to Lantern Bay. A surprise squall.",
+          "experiences": "The island festival and the old lighthouse are recurring memories.",
+          "formativeExperience": "A surprise squall",
+          "startingCircumstances": "Tracking a storm front",
+          "notes": "Check continuity against the historical timeline."
+        },
+        "relationships": {
+          "links": [
+            {
+              "id": "qa457-c08",
+              "type": "coworker",
+              "notes": "Lantern Bay connection."
+            }
+          ],
+          "notes": "See linked profiles and the Character Tree."
+        },
+        "story": {
+          "role": "Supporting",
+          "timeline": "Before the festival and the storm, 2026.",
+          "events": "The missing log, the storm warning, and the restored beacon.",
+          "arcType": "Supporting arc",
+          "notes": "Test profile search, revision comparison and exports."
+        },
+        "freeform": {
+          "notes": "Disposable test data. Try editing this field, saving, and using Undo."
+        }
+      }
+    },
+    "4.5.7/revisions/qa457-c00/2026-12-12T12-00-00-000Z-qa.json": {
+      "encoding": "utf-8",
+      "data": {
+        "schema": 1,
+        "id": "qa457-c00",
+        "name": "Mara Vale",
+        "createdAt": "2026-12-13T12:00:00.000Z",
+        "updatedAt": "2026-12-12T12:00:00.000Z",
+        "portraitFile": null,
+        "basic": {
+          "fullName": "Mara Vale",
+          "age": "41",
+          "yearBorn": "1984",
+          "yearDied": "",
+          "aliases": "Mara",
+          "occupation": "Harbor engineer",
+          "appearance": "Dark raincoat, weathered boots",
+          "notes": "Fictional QA character; all details may be edited."
+        },
+        "developmentPrompts": 2,
+        "tags": [
+          "Family",
+          "Harbor"
+        ],
+        "personality": {
+          "traits": "Methodical, guarded",
+          "fears": "Being blamed for another failure",
+          "lie": "Only I can fix things",
+          "truth": "Trust makes repair possible",
+          "want": "Sell the family house",
+          "need": "Share responsibility",
+          "notes": "Motivation changes as the storm approaches."
+        },
+        "background": {
+          "history": "Mara Vale has a long connection to Lantern Bay. Her father vanished during a storm.",
+          "experiences": "The island festival and the old lighthouse are recurring memories.",
+          "formativeExperience": "Her father vanished during a storm",
+          "startingCircumstances": "Returns to the island after twelve years",
+          "notes": "Check continuity against the historical timeline."
+        },
+        "relationships": {
+          "links": [
+            {
+              "id": "qa457-c01",
+              "type": "partner",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c02",
+              "type": "parent",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c03",
+              "type": "parent",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c04",
+              "type": "child",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c05",
+              "type": "child",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c06",
+              "type": "friend",
+              "notes": "Lantern Bay connection."
+            },
+            {
+              "id": "qa457-c08",
+              "type": "rival",
+              "notes": "Lantern Bay connection."
+            }
+          ],
+          "notes": "See linked profiles and the Character Tree."
+        },
+        "story": {
+          "role": "Protagonist",
+          "timeline": "Before the festival and the storm, 2026.",
+          "events": "The missing log, the storm warning, and the restored beacon.",
+          "arcType": "Positive change",
+          "notes": "Test profile search, revision comparison and exports."
+        },
+        "freeform": {
+          "notes": "Disposable test data. Try editing this field, saving, and using Undo."
+        }
+      }
+    },
+    "4.5.7/character-tree.json": {
+      "encoding": "utf-8",
+      "data": {
+        "type": "character-bookshelf-tree",
+        "version": 1,
+        "positions": {
+          "qa457-c00": {
+            "x": 410,
+            "y": 370
+          },
+          "qa457-c01": {
+            "x": 680,
+            "y": 370
+          },
+          "qa457-c02": {
+            "x": 410,
+            "y": 580
+          },
+          "qa457-c03": {
+            "x": 680,
+            "y": 580
+          },
+          "qa457-c04": {
+            "x": 410,
+            "y": 130
+          },
+          "qa457-c05": {
+            "x": 680,
+            "y": 130
+          },
+          "qa457-c06": {
+            "x": 1030,
+            "y": 260
+          },
+          "qa457-c07": {
+            "x": 1300,
+            "y": 260
+          },
+          "qa457-c08": {
+            "x": 1030,
+            "y": 620
+          },
+          "qa457-c09": {
+            "x": 1300,
+            "y": 620
+          }
+        },
+        "groups": [
+          {
+            "id": "g-family",
+            "name": "Mara & Elias",
+            "members": [
+              "qa457-c00",
+              "qa457-c01",
+              "qa457-c02",
+              "qa457-c03"
+            ],
+            "color": "#7397ba",
+            "collapsed": false
+          },
+          {
+            "id": "g-elders",
+            "name": "Silas & Inez",
+            "members": [
+              "qa457-c04",
+              "qa457-c05"
+            ],
+            "color": "#bd9964",
+            "collapsed": true
+          },
+          {
+            "id": "g-mercer",
+            "name": "Theo & Ada",
+            "members": [
+              "qa457-c06",
+              "qa457-c07"
+            ],
+            "color": "#79a38e",
+            "collapsed": false
+          }
+        ]
+      }
+    },
+    "4.5.7/manuscript-reference.txt": {
+      "encoding": "utf-8",
+      "data": "Chapter One — The Missing Log\nMara Vale stepped off the ferry as the last of the morning mist lifted from Lantern Bay. The lighthouse stood on the far headland, its glass reflecting a thin line of sun. She had not seen it in twelve years, but the iron steps and the crooked railing were exactly as she remembered.\nElias Vale was waiting by the ticket office. \"You picked a fine day to come home,\" Eli said, pointing at the clouds above the western channel. Mara knew that tone. It meant he had something to tell her and did not know how to begin.\nNora Vale and Finn Vale ran ahead to the quay. Nora carried a notebook full of copied tide tables. Finn held a shell to his ear and claimed it was telling him what the weather would do. Their grandmother Inez Vale called them inside before the wind grew stronger.\nInside the keeper’s house, Ada Mercer opened a wooden drawer. Silas Vale had left a lighthouse log, but the last page was missing. The page described the manual reset that kept the old beacon working during power failures. Mara remembered watching her father perform the reset, but she had never written it down.\nTheo Mercer arrived with a radio under one arm. He reported that the emergency transmitter was unreliable. Jun Park wanted the festival ferry to leave before noon, and Rowan Alexandria Bellweather had just sent a warning about an unexpectedly fast storm.\nMara unfolded the map of the island. The road to the headland ran beside the marsh, where high water could close it in minutes. She could take the inland path, but the bridge had not been inspected since spring. She asked Elias to delay the ferry until she understood the risk.\nElias looked at the ticket office clock. He had promised the passengers an easy crossing. He started to object, then saw Nora watching him. \"All right,\" he said. \"We will wait for your report.\"\nChapter Two — Rising Water\nAt ten thirty, Rowan called the harbor office. The storm had changed direction. Jun shut the outer gate and directed the last visitors to the community hall. Theo checked the transmitter, while Ada and Nora searched through the archive for a duplicate of Silas’s log.\nMara and Elias reached the headland just before the rain. The lighthouse door opened reluctantly, and the old stairwell smelled of damp paint. Inside, the rotating assembly stood motionless. The electrical panel was dry, but the backup relay was stuck.\nNora found a folded sheet in the archive, tucked into a drawing of the lighthouse lens. She recognized the handwriting from her grandmother’s letters. Ada read the instructions aloud over Theo’s radio: use the brass lever beneath the panel, then turn the timing wheel one quarter turn.\nMara reached for the lever. Her first attempt failed. She stopped, took a breath, and asked Elias to hold the light while she checked the mechanism. Together they freed the relay. A soft mechanical click echoed up the stairwell.\nMeanwhile, Finn helped Inez distribute blankets at the community hall. Jun closed the marsh road before the water reached the first house. Rowan sent another forecast, this time with a range of possible arrival times rather than a single estimate.\nThe beam turned once, hesitated, then swept out across the harbor. Theo heard the confirmation over the radio and relayed it to the ferry crews. Mara smiled despite herself. It was not the victory of one person. Everyone had carried part of the work.\nChapter Three — The Beacon\nBy evening, the storm had passed. Ada brought the recovered instructions to the lighthouse and placed a copy in the new maintenance binder. Jun thanked Mara for insisting on the delay. He suggested a shared emergency drill before the next festival.\nElias walked with Mara to the quay. The ferry lights shimmered across the water. He admitted that he had been afraid to speak about Silas’s last winter, afraid that the truth might drive the family farther apart. Mara told him that the silence had done more harm than the truth could.\nNora added a final entry to her notebook. Finn held the shell to his ear again. \"It says we can go home,\" he announced. Inez laughed and took his hand.\nThe lighthouse continued to turn, a steady light over the dark water. Mara decided she would stay long enough to teach the next keeper everything she knew. This time, the instructions would belong to everyone.\n"
+    },
+    "4.5.7/novel.json": {
+      "encoding": "utf-8",
+      "data": {
+        "type": "character-archive-novel",
+        "id": "qa457-novel",
+        "name": "4.5.7",
+        "folder": "4.5.7",
+        "createdAt": "2026-12-13T12:00:00.000Z",
+        "manuscriptFile": "manuscript-reference.txt",
+        "manuscriptOriginalName": "Lantern Bay - QA manuscript.txt",
+        "manuscriptChecksum": "993c60e73582763a787013eb371255148dca87b7cecea056cd470cb562770d74",
+        "manuscriptImportedAt": "2026-12-13T12:00:00.000Z",
+        "coverFile": "cover.png"
+      }
+    },
+    "4.5.7/manuscript-markings.json": {
+      "encoding": "utf-8",
+      "data": {
+        "type": "character-bookshelf-manuscript-markings",
+        "version": 1,
+        "items": [
+          {
+            "id": "chapter-extra",
+            "kind": "chapter",
+            "title": "Interlude — The Search",
+            "anchor": {
+              "source": "993c60e73582763a787013eb371255148dca87b7cecea056cd470cb562770d74",
+              "paragraph": 5,
+              "paragraphText": "Theo Mercer arrived with a radio under one arm. He reported that the emergency transmitter was unreliable. Jun Park wanted the festival ferry to leave before noon, and Rowan Alexandria Bellweather had just sent a warning about an unexpectedly fast storm.",
+              "previous": " failures. Mara remembered watching her father perform the reset, but she had never written it down.",
+              "next": "Mara unfolded the map of the island. The road to the headland ran beside the marsh, where high water",
+              "start": 0,
+              "end": 0
+            }
+          },
+          {
+            "id": "hl-1",
+            "kind": "highlight",
+            "color": "yellow",
+            "note": "QA highlight: check color and export.",
+            "anchor": {
+              "source": "993c60e73582763a787013eb371255148dca87b7cecea056cd470cb562770d74",
+              "paragraph": 1,
+              "paragraphText": "Mara Vale stepped off the ferry as the last of the morning mist lifted from Lantern Bay. The lighthouse stood on the far headland, its glass reflecting a thin line of sun. She had not seen it in twelve years, but the iron steps and the crooked railing were exactly as she remembered.",
+              "previous": "Chapter One — The Missing Log",
+              "next": "Elias Vale was waiting by the ticket office. \"You picked a fine day to come home,\" Eli said, pointin",
+              "start": 93,
+              "end": 103
+            }
+          },
+          {
+            "id": "hl-4",
+            "kind": "highlight",
+            "color": "pink",
+            "note": "QA highlight: check color and export.",
+            "anchor": {
+              "source": "993c60e73582763a787013eb371255148dca87b7cecea056cd470cb562770d74",
+              "paragraph": 4,
+              "paragraphText": "Inside the keeper’s house, Ada Mercer opened a wooden drawer. Silas Vale had left a lighthouse log, but the last page was missing. The page described the manual reset that kept the old beacon working during power failures. Mara remembered watching her father perform the reset, but she had never written it down.",
+              "previous": " the weather would do. Their grandmother Inez Vale called them inside before the wind grew stronger.",
+              "next": "Theo Mercer arrived with a radio under one arm. He reported that the emergency transmitter was unrel",
+              "start": 108,
+              "end": 129
+            }
+          },
+          {
+            "id": "hl-10",
+            "kind": "highlight",
+            "color": "green",
+            "note": "QA highlight: check color and export.",
+            "anchor": {
+              "source": "993c60e73582763a787013eb371255148dca87b7cecea056cd470cb562770d74",
+              "paragraph": 10,
+              "paragraphText": "Mara and Elias reached the headland just before the rain. The lighthouse door opened reluctantly, and the old stairwell smelled of damp paint. Inside, the rotating assembly stood motionless. The electrical panel was dry, but the backup relay was stuck.",
+              "previous": "ked the transmitter, while Ada and Nora searched through the archive for a duplicate of Silas’s log.",
+              "next": "Nora found a folded sheet in the archive, tucked into a drawing of the lighthouse lens. She recogniz",
+              "start": 0,
+              "end": 4
+            }
+          },
+          {
+            "id": "hl-13",
+            "kind": "highlight",
+            "color": "blue",
+            "note": "QA highlight: check color and export.",
+            "anchor": {
+              "source": "993c60e73582763a787013eb371255148dca87b7cecea056cd470cb562770d74",
+              "paragraph": 13,
+              "paragraphText": "Meanwhile, Finn helped Inez distribute blankets at the community hall. Jun closed the marsh road before the water reached the first house. Rowan sent another forecast, this time with a range of possible arrival times rather than a single estimate.",
+              "previous": "ecked the mechanism. Together they freed the relay. A soft mechanical click echoed up the stairwell.",
+              "next": "The beam turned once, hesitated, then swept out across the harbor. Theo heard the confirmation over ",
+              "start": 0,
+              "end": 10
+            }
+          }
+        ],
+        "additions": [
+          {
+            "id": "add-1",
+            "text": "Nora glanced at Ada Mercer. The copied page had a small ink stain, but the instructions were still legible. Ada placed the sheet in a protective sleeve before reading it again.",
+            "anchor": {
+              "source": "993c60e73582763a787013eb371255148dca87b7cecea056cd470cb562770d74",
+              "paragraph": 11,
+              "paragraphText": "Nora found a folded sheet in the archive, tucked into a drawing of the lighthouse lens. She recognized the handwriting from her grandmother’s letters. Ada read the instructions aloud over Theo’s radio: use the brass lever beneath the panel, then turn the timing wheel one quarter turn.",
+              "previous": "he rotating assembly stood motionless. The electrical panel was dry, but the backup relay was stuck.",
+              "next": "Mara reached for the lever. Her first attempt failed. She stopped, took a breath, and asked Elias to",
+              "start": 0,
+              "end": 0
+            },
+            "side": "before",
+            "title": null
+          },
+          {
+            "id": "add-2",
+            "text": "At dawn the next day, Theo Mercer and Jun Park tested the radio together. Mara Vale recorded the result in the new binder. The lighthouse was ready for another season.",
+            "anchor": {
+              "source": "993c60e73582763a787013eb371255148dca87b7cecea056cd470cb562770d74",
+              "paragraph": 18,
+              "paragraphText": "Nora added a final entry to her notebook. Finn held the shell to his ear again. \"It says we can go home,\" he announced. Inez laughed and took his hand.",
+              "previous": "ve the family farther apart. Mara told him that the silence had done more harm than the truth could.",
+              "next": "The lighthouse continued to turn, a steady light over the dark water. Mara decided she would stay lo",
+              "start": 0,
+              "end": 0
+            },
+            "side": "after",
+            "title": "Epilogue — A Shared Light"
+          }
+        ],
+        "additionUndo": {
+          "index": 0,
+          "item": {
+            "id": "add-1",
+            "text": "Nora showed Ada the ink-stained page.",
+            "anchor": {
+              "source": "993c60e73582763a787013eb371255148dca87b7cecea056cd470cb562770d74",
+              "paragraph": 11,
+              "paragraphText": "Nora found a folded sheet in the archive, tucked into a drawing of the lighthouse lens. She recognized the handwriting from her grandmother’s letters. Ada read the instructions aloud over Theo’s radio: use the brass lever beneath the panel, then turn the timing wheel one quarter turn.",
+              "previous": "he rotating assembly stood motionless. The electrical panel was dry, but the backup relay was stuck.",
+              "next": "Mara reached for the lever. Her first attempt failed. She stopped, took a breath, and asked Elias to",
+              "start": 0,
+              "end": 0
+            },
+            "side": "before",
+            "title": null
+          }
+        }
+      }
+    },
+    "4.5.7/writing-desk.json": {
+      "encoding": "utf-8",
+      "data": {
+        "type": "character-bookshelf-writing-desk",
+        "version": 1,
+        "text": "Mara Vale returned to the harbor the following morning.\n\nTheo Mercer was already checking the new emergency radio. She made a note to ask Jun Park about the next training session.\n\nThis is an independent test draft. Try Copy All, Add to Manuscript, Clear All and Undo.",
+        "undoText": "An earlier disposable passage: Elias Vale looked at the lighthouse and smiled."
+      }
+    },
+    "4.5.7/manuscript-annotations.json": {
+      "encoding": "utf-8",
+      "data": {
+        "type": "character-bookshelf-annotations",
+        "version": 1,
+        "notes": [
+          {
+            "id": "note-passage",
+            "type": "passage",
+            "text": "Set up the missing-page clue; check that the later discovery pays it off.",
+            "anchor": {
+              "selectedText": "last page was missing",
+              "prefix": "rcer opened a wooden drawer. Silas Vale had left a lighthouse log, but the ",
+              "suffix": ". The page described the manual reset that kept the old beacon working duri",
+              "chapter": "Chapter One — The Missing Log",
+              "paragraph": 4,
+              "offset": 108,
+              "manuscriptChecksum": "993c60e73582763a787013eb371255148dca87b7cecea056cd470cb562770d74"
+            },
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "updatedAt": "2026-12-13T12:00:00.000Z"
+          },
+          {
+            "id": "note-chapter",
+            "type": "chapter",
+            "text": "Check simultaneous actions against the hourly timeline.",
+            "anchor": {
+              "chapter": "Chapter Two — Rising Water",
+              "paragraph": 8,
+              "manuscriptChecksum": "993c60e73582763a787013eb371255148dca87b7cecea056cd470cb562770d74"
+            },
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "updatedAt": "2026-12-13T12:00:00.000Z"
+          }
+        ]
+      }
+    },
+    "4.5.7/novel-notes.json": {
+      "encoding": "utf-8",
+      "data": {
+        "type": "character-bookshelf-novel-notes",
+        "version": 1,
+        "notes": [
+          {
+            "id": "nn0",
+            "text": "Premise: a family returns to Lantern Bay and restores a lighthouse during a storm.",
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "updatedAt": "2026-12-13T12:00:00.000Z"
+          },
+          {
+            "id": "nn1",
+            "text": "Theme: shared responsibility is stronger than secrecy.",
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "updatedAt": "2026-12-13T12:00:00.000Z"
+          },
+          {
+            "id": "nn2",
+            "text": "Continuity: road closes at 12:15; beacon relit at 14:20.",
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "updatedAt": "2026-12-13T12:00:00.000Z"
+          },
+          {
+            "id": "nn3",
+            "text": "QA checklist: compare profiles, expand family groups, test simultaneous events, export marked manuscripts and maps.",
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "updatedAt": "2026-12-13T12:00:00.000Z"
+          }
+        ]
+      }
+    },
+    "4.5.7/timeline.json": {
+      "encoding": "utf-8",
+      "data": {
+        "type": "character-bookshelf-timeline",
+        "version": 1,
+        "events": [
+          {
+            "id": "ev00",
+            "title": "Silas becomes keeper",
+            "year": 1982,
+            "dateText": "",
+            "notes": "Historical event",
+            "characterIds": [
+              "qa457-c04",
+              "qa457-c05"
+            ],
+            "order": 0,
+            "createdAt": "2026-12-13T12:00:00.000Z"
+          },
+          {
+            "id": "ev01",
+            "title": "The great storm",
+            "year": 1998,
+            "dateText": "",
+            "notes": "Long-range graph event",
+            "characterIds": [
+              "qa457-c04",
+              "qa457-c05",
+              "qa457-c00"
+            ],
+            "order": 1,
+            "createdAt": "2026-12-13T12:00:00.000Z"
+          },
+          {
+            "id": "ev02",
+            "title": "Silas dies",
+            "year": 2014,
+            "dateText": "",
+            "notes": "Lifespan check",
+            "characterIds": [
+              "qa457-c04",
+              "qa457-c00",
+              "qa457-c05"
+            ],
+            "order": 2,
+            "createdAt": "2026-12-13T12:00:00.000Z"
+          },
+          {
+            "id": "ev03",
+            "title": "Mara returns",
+            "year": 2026,
+            "dateText": "2026-12-13",
+            "notes": "Opening scene",
+            "characterIds": [
+              "qa457-c00",
+              "qa457-c01"
+            ],
+            "order": 3,
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "timing": {
+              "dayType": "date",
+              "date": "2026-12-13",
+              "storyDay": null,
+              "start": "07:30",
+              "end": "08:15",
+              "nextDay": false,
+              "color": "blue"
+            }
+          },
+          {
+            "id": "ev04",
+            "title": "Archive search",
+            "year": 2026,
+            "dateText": "2026-12-13",
+            "notes": "Overlaps harbor preparations",
+            "characterIds": [
+              "qa457-c02",
+              "qa457-c07"
+            ],
+            "order": 4,
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "timing": {
+              "dayType": "date",
+              "date": "2026-12-13",
+              "storyDay": null,
+              "start": "09:00",
+              "end": "11:15",
+              "nextDay": false,
+              "color": "purple"
+            }
+          },
+          {
+            "id": "ev05",
+            "title": "Weather warning",
+            "year": 2026,
+            "dateText": "2026-12-13",
+            "notes": "Instant event",
+            "characterIds": [
+              "qa457-c09",
+              "qa457-c08"
+            ],
+            "order": 5,
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "timing": {
+              "dayType": "date",
+              "date": "2026-12-13",
+              "storyDay": null,
+              "start": "10:30",
+              "end": "",
+              "nextDay": false,
+              "color": "rose"
+            }
+          },
+          {
+            "id": "ev06",
+            "title": "Radio repair",
+            "year": 2026,
+            "dateText": "2026-12-13",
+            "notes": "Simultaneous event",
+            "characterIds": [
+              "qa457-c06"
+            ],
+            "order": 6,
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "timing": {
+              "dayType": "date",
+              "date": "2026-12-13",
+              "storyDay": null,
+              "start": "09:30",
+              "end": "12:00",
+              "nextDay": false,
+              "color": "green"
+            }
+          },
+          {
+            "id": "ev07",
+            "title": "Road closed",
+            "year": 2026,
+            "dateText": "2026-12-13",
+            "notes": "Harbor safety",
+            "characterIds": [
+              "qa457-c08"
+            ],
+            "order": 7,
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "timing": {
+              "dayType": "date",
+              "date": "2026-12-13",
+              "storyDay": null,
+              "start": "12:15",
+              "end": "",
+              "nextDay": false,
+              "color": "amber"
+            }
+          },
+          {
+            "id": "ev08",
+            "title": "Lighthouse repair",
+            "year": 2026,
+            "dateText": "2026-12-13",
+            "notes": "Overlapping with shelter activity",
+            "characterIds": [
+              "qa457-c00",
+              "qa457-c01"
+            ],
+            "order": 8,
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "timing": {
+              "dayType": "date",
+              "date": "2026-12-13",
+              "storyDay": null,
+              "start": "11:45",
+              "end": "14:20",
+              "nextDay": false,
+              "color": "teal"
+            }
+          },
+          {
+            "id": "ev09",
+            "title": "Shelter opens",
+            "year": 2026,
+            "dateText": "2026-12-13",
+            "notes": "Simultaneous family event",
+            "characterIds": [
+              "qa457-c03",
+              "qa457-c05"
+            ],
+            "order": 9,
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "timing": {
+              "dayType": "date",
+              "date": "2026-12-13",
+              "storyDay": null,
+              "start": "12:00",
+              "end": "15:30",
+              "nextDay": false,
+              "color": "green"
+            }
+          },
+          {
+            "id": "ev10",
+            "title": "Beacon relit",
+            "year": 2026,
+            "dateText": "2026-12-13",
+            "notes": "Climax",
+            "characterIds": [
+              "qa457-c00",
+              "qa457-c01",
+              "qa457-c06"
+            ],
+            "order": 10,
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "timing": {
+              "dayType": "date",
+              "date": "2026-12-13",
+              "storyDay": null,
+              "start": "14:20",
+              "end": "",
+              "nextDay": false,
+              "color": "blue"
+            }
+          },
+          {
+            "id": "ev11",
+            "title": "Overnight watch",
+            "year": 2026,
+            "dateText": "2026-12-13",
+            "notes": "Crosses midnight",
+            "characterIds": [
+              "qa457-c08",
+              "qa457-c09"
+            ],
+            "order": 11,
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "timing": {
+              "dayType": "date",
+              "date": "2026-12-13",
+              "storyDay": null,
+              "start": "23:00",
+              "end": "01:30",
+              "nextDay": true,
+              "color": "purple"
+            }
+          },
+          {
+            "id": "ev12",
+            "title": "Morning drill",
+            "year": 2026,
+            "dateText": "2026-12-14",
+            "notes": "Next calendar day",
+            "characterIds": [
+              "qa457-c00",
+              "qa457-c06",
+              "qa457-c08"
+            ],
+            "order": 12,
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "timing": {
+              "dayType": "date",
+              "date": "2026-12-14",
+              "storyDay": null,
+              "start": "08:00",
+              "end": "09:00",
+              "nextDay": false,
+              "color": "teal"
+            }
+          },
+          {
+            "id": "ev13",
+            "title": "Alternate day planning",
+            "year": null,
+            "dateText": "Story Day 1",
+            "notes": "Numbered story day example",
+            "characterIds": [
+              "qa457-c00",
+              "qa457-c02"
+            ],
+            "order": 13,
+            "createdAt": "2026-12-13T12:00:00.000Z",
+            "timing": {
+              "dayType": "story",
+              "date": "",
+              "storyDay": 1,
+              "start": "09:15",
+              "end": "10:00",
+              "nextDay": false,
+              "color": "amber"
+            }
+          },
+          {
+            "id": "ev14",
+            "title": "Unscheduled conversation",
+            "year": null,
+            "dateText": "",
+            "notes": "No exact date yet",
+            "characterIds": [
+              "qa457-c00",
+              "qa457-c05"
+            ],
+            "order": 14,
+            "createdAt": "2026-12-13T12:00:00.000Z"
+          }
+        ]
+      }
+    },
+    "4.5.7/cover.png": {
+      "encoding": "base64",
+      "data": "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ypR69LabT7uZo0MPmYye2VlnKEVSUhZ/Mjjyja++4tJSZ6XvPXAwypUfOHzkndETH731ZqVU/x6dpy1Y4q/XrQ8dObp289ZXPxnz9fzvhw16LK1oat3qWf26dXzl9w9URcmr/bD/0OG3Rk546f7eSqnrm13+9Nsf62prjg49ZDJ3ZhcKhbrE8n/sIikp7Vs0iukuhk6ctmP3HqVU1YrlO/7+hqbvrFi/8YUP/62X7+h47fnlysa6Bq/2g/X+b0pycvjnulwYeghkbuyuuOSiWI/bWE9nco4dH/zZ53r5vq4dUosYPc+N4NMpM/RVskVSUvr37Bzrr3u1H8K/talEWjFr2YWhh0DmHt7W/9unLlhy93ORTmTOzSw9a8jLSaFQjSqVamZVWr1hc/T3Mmrqt3d0uLZKhXPPK5vZo120X35pmty8vNeHj3378XuVUtc1u/ztkRPWbt4a0xo82Q+1L7zAWv5t/wFr2Z2hhzSGzuzSi6dd2/jUVxWNmzk38o23794zf8UPejmmT1MopU7m5r42fKxevjv7hvD5hb9MXbBEnxUmhUL9unWM9dfd3w8Z6SX0u8BKqYOHj6zbfOriEteGHtIYGrsbfv+M976Dh2YsXlbo7cfNOHVUtG/RKNazsClzF69Yv1EpVbpkev2LL4x5W41hfQ9lm0b1a2YV/vW/p3FnPxRLTa1S4dwe7VqNf+0Z65udRk+bbX2vnJtDD1FcfXIU+kkppVTnh/66Yv1G6xqryXMWHTte+NcrTpn33cC7eqUVK5qRXqLNFfX1dwFFKS8v75VPRn/4zIPR/0oiotkJc5evvvXpl2Nd88zFy5et3VC3elYoFLq/e6c7n30jpl93Yj9E82DXbPzl9bCvC3Zz6CGKiTO7qhXL162epZfHzZwXza8cOZrz5fxTF8rH9A132pylq+YuXx3rbxnImty1bFDX2ofRc38/TJqzqOeTLx48fET/0f2hhxwmxs56yv6yY+d3P6yL8res73RsUrdm+bPLxHqnrwyN7fI0M327ZKW1xx7oHs93mTi9H44dP7Fr7/7Fq9e+N3byjfcP6PfS2+EfcfNk6CFE6MIOf/R6GwDAcSbO7ADAdsQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAjEDoAIxA6ACMQOgAj/DwbmdH4dyfmEAAAAAElFTkSuQmCC"
+    },
+    "4.5.7/portraits/portrait-0.png": {
+      "encoding": "base64",
+      "data": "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"
+    },
+    "4.5.7/portraits/portrait-1.png": {
+      "encoding": "base64",
+      "data": "iVBORw0KGgoAAAANSUhEUgAAAQAAAAFACAIAAADcSDVdAAAMeklEQVR4nO3da3BU5R3H8bO4SQhoAQNYtCo2IAQx3FRyEblJuBjttGZQqFTGplNrpVIdp06xVpla2s7Y0U7VVl7UqaPWSymjqMQLExAQRG4CIhKUBAUURC4pl1z74tiwbpLNJjm7+zzP7/t5lWxg9znn+X/P7iZDCE0uneUBqrqkegFAKhEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApBEApIVTvQAtD88ujuePzX1ySaJXAl9ocumsVK/BZXFOfGz0kDgEkBCBzH1zlBA4AghYgkY/EhkEiAACk4TRj0QGgSCAACR59CORQScRQKekcPQjkUGH8XOAjjNk+j2TVmIdngE6wtiB46mgvXgGaDdjp98ze21mIoD2MX/CzF+hUQigHWyZLVvWaQICiJddU2XXalOIAOJi4zzZuObkI4C22TtJ9q48aQigDbbPkO3rTzQCiMWN6XHjKBKEAFrl0ty4dCzBIgBII4CWuXfJdO+IAkEALXB1Vlw9rs4gAEgjgGhuXybdProOIABII4BvULhAKhxj/AgA0gjgNJ1Lo86RtokAII0AvqZ2UVQ73tYQAKQRAKQRgOepvh7QPOooBABpBABpBABpBABpBCD9XlD52H0EAGkEAGkEAGkEAGkEAGkEAGkEAGkEAGkEAGkEAGkEAGkEAGkEIP2fSysfu48AII0AII0AII0AII0APE/1vaDmUUchAEgjAEgjgK+pvR5QO97WEACkEcBpOhdFnSNtEwFAGgF8g8KlUeEY40cAkEYA0dy+QLp9dB1AAJBGAC1w9TLp6nF1BgG0zL1Zce+IAkEAkEYArXLpkunSsQSLAGJxY27cOIoEIYA22D49tq8/0QigbfbOkL0rTxoCiIuNk2TjmpOPAOJl1zzZtdoUIoB2sGWqbFmnCQigfcyfLfNXaBQCaDeTJ8zktZkpNLl0VqrXYCuj/pdpRr9jeAboOHNmzpyVWIdngACk8KmA0e8kAghMkjNg9ANBAAFLQgaMfoAIICESlAGjHzgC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"
+    },
+    "4.5.7/portraits/portrait-2.png": {
+      "encoding": "base64",
+      "data": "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"
+    },
+    "world-maps/maps/qa457-map-town.json": {
+      "encoding": "utf-8",
+      "data": {
+        "schema": 2,
+        "id": "qa457-map-town",
+        "familyId": "qa457-map-town",
+        "title": "Lantern Bay — town plan",
+        "scope": "novel",
+        "owner": "qa457-novel",
+        "createdAt": "2026-12-13T12:00:00.000Z",
+        "updatedAt": "2026-12-13T12:00:00.000Z",
+        "canvas": {
+          "width": 1600,
+          "height": 1000,
+          "background": "parchment",
+          "grid": true,
+          "calibration": {
+            "unitsPerPixel": 2,
+            "unit": "m"
+          }
+        },
+        "baseImage": null,
+        "objects": [
+          {
+            "id": "qa457-map-town-0",
+            "kind": "shape",
+            "source": null,
+            "template": "landmass",
+            "x": 800,
+            "y": 480,
+            "w": 1450,
+            "h": 850,
+            "fill": "#87a27f",
+            "stroke": "#385f63",
+            "strokeWidth": 3,
+            "rotation": 0,
+            "rings": [
+              [
+                [
+                  -0.49,
+                  -0.28
+                ],
+                [
+                  -0.35,
+                  -0.47
+                ],
+                [
+                  -0.04,
+                  -0.38
+                ],
+                [
+                  0.16,
+                  -0.49
+                ],
+                [
+                  0.39,
+                  -0.31
+                ],
+                [
+                  0.48,
+                  -0.04
+                ],
+                [
+                  0.34,
+                  0.15
+                ],
+                [
+                  0.46,
+                  0.37
+                ],
+                [
+                  0.17,
+                  0.48
+                ],
+                [
+                  -0.13,
+                  0.33
+                ],
+                [
+                  -0.38,
+                  0.48
+                ],
+                [
+                  -0.49,
+                  0.16
+                ],
+                [
+                  -0.37,
+                  -0.04
+                ]
+              ]
+            ],
+            "name": "Lantern Island",
+            "notes": "Editable custom coastline",
+            "smooth": true
+          },
+          {
+            "id": "qa457-map-town-1",
+            "kind": "road",
+            "source": null,
+            "points": [
+              [
+                250,
+                710
+              ],
+              [
+                450,
+                620
+              ],
+              [
+                690,
+                560
+              ],
+              [
+                890,
+                400
+              ],
+              [
+                1200,
+                230
+              ]
+            ],
+            "style": "main",
+            "width": 22,
+            "color": "#9da3a6",
+            "markings": true,
+            "smooth": false,
+            "name": "Harbor Road",
+            "notes": "Closes at 12:15"
+          },
+          {
+            "id": "qa457-map-town-2",
+            "kind": "road",
+            "source": null,
+            "points": [
+              [
+                690,
+                560
+              ],
+              [
+                800,
+                690
+              ],
+              [
+                1100,
+                770
+              ]
+            ],
+            "style": "residential",
+            "width": 12,
+            "color": "#b5b5a6",
+            "markings": false,
+            "smooth": false,
+            "name": "Marsh Lane",
+            "notes": ""
+          },
+          {
+            "id": "qa457-map-town-3",
+            "kind": "building",
+            "source": null,
+            "asset": "house",
+            "x": 1090,
+            "y": 230,
+            "w": 65,
+            "h": 55,
+            "fill": "#d6b38b",
+            "stroke": "#504c43",
+            "strokeWidth": 2,
+            "rotation": 0,
+            "name": "Keeper house",
+            "notes": "Fictional location"
+          },
+          {
+            "id": "qa457-map-town-4",
+            "kind": "building",
+            "source": null,
+            "asset": "tower",
+            "x": 1260,
+            "y": 160,
+            "w": 65,
+            "h": 55,
+            "fill": "#d6b38b",
+            "stroke": "#504c43",
+            "strokeWidth": 2,
+            "rotation": 0,
+            "name": "Beacon",
+            "notes": "Fictional location"
+          },
+          {
+            "id": "qa457-map-town-5",
+            "kind": "building",
+            "source": null,
+            "asset": "school",
+            "x": 505,
+            "y": 565,
+            "w": 65,
+            "h": 55,
+            "fill": "#d6b38b",
+            "stroke": "#504c43",
+            "strokeWidth": 2,
+            "rotation": 0,
+            "name": "Community hall",
+            "notes": "Fictional location"
+          },
+          {
+            "id": "qa457-map-town-6",
+            "kind": "building",
+            "source": null,
+            "asset": "office",
+            "x": 645,
+            "y": 430,
+            "w": 65,
+            "h": 55,
+            "fill": "#d6b38b",
+            "stroke": "#504c43",
+            "strokeWidth": 2,
+            "rotation": 0,
+            "name": "Harbor archive",
+            "notes": "Fictional location"
+          },
+          {
+            "id": "qa457-map-town-7",
+            "kind": "building",
+            "source": null,
+            "asset": "warehouse",
+            "x": 800,
+            "y": 370,
+            "w": 65,
+            "h": 55,
+            "fill": "#d6b38b",
+            "stroke": "#504c43",
+            "strokeWidth": 2,
+            "rotation": 0,
+            "name": "Radio station",
+            "notes": "Fictional location"
+          },
+          {
+            "id": "qa457-map-town-8",
+            "kind": "building",
+            "source": null,
+            "asset": "store",
+            "x": 310,
+            "y": 660,
+            "w": 65,
+            "h": 55,
+            "fill": "#d6b38b",
+            "stroke": "#504c43",
+            "strokeWidth": 2,
+            "rotation": 0,
+            "name": "Ferry office",
+            "notes": "Fictional location"
+          },
+          {
+            "id": "qa457-map-town-9",
+            "kind": "building",
+            "source": null,
+            "asset": "bridge",
+            "x": 900,
+            "y": 670,
+            "w": 65,
+            "h": 55,
+            "fill": "#d6b38b",
+            "stroke": "#504c43",
+            "strokeWidth": 2,
+            "rotation": 0,
+            "name": "Bridge",
+            "notes": "Fictional location"
+          },
+          {
+            "id": "qa457-map-town-10",
+            "kind": "text",
+            "source": null,
+            "x": 145,
+            "y": 140,
+            "text": "LANTERN BAY",
+            "fontSize": 36,
+            "color": "#233e50",
+            "rotation": 0
+          },
+          {
+            "id": "qa457-map-town-11",
+            "kind": "stamp",
+            "source": null,
+            "x": 1000,
+            "y": 520,
+            "asset": "forest-large",
+            "scale": 2,
+            "rotation": 0,
+            "color": "#416953"
+          },
+          {
+            "id": "qa457-map-town-12",
+            "kind": "stroke",
+            "source": null,
+            "points": [
+              [
+                200,
+                820
+              ],
+              [
+                350,
+                850
+              ],
+              [
+                500,
+                815
+              ]
+            ],
+            "width": 4,
+            "color": "#3c7188"
+          },
+          {
+            "id": "qa457-map-town-13",
+            "kind": "shape",
+            "source": null,
+            "template": "circle",
+            "x": 850,
+            "y": 820,
+            "w": 120,
+            "h": 80,
+            "fill": "#719dae",
+            "stroke": "#385f63",
+            "strokeWidth": 2,
+            "rotation": 0
+          }
+        ],
+        "combinedOf": null,
+        "importedFrom": [],
+        "originId": null
+      }
+    },
+    "world-maps/maps/qa457-map-island.json": {
+      "encoding": "utf-8",
+      "data": {
+        "schema": 2,
+        "id": "qa457-map-island",
+        "familyId": "qa457-map-island",
+        "title": "Lantern Bay — island overview",
+        "scope": "series",
+        "owner": "qa457-series",
+        "createdAt": "2026-12-13T12:00:00.000Z",
+        "updatedAt": "2026-12-13T12:00:00.000Z",
+        "canvas": {
+          "width": 1600,
+          "height": 1000,
+          "background": "parchment",
+          "grid": true,
+          "calibration": {
+            "unitsPerPixel": 2,
+            "unit": "m"
+          }
+        },
+        "baseImage": null,
+        "objects": [
+          {
+            "id": "qa457-map-island-0",
+            "kind": "shape",
+            "source": null,
+            "template": "landmass",
+            "x": 800,
+            "y": 480,
+            "w": 1450,
+            "h": 850,
+            "fill": "#87a27f",
+            "stroke": "#385f63",
+            "strokeWidth": 3,
+            "rotation": 0,
+            "rings": [
+              [
+                [
+                  -0.49,
+                  -0.28
+                ],
+                [
+                  -0.35,
+                  -0.47
+                ],
+                [
+                  -0.04,
+                  -0.38
+                ],
+                [
+                  0.16,
+                  -0.49
+                ],
+                [
+                  0.39,
+                  -0.31
+                ],
+                [
+                  0.48,
+                  -0.04
+                ],
+                [
+                  0.34,
+                  0.15
+                ],
+                [
+                  0.46,
+                  0.37
+                ],
+                [
+                  0.17,
+                  0.48
+                ],
+                [
+                  -0.13,
+                  0.33
+                ],
+                [
+                  -0.38,
+                  0.48
+                ],
+                [
+                  -0.49,
+                  0.16
+                ],
+                [
+                  -0.37,
+                  -0.04
+                ]
+              ]
+            ],
+            "name": "Lantern Island",
+            "notes": "Editable custom coastline",
+            "smooth": true
+          },
+          {
+            "id": "qa457-map-island-1",
+            "kind": "road",
+            "source": null,
+            "points": [
+              [
+                250,
+                710
+              ],
+              [
+                450,
+                620
+              ],
+              [
+                690,
+                560
+              ],
+              [
+                890,
+                400
+              ],
+              [
+                1200,
+                230
+              ]
+            ],
+            "style": "main",
+            "width": 22,
+            "color": "#9da3a6",
+            "markings": true,
+            "smooth": false,
+            "name": "Harbor Road",
+            "notes": "Closes at 12:15"
+          },
+          {
+            "id": "qa457-map-island-2",
+            "kind": "road",
+            "source": null,
+            "points": [
+              [
+                690,
+                560
+              ],
+              [
+                800,
+                690
+              ],
+              [
+                1100,
+                770
+              ]
+            ],
+            "style": "residential",
+            "width": 12,
+            "color": "#b5b5a6",
+            "markings": false,
+            "smooth": false,
+            "name": "Marsh Lane",
+            "notes": ""
+          },
+          {
+            "id": "qa457-map-island-3",
+            "kind": "building",
+            "source": null,
+            "asset": "house",
+            "x": 1090,
+            "y": 230,
+            "w": 65,
+            "h": 55,
+            "fill": "#d6b38b",
+            "stroke": "#504c43",
+            "strokeWidth": 2,
+            "rotation": 0,
+            "name": "Keeper house",
+            "notes": "Fictional location"
+          },
+          {
+            "id": "qa457-map-island-4",
+            "kind": "building",
+            "source": null,
+            "asset": "tower",
+            "x": 1260,
+            "y": 160,
+            "w": 65,
+            "h": 55,
+            "fill": "#d6b38b",
+            "stroke": "#504c43",
+            "strokeWidth": 2,
+            "rotation": 0,
+            "name": "Beacon",
+            "notes": "Fictional location"
+          },
+          {
+            "id": "qa457-map-island-5",
+            "kind": "building",
+            "source": null,
+            "asset": "school",
+            "x": 505,
+            "y": 565,
+            "w": 65,
+            "h": 55,
+            "fill": "#d6b38b",
+            "stroke": "#504c43",
+            "strokeWidth": 2,
+            "rotation": 0,
+            "name": "Community hall",
+            "notes": "Fictional location"
+          },
+          {
+            "id": "qa457-map-island-6",
+            "kind": "building",
+            "source": null,
+            "asset": "office",
+            "x": 645,
+            "y": 430,
+            "w": 65,
+            "h": 55,
+            "fill": "#d6b38b",
+            "stroke": "#504c43",
+            "strokeWidth": 2,
+            "rotation": 0,
+            "name": "Harbor archive",
+            "notes": "Fictional location"
+          },
+          {
+            "id": "qa457-map-island-7",
+            "kind": "building",
+            "source": null,
+            "asset": "warehouse",
+            "x": 800,
+            "y": 370,
+            "w": 65,
+            "h": 55,
+            "fill": "#d6b38b",
+            "stroke": "#504c43",
+            "strokeWidth": 2,
+            "rotation": 0,
+            "name": "Radio station",
+            "notes": "Fictional location"
+          },
+          {
+            "id": "qa457-map-island-8",
+            "kind": "building",
+            "source": null,
+            "asset": "store",
+            "x": 310,
+            "y": 660,
+            "w": 65,
+            "h": 55,
+            "fill": "#d6b38b",
+            "stroke": "#504c43",
+            "strokeWidth": 2,
+            "rotation": 0,
+            "name": "Ferry office",
+            "notes": "Fictional location"
+          },
+          {
+            "id": "qa457-map-island-9",
+            "kind": "building",
+            "source": null,
+            "asset": "bridge",
+            "x": 900,
+            "y": 670,
+            "w": 65,
+            "h": 55,
+            "fill": "#d6b38b",
+            "stroke": "#504c43",
+            "strokeWidth": 2,
+            "rotation": 0,
+            "name": "Bridge",
+            "notes": "Fictional location"
+          },
+          {
+            "id": "qa457-map-island-10",
+            "kind": "text",
+            "source": null,
+            "x": 145,
+            "y": 140,
+            "text": "LANTERN BAY",
+            "fontSize": 36,
+            "color": "#233e50",
+            "rotation": 0
+          },
+          {
+            "id": "qa457-map-island-11",
+            "kind": "stamp",
+            "source": null,
+            "x": 1000,
+            "y": 520,
+            "asset": "forest-large",
+            "scale": 2,
+            "rotation": 0,
+            "color": "#416953"
+          },
+          {
+            "id": "qa457-map-island-12",
+            "kind": "stroke",
+            "source": null,
+            "points": [
+              [
+                200,
+                820
+              ],
+              [
+                350,
+                850
+              ],
+              [
+                500,
+                815
+              ]
+            ],
+            "width": 4,
+            "color": "#3c7188"
+          },
+          {
+            "id": "qa457-map-island-13",
+            "kind": "shape",
+            "source": null,
+            "template": "circle",
+            "x": 850,
+            "y": 820,
+            "w": 120,
+            "h": 80,
+            "fill": "#719dae",
+            "stroke": "#385f63",
+            "strokeWidth": 2,
+            "rotation": 0
+          }
+        ],
+        "combinedOf": null,
+        "importedFrom": [],
+        "originId": null
+      }
+    },
+    "world-maps/world-maps-index.json": {
+      "encoding": "utf-8",
+      "data": {
+        "schema": 1,
+        "product": "Character Bookshelf World Maps",
+        "maps": [
+          {
+            "id": "qa457-map-town",
+            "title": "Lantern Bay — town plan",
+            "scope": "novel",
+            "owner": "qa457-novel",
+            "familyId": "qa457-map-town",
+            "updatedAt": "2026-12-13T12:00:00.000Z",
+            "combinedOf": null
+          },
+          {
+            "id": "qa457-map-island",
+            "title": "Lantern Bay — island overview",
+            "scope": "series",
+            "owner": "qa457-series",
+            "familyId": "qa457-map-island",
+            "updatedAt": "2026-12-13T12:00:00.000Z",
+            "combinedOf": null
+          }
+        ]
+      }
+    },
+    "character-bookshelf-series.json": {
+      "encoding": "utf-8",
+      "data": {
+        "type": "character-bookshelf-series",
+        "version": 1,
+        "series": [
+          {
+            "id": "qa457-series",
+            "name": "Lantern Bay QA Series",
+            "bookIds": [
+              "qa457-novel"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

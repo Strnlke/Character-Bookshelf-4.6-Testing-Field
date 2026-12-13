@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1018">
+  <title>Character Bookshelf</title>
+  <link rel="stylesheet" href="styles.css?v=4.5.6">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4.5.6">
+  <link rel="stylesheet" href="tree-v44.css?v=4.5.6">
+  <link rel="stylesheet" href="timeline-v452.css?v=4.5.10">
+  <script src="tree-v44.js?v=4.5.6" defer></script>
+  <script src="pdf-v456.js?v=4.5.6" defer></script>
+  <script src="app.js?v=4.5.10" defer></script>
+  <script src="series-v41.js?v=4.2.3" defer></script>
+  <script src="manuscript-v41.js?v=4.5.6" defer></script>
+  <script src="features-v412.js?v=4.5.6" defer></script>
+  <link rel="stylesheet" href="mobile-v413.css?v=4.2.3">
+  <script src="mobile-v413.js?v=4.2.3" defer></script>
+  <link rel="stylesheet" href="ui-v414.css?v=4.2.3">
+  <script src="ui-v414.js?v=4.2.3" defer></script>
+  <link rel="stylesheet" href="maps-host-v420.css?v=4.2.3">
+  <link rel="stylesheet" href="bookshelf-v423.css?v=4.2.3">
+  <link rel="stylesheet" href="bookshelf-v424.css?v=4.2.5">
+  <link rel="stylesheet" href="writer-discovery-v426.css?v=4.2.6">
+  <script src="maps-host-v420.js?v=4.5.6" defer></script>
+  <link rel="stylesheet" href="manuscript-v453.css?v=4.5.6">
+  <script src="manuscript-v453.js?v=4.5.10" defer></script>
+  <script src="novel-transfer-v458.js?v=4.5.9" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="brand brandHome" id="brandHomeBtn" type="button" title="Return to Bookshelf" aria-label="Return to the current writer’s bookshelf"><span class="brand-icon">✦</span><span class="brandWords"><strong>Character Bookshelf</strong><small>Your writing library</small></span></button>
+    <div class="topactions">
+      <span id="saveStatus" class="status" role="status" aria-live="polite">No folder selected</span><span id="recoveryMeter" class="recoveryMeter hidden" title="Temporary RAM recovery snapshot usage"></span>
+      <button id="storageStatusBtn" class="quiet hidden" type="button" title="View connection, snapshot, and pending saves">◉ Storage status</button>
+      <button id="globalSearchBtn" type="button" class="quiet hidden">⌕ Search library</button>
+      <button id="refreshViewBtn" type="button" class="quiet hidden" title="Reload this view from your USB folder without starting over">↻ Refresh view</button>
+      <button id="undoBtn" type="button" class="undoTopButton" disabled title="Undo the last reversible action on this page">↶ Undo</button>
+      <button id="retrySaveBtn" class="warning hidden" type="button">Retry save</button>
+      <button id="downloadUnsavedBtn" class="quiet hidden" type="button">Download unsaved profile</button>
+      <button id="topSwitchWriterBtn" class="quiet hidden" type="button">⇄ Switch writer</button>
+      <button id="backupBtn" class="quiet hidden" type="button">Backup &amp; restore</button>
+      <button id="changeFolderBtn" class="quiet hidden" type="button">Change folder</button>
+    </div>
+  </header>
+  <script>
+  /* Keep fixed toolbar spacing synchronized with its actual rendered height.
+     This is particularly important when buttons wrap on narrow screens. */
+  (() => {
+    const bar = document.querySelector('.topbar');
+    if (!bar) return;
+    const updateTopbarHeight = () => {
+      const measured = Math.ceil(bar.getBoundingClientRect().height);
+      if (measured > 0) document.documentElement.style.setProperty('--bookshelf-topbar-height', measured + 'px');
+    };
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(updateTopbarHeight).observe(bar);
+    window.addEventListener('resize', updateTopbarHeight, { passive: true });
+    updateTopbarHeight();
+  })();
+  </script>
+
+  <section id="startup" class="startup">
+    <div class="startcard" id="folderStep">
+      <div class="stepIcon">▣</div>
+      <p class="eyebrow">STEP 1 OF 2</p>
+      <h1>Choose where to keep Character Bookshelf</h1>
+      <p>Select your flash drive or a folder on it. The app creates a <strong>Character Bookshelf</strong> folder there, containing each writer’s library. You will select a location again each time you start the app.</p>
+      <button class="primary large" id="selectFolderBtn" type="button">Select location</button>
+      <p class="helper">Runs in Chrome or Edge on HTTPS or localhost. Your files stay in a Character Bookshelf folder on the selected drive—no OneDrive or Microsoft sign-in.</p>
+      <p id="folderError" class="errorText hidden" role="alert"></p>
+    </div>
+    <div class="startcard hidden" id="writerStep">
+      <div class="eyebrow">STEP 2 OF 2</div>
+      <h1>Who's writing?</h1>
+      <p>Library folder: <strong id="folderName"></strong></p>
+      <div class="writergrid" id="writerGrid"></div>
+      <button id="newWriterBtn" type="button" class="quiet wide">＋ Create writer profile</button>
+      <div class="writerImportTools">
+        <div class="writerImportActions">
+          <button id="scanWriterFoldersBtn" type="button" class="quiet">↻ Find copied writer folders</button>
+          <button id="chooseWriterFolderBtn" type="button" class="quiet">＋ Add writer from folder</button>
+        </div>
+        <p id="writerDiscoveryStatus" class="helper" role="status" aria-live="polite">You can copy a writer folder into this library, then scan to register it.</p>
+        <div id="unregisteredWriterList" class="unregisteredWriterList"></div>
+        <div id="writerFolderDropZone" class="writerFolderDropZone" role="group" aria-label="Drop an existing writer profile folder here">Or drop a writer folder here to copy it into this library</div>
+      </div>
+      <button id="gettingStartedBtn" type="button" class="textButton">▤ Getting Started Tutorial</button>
+      <p class="helper">Writer profiles organize files; they are not password-protected accounts.</p>
+      <button id="reselectFolderBtn" type="button" class="textButton">Choose a different folder</button>
+    </div>
+  </section>
+
+  <div id="workspace" class="workspace hidden">
+    <aside class="sidebar">
+      <div id="editorSideTools" class="editorSideTools">
+        <div class="sidebarBlock">
+          <div class="eyebrow">CHARACTER PROFILE</div>
+          <button class="sideButton" id="editorBackCharactersBtn" type="button">← All characters</button>
+          <button class="sideButton" id="editorTreeBtn" type="button">♧ Character tree</button>
+          <button class="sideButton" id="editorTimelineBtn" type="button">▦ Timeline</button>
+          <button class="sideButton" id="editorBackBookshelfBtn" type="button">▤ Bookshelf</button>
+        </div>
+        <div class="sidebarBlock">
+          <div class="eyebrow">JUMP TO SECTION</div>
+          <button type="button" class="sideButton" data-jump="basic">Basic Information</button>
+          <button type="button" class="sideButton" data-jump="personality">Personality</button>
+          <button type="button" class="sideButton" data-jump="background">Background</button>
+          <button type="button" class="sideButton" data-jump="relationships">Relationships</button>
+          <button type="button" class="sideButton" data-jump="story">Story Information</button>
+          <button type="button" class="sideButton" data-jump="freeform">Freeform Notes</button>
+        </div>
+        <div class="sidebarBlock">
+          <div class="eyebrow">EXPORT THIS CHARACTER</div>
+          <button id="exportPdfCharacterBtn" class="sideButton" type="button">↓ PDF</button>
+          <button id="exportDocxCharacterBtn" class="sideButton" type="button">↓ Word (.docx)</button>
+        </div>
+      </div>
+      <div class="sidebarLibraryTools">
+      <div class="sidebarBlock">
+        <div class="eyebrow">WRITER</div>
+        <div class="writerHeading"><span class="writerAvatar" id="writerInitial">A</span><strong id="currentWriter">Writer</strong></div>
+        <button id="bookshelfBtn" class="sideButton bookshelfNav" type="button">▤ My bookshelf</button>
+        <button id="seriesNavBtn" class="sideButton" type="button">◇ Series</button>
+        <button id="switchWriterBtn" class="sideButton" type="button">⇄ Switch writer</button>
+      </div>
+      <div class="sidebarBlock">
+        <label class="eyebrow" for="novelSelect">CURRENT NOVEL</label>
+        <select id="novelSelect"></select>
+        <button id="novelCharactersBtn" class="sideButton" type="button">☷ All characters</button>
+        <button id="newNovelBtn" class="sideButton" type="button">＋ New novel</button>
+      </div>
+      <div class="sidebarBlock">
+        <div class="between"><label class="eyebrow" for="searchInput">CHARACTERS</label><span class="count" id="characterCount">0</span></div>
+        <input id="searchInput" type="search" placeholder="Search characters…">
+        <button id="newCharacterBtn" class="sideButton" type="button">＋ New character</button>
+      </div>
+      <div id="characterList" class="characterList"></div>
+      <div class="sidebarFooter">Files are saved in your selected folder.<br>Unplug your drive only after you see <strong>Saved</strong>.</div>
+      </div>
+    </aside>
+    <main class="mainPanel">
+      <section id="bookshelfView" class="bookshelfView hidden" aria-labelledby="shelfTitle">
+        <div class="pageKicker">YOUR PERSONAL LIBRARY</div>
+        <div class="shelfHeading">
+          <div>
+            <h1 id="shelfTitle">Your Bookshelf</h1>
+            <p id="shelfSubtitle">Your novels, characters, and stories in one place.</p>
+          </div>
+          <div class="shelfActionGroup"><button id="bookshelfViewModeBtn" class="quiet" type="button" aria-pressed="false" title="Switch bookshelf view">▥ Spine view</button><button id="bookshelfSeriesBtn" class="quiet" type="button">◇ Series</button><button id="importNovelZipBtn" class="quiet" type="button">↑ Import novel</button><button id="bookshelfNewNovelBtn" class="primary" type="button">＋ New novel</button></div>
+        </div>
+        <section class="recentBox" aria-labelledby="recentHeading"><div class="recentHeading"><h2 id="recentHeading">Recently worked on</h2><span class="muted">Your latest saved characters</span></div><div id="recentCharacters" class="recentGrid"><p class="muted">Loading recent characters…</p></div></section><div id="shelfBooks" class="shelfBooks"></div>
+        <div class="shelfHelp">Select a book to open its character collection. Your work remains in the folder you selected.</div>
+      </section>
+      <section id="seriesView" class="seriesView hidden" aria-labelledby="seriesTitle">
+        <nav class="profileNav"><button type="button" id="seriesBackShelfBtn" class="textButton">Bookshelf</button><span class="navSep">/</span><span class="navNow" aria-current="page">Series</span></nav>
+        <div class="seriesHeading"><div><p class="pageKicker">CONNECTED BOOKS · ONE WRITER</p><h1 id="seriesTitle">Novel Series</h1><p class="muted">Group books, copy characters independently, and view their combined timelines.</p></div><button id="newSeriesBtn" type="button" class="primary">＋ New series</button></div>
+        <nav id="seriesList" class="seriesList" aria-label="Choose a series"></nav>
+        <div id="seriesDetails" class="seriesDetails"></div>
+      </section>
+      <section id="novelView" class="novelView hidden" aria-labelledby="novelViewTitle">
+        <button id="novelBackToShelfBtn" class="textButton pageBack" type="button">← Back to bookshelf</button>
+        <div class="pageKicker" id="novelViewKicker">NOVEL</div>
+        <div class="novelHeading">
+          <div>
+            <div id="novelTitleControl" class="novelTitleControl"><button id="novelTitleEditBtn" class="novelTitleEditBtn" type="button" title="Edit this novel title"><h1 id="novelViewTitle">Novel</h1><span class="editPencil" aria-hidden="true">✎</span></button><form id="novelTitleEditForm" class="novelTitleEditForm hidden"><input id="novelTitleInput" type="text" maxlength="160" aria-label="New novel title" required><button type="submit" class="primary">Save</button><button type="button" id="novelTitleCancel" class="quiet">Cancel</button></form></div>
+            <p id="novelViewSubtitle">Your characters</p>
+          </div>
+          <div class="novelActions">
+            <label class="quiet fileLabel" for="coverInput">↑ Upload cover</label>
+            <input id="coverInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            <button id="removeCoverBtn" class="quiet" type="button">Remove cover</button>
+            <button id="importCharacterNovelBtn" class="quiet" type="button">⇩ Import character</button>
+            <button id="exportNovelZipBtn" class="quiet" type="button">↓ Export novel</button><button id="novelViewDeleteBookBtn" class="dangerOutline" type="button">Delete book</button>
+            <button id="novelViewNewCharacterBtn" class="primary" type="button">＋ New character</button>
+          </div>
+        </div>
+        <div class="collectionHeading"><h2>Characters</h2><label class="gallerySortLabel" for="gallerySort">Sort <select id="gallerySort"><option value="name">Name (A–Z)</option><option value="newest">Recently created</option><option value="updated">Recently updated</option></select></label><button id="novelTreeBtn" class="treeNavButton" type="button">♧ Character tree</button><button id="novelTimelineBtn" class="treeNavButton" type="button">▦ Timeline</button><button id="novelManuscriptBtn" class="treeNavButton" type="button">▤ Manuscript</button><button id="novelNotesBtn" class="treeNavButton" type="button">✎ Novel notes</button><button id="novelWorldMapsBtn" class="treeNavButton" type="button">♧ World maps</button><span id="novelCharacterCount" class="count">0</span><div class="spacer"></div><button id="exportPdfNovelBtn" class="quiet" type="button">↓ Export PDF</button><button id="exportDocxNovelBtn" class="quiet" type="button">↓ Export Word</button></div>
+        <div class="characterTagFilter"><label for="galleryTagFilter">Filter by tag</label><select id="galleryTagFilter"><option value="">All characters</option></select></div><div id="characterDropZone" class="fileDropZone smallFileDropZone" role="group" aria-label="Drop a character JSON file"><strong>Drop character JSON here</strong><span>Or select Import character above · review before saving</span></div><div id="characterGallery" class="characterGallery"></div>
+      </section>
+      <section id="novelNotesView" class="novelNotesView hidden" aria-labelledby="novelNotesTitle">
+        <nav class="profileNav"><button id="notesBackBtn" class="textButton" type="button">All characters</button><span class="navSep">/</span><span class="navNow" aria-current="page">Novel Notes</span></nav>
+        <div class="notesHeading"><div><p class="pageKicker">NOVEL WORKSPACE</p><h1 id="novelNotesTitle">Novel Notes</h1><p class="muted">General notes for this novel. Stored separately from your manuscript and character profiles.</p></div><button type="button" id="newNovelNoteBtn" class="primary">＋ Add note</button></div>
+        <div id="novelNotesList" class="novelNotesList"></div>
+      </section>
+      <section id="treeView" class="treeView hidden" aria-labelledby="treeViewTitle">
+        <div class="treeBreadcrumb">
+          <button id="treeShelfBtn" class="textButton" type="button">Bookshelf</button>
+          <span class="navSep">/</span>
+          <button id="treeCharactersBtn" class="textButton" type="button">All characters</button>
+          <span class="navSep">/</span><span>Character tree</span><span class="navSep">/</span><button id="treeTimelineBtn" class="textButton" type="button">Timeline</button>
+        </div>
+        <div class="treeHeading">
+          <div><p class="pageKicker">RELATIONSHIPS · VISUAL MAP</p><h1 id="treeViewTitle">Character Tree</h1>
+            <p id="treeIntro">All characters appear automatically. Connect them through their relationship profiles, then arrange them here.</p></div>
+          <div class="treeHeadingActions"><button id="exportTreePngBtn" class="quiet" type="button">↓ PNG</button><button id="exportTreePdfBtn" class="quiet" type="button">↓ PDF</button><button id="treeAutoLayoutBtn" class="quiet" type="button">↻ Automatic layout</button></div>
+        </div>
+        <div class="treeInstructions"><span class="treeDot"></span><span>Drag a card to move or link it; drop onto the dot between partners to link a child to both. Drag empty space to pan.</span><span id="treeSaveLabel" class="treeSaveLabel">Layout ready</span></div>
+        <div id="tree44Workspace" class="tree44Workspace"><div class="tree44Tools"><button id="tree44Minus" type="button">−</button><span id="tree44Zoom" class="tree44Zoom">100%</span><button id="tree44Plus" type="button">+</button><button id="tree44Fit" type="button">Fit all</button><button id="tree44Full" type="button">Full screen</button><select id="tree44Find" aria-label="Find character"><option value="">Find character…</option></select><button id="tree44NewGroup" type="button">+ Group</button><button id="tree44EditGroup" type="button">Manage groups</button><button id="tree44Collapse" type="button">Collapse all</button><button id="tree44Expand" type="button">Expand all</button><button id="tree44MiniToggle" type="button" aria-pressed="true">Minimap</button></div><div id="treeViewport" class="treeViewport" tabindex="0" aria-label="Character relationship workspace">
+          <div id="treeStage" class="treeStage"><svg id="treeLines" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg><div id="treeNodes"></div><div id="treeGroups"></div></div>
+        </div>
+        <svg id="tree44Mini" class="tree44Mini" aria-label="Tree overview; click to navigate" role="img"></svg></div>
+        <details id="treeLegend" class="treeLegend"><summary>Relationship color legend <span class="legendHint">Show all relationship types</span></summary><div id="treeLegendItems" class="treeLegendItems"></div></details>
+        <div class="treeEditPanel">
+          <div class="treeEditTitle"><div><h2>Edit connections</h2><p>Connections from the character profiles appear automatically. Set what they mean here, or add and remove connections.</p></div></div>
+          <div id="treeConnectionList" class="treeConnectionList"></div>
+          <div class="treeConnectForm">
+            <label>From character<select id="treeFrom"></select></label>
+            <fieldset class="treeTargetsField"><legend>Link to characters (choose as many as you want)</legend><div id="treeTargets" class="treeTargets" role="group" aria-label="Target characters"></div></fieldset>
+            <label>Relationship<select id="treeNewType"></select></label>
+            <button id="treeConnectBtn" class="primary" type="button">+ Link selected</button>
+          </div>
+          <p class="treeFootnote">You can link one character to any number of characters. For directional relationships, “parent of” means the first character is the parent of the selected characters. Relationships and notes stay in the characters’ USB JSON files; dragged positions are saved separately in this novel’s <code>character-tree.json</code>.</p>
+        </div>
+      </section>
+      <section id="timelineView" class="timelineView hidden" aria-labelledby="timelineViewTitle">
+        <div class="profileNav"><button id="timelineShelfBtn" class="textButton" type="button">Bookshelf</button><span class="navSep">/</span><button id="timelineCharsBtn" class="textButton" type="button">All characters</button><span class="navSep">/</span><button id="timelineTreeBtn" class="textButton" type="button">Character tree</button><span class="navSep">/</span><span>Timeline</span></div>
+        <div class="novelHeading"><div><p class="pageKicker">STORY CHRONOLOGY</p><h1 id="timelineViewTitle">Timeline</h1><p>Events added in character profiles appear here automatically. Add your own events, choose the people involved, and set the order.</p></div><button id="addTimelineEventBtn" type="button" class="primary">＋ Add Event</button></div>
+        <div class="timelineViewControls"><nav id="timelineViewNav" class="timelineViewNav" aria-label="Timeline views"><button type="button" data-mode="standard" aria-pressed="true">Standard</button><button type="button" data-mode="graph" aria-pressed="false">Graph</button><button type="button" data-mode="hourly" aria-pressed="false">Hourly</button></nav>
+        <div class="timelineToolbar"><div class="timelineModes"><button id="timelineAllMode" type="button" class="timelineMode selected">All Characters</button><button id="timelineCharacterMode" type="button" class="timelineMode">By Character</button></div><label id="timelineFilterWrap" class="hidden">Character <select id="timelineCharacterFilter"></select></label><span id="timelineEventCount" class="count"></span></div></div>
+        <div id="timelineEntries" class="timelineEntries"></div>
+        <section id="timelineVisual" class="timelineVisual hidden" aria-label="Visual timeline"></section>
+        <p id="timelineStandardTip" class="timelineTip">Date is optional. Events with known years are grouped chronologically; within a year, use the arrows to change the order. Relative or undated events are kept in a separate group. No story events are generated from freeform notes automatically.</p>
+      </section>
+      <section id="manuscriptView" class="manuscriptView hidden" aria-labelledby="manuscriptTitle">
+        <nav class="profileNav" aria-label="Manuscript navigation"><button id="manuscriptShelfBtn" class="textButton" type="button">Bookshelf</button><span class="navSep">/</span><button id="manuscriptNovelBtn" class="textButton" type="button">All characters</button><span class="navSep">/</span><span class="navNow" aria-current="page">Manuscript</span></nav>
+        <div id="msNav" class="msNav" aria-label="Manuscript workstations"><button type="button" class="quiet" data-mode="reader" aria-pressed="true">▤ Manuscript Reader</button><button type="button" class="quiet" data-mode="desk" aria-pressed="false">✎ Writing Desk</button></div>
+        <section id="msDesk" class="msDesk hidden" aria-label="Writing Desk"><div class="msDeskHeader"><div><p class="pageKicker">NOVEL WORKSPACE</p><h1>Writing Desk</h1><p id="msDeskNovel" class="muted"></p><p class="muted">Your own separate plain-text draft. The imported reference is never changed.</p></div><div class="msActions"><button id="msDraftSave" class="primary" type="button">Save draft</button><button id="msDraftCopy" class="quiet" type="button">Copy All</button><button id="msDraftAdd" class="quiet" type="button">Add to Manuscript</button><button id="msFocus" class="quiet" type="button">Focus mode</button><button id="msDraftTxt" class="quiet" type="button">Export TXT</button><button id="msDraftDocx" class="quiet" type="button">Export Word</button><span class="msClearPair"><button id="msDraftClear" class="quiet" type="button">Clear All</button><button id="msDraftUndo" class="quiet" type="button">Undo</button></span></div></div><label for="msDraftText" class="muted">Draft text</label><textarea id="msDraftText" maxlength="2000000" spellcheck="true" placeholder="Begin writing here…" readonly></textarea><div class="msDeskFooter"><span id="msDraftStatus" role="status">Opening draft…</span><span id="msDraftCount">0 words</span></div><p class="helper">Save regularly (Ctrl+S). Leaving the workspace attempts a verified save. Export creates a separate file; never close the browser with unsaved work.</p><details id="msDeskAdditions"><summary>Manage manuscript additions</summary><button id="msDeskRetryMarks" class="quiet hidden" type="button">Retry saving manuscript changes</button><div id="msDeskAddList"></div></details></section>
+        <div id="msReaderPanel"><div class="manuscriptHeading"><div><p class="pageKicker">NOVEL REFERENCE · READ ONLY</p><h1 id="manuscriptTitle">Manuscript</h1><p id="manuscriptDescription" class="muted">Read an imported copy. Your working draft stays untouched.</p></div><div class="manuscriptActions"><label class="quiet fileLabel" for="manuscriptFileInput" id="manuscriptImportLabel">↑ Import manuscript</label><input id="manuscriptFileInput" type="file" accept=".docx,.pdf,.txt,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden><button id="msDownloadMenu" type="button" class="quiet hidden">↓ Download Manuscript</button><button id="manuscriptRemoveBtn" type="button" class="dangerOutline hidden">Remove copy</button></div></div>
+        <div id="manuscriptDropZone" class="fileDropZone" role="group" aria-label="Drop manuscript PDF, Word, or text file"><strong>Drop a manuscript here</strong><span>PDF · DOCX · TXT — or use the Import manuscript button above</span></div>
+        <div id="manuscriptEmpty" class="manuscriptEmpty"><div class="bigGlyph">▤</div><h2>No manuscript imported</h2><p>Import a DOCX, PDF, or TXT file to read a separate copy within this novel. Your original remains unchanged.</p><label class="primary fileLabel" for="manuscriptFileInput">↑ Import manuscript</label></div>
+        <div id="manuscriptReady" class="manuscriptReady hidden">
+          <div class="manuscriptFileInfo"><div><strong id="manuscriptFileName"></strong><span id="manuscriptFileDetails" class="muted"></span></div><span class="readOnlyPill">◈ Read only</span></div>
+          <div class="manuscriptReaderShell"><div class="manuscriptMain">
+          <div id="manuscriptTextLayout" class="manuscriptTextLayout">
+            <aside class="manuscriptChapters"><div class="readerAsideHeading">CONTENTS</div><div id="manuscriptChapters"></div></aside>
+            <div class="readingWorkspace"><div class="readingToolbar"><span id="manuscriptChapterIndicator">Reading view</span><div class="readerTextControls"><button id="readerSmallerBtn" type="button" class="quiet" aria-label="Decrease font size">A−</button><button id="readerLargerBtn" type="button" class="quiet" aria-label="Increase font size">A+</button></div></div><div id="msQuickTools" class="msActions msQuickTools hidden"><button id="msQuickChapter" type="button" class="quiet">＋ Chapter</button><button id="msQuickHighlight" type="button" class="quiet">Highlight selection</button><label for="msQuickColor">Color</label><select id="msQuickColor"><option value="yellow">Yellow</option><option value="green">Green</option><option value="blue">Blue</option><option value="pink">Pink</option><option value="purple">Purple</option></select><span id="msSelectionStatus" class="muted" aria-live="polite">Click a paragraph or select text</span></div><div id="manuscriptText" class="manuscriptText" tabindex="0" aria-label="Read-only manuscript text"></div></div>
+          </div>
+          <div id="manuscriptPdfLayout" class="manuscriptPdfLayout hidden"><div class="readingToolbar"><span>PDF · Original page layout</span><div class="readerPageControls"><label>Page <input id="manuscriptPdfPage" type="number" min="1" value="1" aria-label="PDF page number"></label><button id="manuscriptPdfGo" type="button" class="quiet">Go</button><button id="manuscriptPdfOpen" type="button" class="quiet">Open in new tab</button></div></div><iframe id="manuscriptPdfFrame" title="Read-only PDF manuscript viewer"></iframe><p class="helper">Use the PDF viewer's built-in page and bookmark controls where available.</p></div>
+          </div>
+          <aside id="manuscriptMentionsPanel" class="manuscriptMentionsPanel" aria-label="Character mentions">
+            <div class="readerAsideHeading">CHARACTERS IN THIS NOVEL</div>
+            <p id="manuscriptMentionsIntro" class="muted">Select a character to find manuscript mentions.</p>
+            <div id="manuscriptCharacterList" class="manuscriptCharacterList"></div>
+            <div class="manuscriptMatchesHeading"><strong id="manuscriptMatchCounter">Select a character</strong><div><button id="manuscriptPrevMatch" type="button" class="quiet" disabled aria-label="Previous mention">↑</button><button id="manuscriptNextMatch" type="button" class="quiet" disabled aria-label="Next mention">↓</button></div></div>
+            <div id="manuscriptMentionList" class="manuscriptMentionList"></div>
+          </aside></div>
+          <section id="annotationPanel" class="annotationPanel" aria-label="Manuscript notes">
+            <div class="annotationHeading"><h2>Manuscript notes</h2><div><button id="addPassageNote" class="quiet" type="button">＋ Passage note</button><button id="addChapterNote" class="quiet" type="button">＋ Chapter / page note</button></div></div>
+            <p class="muted" id="annotationHint">Select text in the manuscript to attach a passage note, or create a chapter note. Notes never modify the source document.</p>
+            <div id="annotationList" class="annotationList"></div>
+          </section>
+          <section id="msTools" class="annotationPanel hidden" aria-label="Chapter Manager and Highlighter"><h2>Chapter Manager &amp; Highlighter</h2><p class="muted">Click a paragraph to start a chapter there, or select text within one paragraph to highlight. Your original manuscript stays unchanged.</p><div class="msActions"><button id="msAddChapter" class="quiet" type="button">＋ Chapter marker</button><label for="msColor">Highlight color</label><select id="msColor"><option value="yellow">Yellow</option><option value="green">Green</option><option value="blue">Blue</option><option value="pink">Pink</option><option value="purple">Purple</option></select><button id="msAddHighlight" class="primary" type="button">Highlight selection</button></div><details open><summary>Manage chapters and highlights</summary><div class="msActions"><label for="msHighlightFilter">Filter highlights</label><select id="msHighlightFilter"><option value="all">All colors</option><option value="yellow">Yellow</option><option value="green">Green</option><option value="blue">Blue</option><option value="pink">Pink</option><option value="purple">Purple</option></select><span id="msMarkSummary" class="muted"></span></div><div id="msMarkList"></div></details><details id="msReaderAdditions"><summary>Manage manuscript additions</summary><label><input id="msShowAdditionLabels" type="checkbox" checked> Show added-writing labels</label><div id="msReaderAddList"></div></details></section><p id="msPdfLimit" class="helper hidden">Chapter markers, added writing and text highlighting are available for DOCX and TXT references. For PDF, continue using the existing page notes and notes report.</p><button id="msRetryMarks" type="button" class="quiet hidden">Retry saving markings</button>
+          <div id="manuscriptReaderStatus" class="readerStatus" role="status"></div>
+        </div></div>
+      </section>
+      <section id="librarySearchView" class="librarySearchView hidden" aria-labelledby="librarySearchTitle">
+        <div class="profileNav"><button id="searchShelfBtn" class="textButton" type="button">Bookshelf</button><span class="navSep">/</span><span>Search library</span></div>
+        <p class="pageKicker">WRITER LIBRARY</p><h1 id="librarySearchTitle">Universal Search</h1>
+        <p>Search character names, profile fields, notes, relationships, and timeline events across this writer's books.</p>
+        <div class="searchBar"><input id="globalSearchInput" type="search" placeholder="Search characters and events…" aria-label="Search across this writer's library"><button id="runSearchBtn" type="button" class="primary">Search</button></div>
+        <div id="searchResults" class="searchResults"><p class="muted">Enter a term to start searching your USB library.</p></div>
+      </section>
+      <div id="emptyView" class="emptyView">
+        <div class="bigGlyph">✦</div>
+        <h1 id="emptyTitle">Your writing library</h1>
+        <p id="emptyDescription">Create a novel to get started.</p>
+        <button id="emptyAction" class="primary" type="button">Create a novel</button>
+      </div>
+      <section id="editor" class="editor hidden">
+        <div class="profileNav">
+          <button id="profileShelfBtn" class="textButton" type="button">Bookshelf</button>
+          <span class="navSep">/</span>
+          <span id="profileBookName" class="navBook">Novel</span>
+          <span class="navSep">/</span>
+          <button id="profileNovelBtn" class="textButton" type="button">All characters</button>
+          <span class="navSep">/</span>
+          <button id="profileTreeBtn" class="textButton" type="button">Character tree</button>
+          <span class="navSep">/</span><button id="profileTimelineBtn" class="textButton" type="button">Timeline</button>
+          <span class="navSep">/</span>
+          <span id="profileNavName" class="navNow">Character</span>
+        </div>
+        <div class="characterHeader">
+          <div class="portrait" id="portrait" aria-label="Character portrait"><span class="silhouette">♟</span></div>
+          <div class="characterTitle">
+            <div class="eyebrow">CHARACTER PROFILE</div>
+            <h1 id="characterName">Character</h1>
+            <div class="timestamp" id="lastSavedLabel"></div>
+            <div class="portraitActions">
+              <label class="quiet fileLabel" for="portraitInput">Upload portrait</label>
+              <input id="portraitInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+              <button id="removePortraitBtn" type="button" class="textButton">Remove portrait</button>
+            </div>
+          </div>
+          <div class="profileHeaderActions"><button id="importCharacterProfileBtn" class="quiet" type="button">⇩ Import updates</button><button id="revisionHistoryBtn" class="quiet" type="button">↶ Revision history</button><button id="deleteCharacterBtn" class="dangerText" type="button">Delete character</button></div>
+        </div>
+        <div id="sections"></div>
+      </section>
+    </main>
+  </div>
+
+  <input id="characterImportFile" type="file" accept=".json,application/json" hidden>
+  <dialog id="importMatchDialog" class="importMatchDialog" aria-labelledby="importMatchTitle">
+    <div class="dialogBody">
+      <h2 id="importMatchTitle">Check possible matches</h2>
+      <p id="importMatchDescription" class="helper"></p>
+      <div id="importMatchList" class="importMatchList"></div>
+      <div class="dialogActions"><button id="importMatchCancel" type="button" class="quiet">Cancel</button><button id="importMatchCreate" type="button" class="primary">Create new instead</button></div>
+    </div>
+  </dialog>
+  <dialog id="importCompareDialog" class="importFullDialog" aria-labelledby="importCompareTitle">
+    <div class="importDialogBody">
+      <div class="importDialogHeading"><div><p class="eyebrow">CHARACTER IMPORT · REVIEW ONLY</p><h2 id="importCompareTitle">Compare character</h2><p id="importCompareHint" class="helper"></p></div><button id="importCompareClose" type="button" class="quiet">Cancel</button></div>
+      <div class="importCompareColumnTitles"><strong>Existing profile <span>(editable draft)</span></strong><strong>Proposed update <span>(read-only · copyable)</span></strong></div>
+      <div id="importComparisonFields" class="importComparisonFields"></div>
+      <div class="importFooter"><p id="importCompareStatus" role="status">Nothing is saved until you choose Save changes.</p><div class="dialogActions"><button id="importCompareCreateDifferent" type="button" class="quiet">Create as new character</button><button id="importCompareCancel" type="button" class="quiet">Cancel</button><button id="importCompareSave" type="button" class="primary">Save changes to USB</button></div></div>
+    </div>
+  </dialog>
+  <dialog id="importNewDialog" class="importFullDialog" aria-labelledby="importNewTitle">
+    <div class="importDialogBody">
+      <div class="importDialogHeading"><div><p class="eyebrow">CHARACTER IMPORT · UNSAVED DRAFT</p><h2 id="importNewTitle">New Character Editor</h2><p class="helper">Review and edit these fields. The character is created only when you select Save new character.</p></div><button id="importNewClose" type="button" class="quiet">Cancel</button></div>
+      <div id="importNewFields" class="importNewFields"></div>
+      <div class="importFooter"><p id="importNewStatus" role="status">No character file has been created.</p><div class="dialogActions"><button id="importNewCancel" type="button" class="quiet">Cancel</button><button id="importNewSave" type="button" class="primary">Save new character</button></div></div>
+    </div>
+  </dialog>
+  <dialog id="deleteWriterDialog" class="deleteDialog" aria-labelledby="deleteWriterHeading">
+    <div class="deleteDialogBody">
+      <div class="deleteWarningIcon" aria-hidden="true">!</div>
+      <h2 id="deleteWriterHeading">Permanently delete writer?</h2>
+      <p>Delete <strong id="deleteWriterName"></strong> and every book, character, portrait, timeline, tree, and revision belonging to this writer?</p>
+      <p class="deleteWarningText">There is no Undo for this action. Back up this writer first. A failed USB deletion may leave a partially removed folder that needs inspection.</p>
+      <label class="deleteWriterLabel">Type the exact writer name to confirm
+        <input id="deleteWriterConfirmInput" type="text" autocomplete="off" spellcheck="false" aria-label="Type the exact writer name to delete">
+      </label>
+      <div class="dialogActions"><button id="cancelDeleteWriterBtn" class="quiet" type="button">Cancel</button><button id="confirmDeleteWriterBtn" class="dangerConfirm" type="button" disabled>Delete writer and all data</button></div>
+    </div>
+  </dialog>
+  <dialog id="writerFolderImportDialog" class="backupDialog" aria-labelledby="writerFolderImportHeading">
+    <div class="dialogBody">
+      <h2 id="writerFolderImportHeading">Review writer folder</h2>
+      <p id="writerFolderImportSummary"></p>
+      <p id="writerFolderImportWarning" class="helper"></p>
+      <label class="restoreNameLabel" for="writerFolderImportName">Name for the new writer
+        <input id="writerFolderImportName" type="text" maxlength="100" autocomplete="off">
+      </label>
+      <p id="writerFolderImportStatus" class="helper" role="status" aria-live="polite">Nothing has been changed.</p>
+      <div class="dialogActions">
+        <button id="cancelWriterFolderImportBtn" class="quiet" type="button">Cancel</button>
+        <button id="confirmWriterFolderImportBtn" class="primary" type="button">Add writer</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="nameDialog">
+    <form method="dialog" id="nameForm" class="dialogBody">
+      <h2 id="nameDialogTitle">New item</h2>
+      <label id="nameDialogLabel" for="nameInput">Name</label>
+      <input id="nameInput" maxlength="100" required autocomplete="off">
+      <p id="nameDialogHint" class="helper"></p>
+      <div class="dialogActions">
+        <button value="cancel" class="quiet" type="button" id="cancelNameBtn">Cancel</button>
+        <button value="ok" class="primary" type="submit">Create</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="deleteDialog" class="deleteDialog" aria-labelledby="deleteDialogTitle" aria-describedby="deleteDialogDescription">
+    <div class="deleteDialogBody">
+      <div class="deleteWarningIcon" aria-hidden="true">!</div>
+      <h2 id="deleteDialogTitle">Are you sure?</h2>
+      <p id="deleteDialogDescription"></p>
+      <p class="deleteWarningText">This action is permanent. Files deleted from the flash drive may not be recoverable. Make a backup first if you might need them again.</p>
+      <div class="dialogActions">
+        <button id="cancelDeleteBtn" class="quiet" type="button">Cancel</button>
+        <button id="confirmDeleteBtn" class="dangerConfirm" type="button">Yes, delete</button>
+      </div>
+    </div>
+  </dialog>
+  <dialog id="tree44GroupDialog" class="tree44Dialog"><form id="tree44GroupForm"><h2>Character group</h2><label>Group name <input id="tree44GroupName" type="text" maxlength="100" placeholder="Parents’ names or a custom name"></label><label>Color <input id="tree44GroupColor" type="color" value="#7397ba"></label><p class="muted">Choose members. A character can belong to one visual group. This does not change profiles or relationships.</p><div id="tree44Members" class="tree44Members"></div><div class="tree44Actions"><button id="tree44Dissolve" type="button">Dissolve group</button><button id="tree44GroupCancel" type="button">Cancel</button><button class="primary" type="submit">Save group</button></div></form></dialog>
+  <dialog id="tree44ManageDialog" class="tree44Dialog"><form method="dialog"><h2>Manage groups</h2><div id="tree44ManageList" class="tree44Members"></div><button type="submit">Close</button></form></dialog>
+  <dialog id="tree44SharedDialog" class="tree44Dialog"><form method="dialog"><h2>Link child to both parents?</h2><p id="tree44SharedText"></p><div class="tree44Actions"><button value="cancel">Cancel</button><button class="primary" value="link">Create relationships</button></div></form></dialog>
+  <dialog id="treeDropDialog" class="treeDropDialog" aria-labelledby="treeDropTitle" aria-describedby="treeDropDescription">
+    <div class="dialogBody">
+      <h2 id="treeDropTitle">Link these characters?</h2>
+      <p id="treeDropDescription"></p>
+      <label for="treeDropType">Relationship</label>
+      <select id="treeDropType"></select>
+      <div class="dialogActions">
+        <button id="treeDropCancel" type="button" class="quiet">Cancel</button>
+        <button id="treeDropConfirm" type="button" class="primary">Link characters</button>
+      </div>
+      <p class="helper">The dragged card returns to its original position so cards don't overlap. Connections save to the USB folder.</p>
+    </div>
+  </dialog>
+  <dialog id="annotationEditDialog" class="backupDialog" aria-labelledby="annotationDialogTitle"><form id="annotationEditForm" class="dialogBody"><h2 id="annotationDialogTitle">Add manuscript note</h2><p id="annotationAnchorPreview" class="helper"></p><label for="annotationTextInput">Your note</label><textarea id="annotationTextInput" rows="5" maxlength="30000" required></textarea><div class="dialogActions"><button type="button" id="annotationCancel" class="quiet">Cancel</button><button type="submit" class="primary">Save note</button></div></form></dialog>
+  <dialog id="timelineEventDialog" class="timelineEventDialog" aria-labelledby="timelineDialogHeading">
+    <form id="timelineEventForm" class="dialogBody">
+      <h2 id="timelineDialogHeading">Add Timeline Event</h2>
+      <div class="timelineFormGrid"><label class="wide">Event title<input id="eventTitleInput" maxlength="180" required placeholder="Event title"></label><label>Year (optional)<input id="eventYearInput" type="number" min="-9999" max="9999" placeholder="2008"></label><label>Date or relative time<input id="eventDateInput" maxlength="100" placeholder="July 12, or three days later"></label></div>
+      <details id="tlTimingFields" class="tlTimingFields" hidden><summary>Optional day, time &amp; color</summary><div class="tlTimingGrid"><label>Day type<select id="tlDayType"><option value="none">No exact day</option><option value="date">Calendar date</option><option value="story">Numbered story day</option></select></label><label id="tlDateWrap" hidden>Calendar date<input id="tlEventDate" type="date" min="0001-01-01" max="9999-12-31"></label><label id="tlStoryWrap" hidden>Story day<input id="tlEventStoryDay" type="number" min="1" max="999999" step="1" placeholder="1"></label><label>Start time<input id="tlStartTime" type="time"></label><label>End time (optional)<input id="tlEndTime" type="time"></label><label class="tlCheck"><input id="tlNextDay" type="checkbox"> Ends next day</label><label>Event color<select id="tlEventColor"><option value="default">Default</option><option value="blue">Blue</option><option value="green">Green</option><option value="purple">Purple</option><option value="amber">Amber</option><option value="rose">Rose</option><option value="teal">Teal</option></select></label><p class="helper tlWide">All fields are optional. A calendar date supplies the year if blank. Times without an exact day stay unplaced; durations can span midnight but must be shorter than 24 hours.</p><p id="tlPrecisionError" class="errorText tlWide" role="alert"></p></div></details>
+      <fieldset class="eventCharacterField"><legend>Characters involved (choose any)</legend><div id="eventCharacterChoices" class="eventCharacterChoices"></div></fieldset>
+      <label>Event notes<textarea id="eventNotesInput" rows="4" placeholder="Describe this event…"></textarea></label>
+      <div class="dialogActions"><button id="cancelEventBtn" type="button" class="quiet">Cancel</button><button class="primary" type="submit">Save event</button></div>
+    </form>
+  </dialog>
+  <dialog id="revisionCompareDialog" class="revisionCompareDialog" aria-labelledby="revisionCompareHeading"><div class="dialogBody"><h2 id="revisionCompareHeading">Compare character revisions</h2><p class="helper">View saved snapshots side by side. Comparing never changes USB files.</p><div class="revisionSelectors"><label>Older / left<select id="compareRevisionLeft"></select></label><label>Newer / right<select id="compareRevisionRight"></select></label></div><div id="revisionCompareBody" class="revisionCompareBody"></div><div class="dialogActions"><button id="closeRevisionCompareBtn" class="quiet" type="button">Close comparison</button></div></div></dialog>
+  <dialog id="storageStatusDialog" class="backupDialog" aria-labelledby="storageStatusHeading">
+    <div class="dialogBody">
+      <h2 id="storageStatusHeading">Storage &amp; recovery status</h2>
+      <p class="helper">The recovery snapshot exists only while this tab is open; browser reload or closing destroys it. Imported manuscript copies are excluded from RAM recovery; they remain in regular writer ZIP backups. Keep your original manuscripts.</p>
+      <div id="storageStatusDetails" class="storageStatusDetails"></div>
+      <div class="backupReminderRow"><label for="backupReminderDays">Remind me to export a writer ZIP</label>
+        <select id="backupReminderDays"><option value="0">Never</option><option value="1">Every day</option><option value="7">Every 7 days</option><option value="14">Every 14 days</option><option value="30">Every 30 days</option></select></div>
+      <p id="lastBackupExportLabel" class="helper"></p>
+      <p class="helper">Backup reminder preferences and last download initiation are stored in this browser only. They do not confirm that a downloaded ZIP was copied to another device.</p>
+      <div class="dialogActions"><button id="closeStorageStatusBtn" type="button" class="primary">Close</button></div>
+    </div>
+  </dialog>
+  <dialog id="recoveryDialog" class="backupDialog" aria-labelledby="recoveryHeading">
+    <div class="dialogBody"><h2 id="recoveryHeading">Storage recovery</h2>
+      <p id="recoveryReason"></p>
+      <div id="recoveryFolderHelp" class="recoveryHelp">
+        <p id="recoveryFolderRejected" class="hidden">Some folders, including Documents, may need a separate folder inside them.</p>
+        <p>If you already have a <strong>Character Bookshelf Back-up</strong> folder on a working drive, choose it again. Previous recoveries will not be overwritten.</p>
+        <p>Otherwise, choose a place such as Documents and:</p>
+        <ol><li>Click <strong>New folder</strong>.</li><li>Give it this name:</li></ol>
+        <div class="recoveryNameRow"><input id="recoveryFolderName" aria-label="Suggested folder name" value="Character Bookshelf Back-up" readonly><button id="copyRecoveryFolderBtn" class="quiet" type="button">Copy</button></div>
+        <span id="recoveryCopyFeedback" class="helper" role="status"></span>
+        <p>3. Open your new folder and click <strong>Select Folder</strong>.</p>
+      </div>
+      <p id="recoverySaveStatus" role="status" class="recoverySaveStatus"></p>
+      <p class="helper"><strong>Keep Character Bookshelf open until recovery is complete.</strong> Only work available in this tab can be recovered. Imported manuscript copies and map source images are not included; some other files may be missing.</p>
+      <div class="dialogActions recoveryActions">
+        <button id="saveRecoveryElsewhereBtn" type="button" class="primary">Choose new location</button>
+        <button id="openRecoveredLibraryBtn" type="button" class="primary hidden">Continue working</button>
+        <button id="retryRecoveryOriginalBtn" type="button" class="quiet">Try original location again</button>
+        <button id="closeRecoveryDialogBtn" type="button" class="quiet">Close for now</button>
+      </div>
+      <details class="recoveryOtherOptions"><summary>Other recovery options</summary><p class="helper">If you cannot choose a folder, download a ZIP instead. You will need to extract it before opening the recovered library.</p><button id="downloadRecoveryZipBtn" type="button" class="quiet">Download emergency ZIP</button> <button id="downloadRecoveryReportBtn" type="button" class="quiet hidden">Download recovery report</button><p id="recoveryTechnical" class="helper"></p></details>
+    </div>
+  </dialog>
+  <dialog id="backupDialog" class="backupDialog" aria-labelledby="backupDialogTitle"><div class="dialogBody"><h2 id="backupDialogTitle">Backup &amp; restore</h2><p class="helper">Writer ZIPs include all books, character JSON, pictures, timelines, trees, and revision files. They stay on your computer.</p><div class="backupActions"><button id="exportWriterZipBtn" class="primary" type="button">↓ Export selected writer ZIP</button><button id="backupImportNovelBtn" class="quiet" type="button">↑ Import novel into current bookshelf</button><button id="restoreWriterZipBtn" class="quiet" type="button">↑ Restore writer from ZIP</button><button id="copyLibraryFolderBtn" class="quiet" type="button">▣ Copy full library to another folder (legacy backup)</button></div><p id="backupDialogStatus" class="helper" role="status"></p><div class="dialogActions"><button id="closeBackupBtn" class="quiet" type="button">Close</button></div></div></dialog>
+  <input id="writerBackupFileInput" type="file" accept=".zip,application/zip" hidden>
+  <dialog id="restorePreviewDialog" class="backupDialog" aria-labelledby="restorePreviewHeading"><div class="dialogBody"><h2 id="restorePreviewHeading">Review writer backup</h2><p id="restorePreviewDetails"></p><p class="helper">Restoration creates a NEW writer profile; it never overwrites your existing writer or character files. Confirm only after checking the details.</p><label class="restoreNameLabel">Name for restored writer<input id="restoreWriterName" type="text" maxlength="100" placeholder="Writer name (Restored)"></label><p id="restorePreviewStatus" class="helper" role="status"></p><div class="dialogActions"><button id="cancelRestoreBtn" class="quiet" type="button">Cancel</button><button id="restoreAsNovelBtn" class="quiet" type="button">Import a novel instead</button><button id="confirmRestoreBtn" class="primary" type="button">Restore as separate writer</button></div></div></dialog>
+  <input id="novelTransferFile" type="file" accept=".json,.zip,application/json,application/zip" hidden>
+  <dialog id="ntExportDialog" class="backupDialog" aria-labelledby="ntExportHeading"><div class="dialogBody"><h2 id="ntExportHeading">Export novel</h2><p class="helper">Choose a file type. Both include the novel and its associated files.</p><div class="backupActions"><button id="ntExportZip" type="button" class="primary">Download ZIP</button><p class="helper">Recommended for large novels and backups.</p><button id="ntExportJson" type="button" class="quiet">Download JSON</button><p class="helper">A single file for direct import. Up to 48 MiB of novel data (64 MiB JSON file).</p></div><div class="dialogActions"><button id="ntExportCancel" class="quiet" type="button">Cancel</button></div></div></dialog>
+  <dialog id="ntDialog" class="backupDialog" aria-labelledby="ntHeading"><div class="dialogBody"><h2 id="ntHeading">Import novel</h2><p id="ntDestination"></p><label for="ntBookChoice">Novel to import</label><select id="ntBookChoice" style="width:100%;max-width:100%"></select><p id="ntPreview" class="helper"></p><p class="helper">This adds a separate novel to your bookshelf. Your existing novels will not be replaced. Keep the original file as a backup.</p><p id="ntStatus" role="status" class="helper"></p><div class="dialogActions"><button id="ntCancel" class="quiet" type="button">Cancel</button><button id="ntConfirm" class="primary" type="button" disabled>Import novel</button></div></div></dialog>
+  <dialog id="revisionHistoryDialog" class="revisionHistoryDialog" aria-labelledby="revisionHistoryHeading"><div class="dialogBody"><h2 id="revisionHistoryHeading">Character Revision History</h2><p class="helper">Saved snapshots from earlier editing sessions. Restoring a revision first backs up your current profile.</p><div id="revisionHistoryList" class="revisionHistoryList"></div><div class="dialogActions"><button id="closeRevisionsBtn" type="button" class="quiet">Close</button></div></div></dialog>
+  <footer class="appFooter" id="appFooter">
+    <div class="footerBrand"><span class="footerSymbol" aria-hidden="true">✦</span> Character Bookshelf</div>
+    <div class="footerLinks"><button id="footerStorageBtn" type="button" class="footerLink">Storage status</button><button id="releaseNotesBtn" type="button" class="footerLink">Release notes</button><button id="footerTutorialBtn" type="button" class="footerLink">Tutorial</button><span id="footerVersion" class="footerVersion">v4.5.10</span></div>
+  </footer>
+  <dialog id="tutorialDialog" class="tutorialDialog" aria-labelledby="tutorialDialogTitle">
+    <div class="tutorialDialogBar"><strong id="tutorialDialogTitle">Getting Started · Character Bookshelf</strong><div><button id="tutorialPopBtn" type="button" class="quiet">↗ Pop out</button><button id="tutorialCloseBtn" type="button" class="primary">Close</button></div></div>
+    <iframe id="tutorialFrame" title="Character Bookshelf illustrated tutorial" loading="lazy" src="tutorial.html?v=4.5.10"></iframe>
+  </dialog>
+  <dialog id="releaseHistoryDialog" class="releaseHistoryDialog" aria-labelledby="releaseHistoryTitle"><div class="dialogBody"><div class="releaseHistoryHeading"><div><p class="pageKicker">APPLICATION HISTORY</p><h2 id="releaseHistoryTitle">Release notes</h2></div><button id="closeReleaseHistoryBtn" type="button" class="quiet">Close</button></div><p class="helper">The evolution of Character Bookshelf, beginning with its first working USB release.</p><div id="releaseHistoryList" class="releaseHistoryList"></div></div></dialog>
+  <!-- Dedicated in-app page: not a dialog. The writer's authorized directory handle remains in the parent tab. -->
+  <section id="worldMapsHostPage" class="cb-maps-page" aria-label="World Maps workspace" hidden>
+    <iframe id="worldMapsHostFrame" title="World Maps workspace" allow="clipboard-write"></iframe>
+  </section>
+  <div id="toast" class="toast hidden" role="alert"></div>
+<dialog id="msAdditionDialog"><div class="dialogBody"><h2 id="msAdditionTitle">Add to Manuscript</h2><p><strong>Your original manuscript will remain unchanged.</strong> New writing is added only to your Character Bookshelf copy and will be included when you export your updated manuscript.</p><label for="msAdditionPosition">Where should this writing go?</label><select id="msAdditionPosition"><option value="keep" hidden disabled>Keep current location</option><option value="end">End of manuscript</option><option value="chapter">End of an existing chapter</option><option value="new">Create a new chapter at the end</option><option value="paragraph">Choose a custom location</option></select><div id="msAdditionChapterWrap" class="hidden"><label for="msAdditionChapter">Chapter</label><select id="msAdditionChapter"></select></div><div id="msAdditionNewWrap" class="hidden"><label for="msAdditionNewTitle">New chapter title (optional)</label><input id="msAdditionNewTitle" maxlength="200"></div><div id="msAdditionParagraphWrap" class="hidden"><p class="muted">Continue to the Manuscript Reader to choose where your writing belongs.</p><input id="msAdditionParagraph" type="hidden"><p id="msAdditionPreview" hidden></p></div><label for="msAdditionText">Writing to include</label><textarea id="msAdditionText" rows="6" maxlength="2000000"></textarea><p id="msAdditionError" class="errorText" role="status"></p><div class="dialogActions"><button id="msAdditionCancel" type="button" class="quiet">Cancel</button><button id="msAdditionConfirm" type="button" class="primary">Add to Manuscript</button></div></div></dialog>
+<dialog id="msDownloadDialog"><div class="dialogBody"><h2>Download Manuscript</h2><div id="msDownloadChoices" class="msDownloadChoices"><button id="msOriginalDownload" type="button" class="quiet">Original Manuscript</button><p class="muted">Your original uploaded document, unchanged.</p><button id="msExtendedDownload" type="button" class="quiet">Extended Manuscript</button><p class="muted">Includes writing added in Character Bookshelf.</p><button id="exportAnnotatedBtn" class="quiet" type="button">↓ Export source notes PDF</button><p class="muted">Existing annotated reference / PDF notes report. Does not include added writing; use Custom Export for the combined text and notes.</p><button id="msCustomDownload" type="button" class="quiet">Custom Export</button><p class="muted">Choose chapter markers, highlights, notes and file format.</p><button id="msAddedDownload" type="button" class="quiet">Added writing only (TXT)</button></div><section id="msDownloadSettings" class="hidden"><h3 id="msDownloadTitle">Download Extended Manuscript</h3><p id="msExtendedNotice">Added text may not match your original manuscript's formatting. Review your exported document before submission or publication, as some adjustments may be necessary.</p><p class="muted">Your original uploaded manuscript remains unchanged and is available to download separately.</p><p class="helper">Exports readable text in a new file, not the original Word layout. Images, tables and complex formatting may not carry over. For PDF sources, use the existing notes report.</p><div class="msExportFields"><label for="msExportFormat">File format</label><select id="msExportFormat"><option value="docx">Word (.docx)</option><option value="pdf">PDF (.pdf)</option><option value="txt">Text (.txt)</option></select><fieldset class="msExportChecklist"><legend>Include in download</legend><label><input id="msExportChapters" type="checkbox" checked> Added chapter headings</label><label><input id="msExportBreaks" type="checkbox"> Page breaks (Word / PDF)</label><label><input id="msExportHighlights" type="checkbox" checked> Highlights</label><label><input id="msExportNotes" type="checkbox"> Manuscript notes</label><label><input id="msExportAdditions" type="checkbox" checked> Writing Desk additions</label></fieldset></div></section><div class="dialogActions msExportFooter"><button id="msDownloadBack" type="button" class="quiet hidden">Back</button><button id="msDownloadClose" type="button" class="quiet">Close</button><button id="msExport" type="button" class="primary hidden">Download</button></div></div></dialog>
+<aside id="msInsertionPanel" class="msFloating hidden" aria-label="Choose manuscript insertion location"><div id="msInsertionGrip" class="msFloatHeader"><strong>Add to Manuscript</strong><button id="msInsertionCollapse" type="button" class="quiet" aria-expanded="true">−</button></div><div id="msInsertionBody"><p class="muted">Choose an Insert here button between paragraphs. Your original manuscript stays unchanged.</p><label for="msInsertionSearch">Find in manuscript</label><div class="msActions"><input id="msInsertionSearch" type="search" placeholder="Find a passage"><button id="msInsertionFind" type="button" class="quiet">Find next</button></div><p id="msInsertionStatus" role="status">No location selected.</p><label for="msInsertionText">Writing to insert</label><textarea id="msInsertionText" rows="5" readonly></textarea><label><input id="msInsertionPreview" type="checkbox" checked> Preview in manuscript</label><p id="msInsertionError" class="errorText" role="alert"></p></div><div class="msActions"><button id="msInsertionCancel" type="button" class="quiet">Cancel</button><button id="msInsertionConfirm" type="button" class="primary" disabled>Confirm</button></div></aside>
+<aside id="msEditPanel" class="msFloating hidden" aria-label="Edit added section"><div id="msEditGrip" class="msFloatHeader"><strong>Edit added section</strong><button id="msEditExpand" class="quiet" type="button" aria-expanded="false">Expand</button></div><p class="muted">Only this added section is editable.</p><textarea id="msEditText" rows="8" maxlength="2000000"></textarea><label id="msEditTitleWrap" class="hidden">Chapter title<input id="msEditTitle" maxlength="200"></label><p id="msEditCount" class="muted"></p><p id="msEditError" class="errorText" role="alert"></p><div class="msActions"><button id="msEditCancel" type="button" class="quiet">Cancel</button><button id="msEditSave" type="button" class="primary">Save changes</button></div></aside></body>
+</html>

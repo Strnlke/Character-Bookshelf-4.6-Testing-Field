@@ -1,0 +1,25 @@
+/* Character Bookshelf v4.1.4: scoped interface refinements; original shelves remain untouched. */
+.topbar{min-height:64px;height:auto;padding:8px 22px;gap:12px}
+.topbar .topactions{gap:7px}
+.topbar .topactions>.quiet,.topbar .topactions>.undoTopButton{padding:7px 10px;font-size:12px}
+.topbar #storageStatusBtn{display:none!important}
+/* Original drag-zone moved into a compact import panel, retaining its existing verified importer. */
+.novelActions{position:relative}
+.cb-import-menu{position:absolute;top:calc(100% + 8px);right:0;width:min(360px,calc(100vw - 26px));z-index:56;padding:15px;background:#162437;border:1px solid #49617c;border-radius:12px;box-shadow:0 18px 45px #000a;display:flex;flex-direction:column;gap:10px}
+.cb-import-menu[hidden]{display:none!important}
+.cb-import-menu strong{font-size:14px}
+.cb-import-menu .fileDropZone{margin:0;min-height:100px}
+.cb-import-menu .cb-upload{min-height:40px;align-self:stretch}
+.cb-import-menu .cb-description{font-size:12px;color:#9fb4cb}
+@media(max-width:750px){.topbar{padding:9px 14px;min-height:0}.topbar .topactions{gap:6px}.novelActions .cb-import-menu{right:0;max-width:calc(100vw - 26px)}}
+
+/* v4.2.1: Compact Characters page. Never alter the bookshelf or editor sidebar. */
+.novelHeading .novelTitleControl{flex:1 1 320px;min-width:min(290px,100%)}
+.novelHeading .novelActions{gap:7px;flex:0 1 auto}
+.novelHeading .novelActions>button,.novelHeading .novelActions>.fileLabel{min-height:34px;height:34px;padding:7px 10px;font-size:12px;line-height:1.15}
+.collectionHeading{gap:9px;flex-wrap:wrap;align-items:center}
+.collectionHeading .treeNavButton{padding:7px 10px;min-height:34px;height:34px;font-size:12px;line-height:1.15;white-space:nowrap;flex:0 0 auto}
+.collectionHeading .quiet{min-height:34px;height:34px;padding:7px 10px;white-space:nowrap}
+.collectionHeading .gallerySortLabel select{min-height:34px}
+@media (max-width:1100px){.novelHeading{flex-wrap:wrap}.novelHeading .novelTitleControl{flex-basis:100%}.novelHeading .novelActions{justify-content:flex-start}}
+@media (max-width:750px){.novelHeading .novelActions{gap:7px}.novelHeading .novelActions>button,.novelHeading .novelActions>.fileLabel{min-height:40px;height:auto;padding:9px 8px;white-space:normal}.collectionHeading .treeNavButton{min-height:38px;height:auto}}

@@ -1,20 +1,22 @@
-/* Character Bookshelf 4.6 Full Test 1. Local-only workspace coordination.
+/* Character Bookshelf 4.6 Full Test 2. Local-only workspace coordination.
    Full mode owns the entire library exclusively. Parallel mode permits only
    character-profile transactions; other workspace writes are deliberately gated.
    Existing library JSON formats are unchanged. */
 (() => {
 'use strict';
-const VERSION='4.6 Full Test 1', win=crypto.randomUUID(), namespace='cb46:'+location.pathname.replace(/index\.html$/,'').replace(/\/$/,'')+':';
+const VERSION='4.6 Full Test 2', win=crypto.randomUUID(), namespace='cb46:'+location.pathname.replace(/index\.html$/,'').replace(/\/$/,'')+':';
 let mode=null, library=null, rawRoot=null, releaseLease=null, leaseTask=null, channel=null, conflict=null, opening=false, syncing=false, needsSync=false, syncTimer=null, busy=false, base=null, baseId=null, pendingChild=null, lastJournalError=false, navBusy=0, syncGeneration=0, pinnedWriter=null, refreshJob=null;
-const children=new Map(), wrapped=new WeakMap(), rawByWrapper=new WeakMap();
+const children=new Map(), wrapped=new WeakMap(), rawByWrapper=new WeakMap(), pendingPaths=new Set();
+const validMode=x=>["full","parallel","view"].includes(x);
+let manualSync=false;
 const $=id=>document.getElementById(id), raw=h=>rawByWrapper.get(h)||h;
 const keyFor=(id,part)=>'character-bookshelf-v46:'+id+':'+part;
-const libraryId=m=>{if(typeof m?.createdAt!=='string'||!m.createdAt)throw Error('This library has no stable creation identity. Full Test 1 cannot safely coordinate it.');return m.createdAt;};
+const libraryId=m=>{if(typeof m?.createdAt!=='string'||!m.createdAt)throw Error('This library has no stable creation identity. Full Test 2 cannot safely coordinate it.');return m.createdAt;};
 const deny=()=>{throw new DOMException('This window is read-only outside its permitted profile editor. Use a separate Full editing session.','NotAllowedError');};
 const missing=e=>e?.name==='NotFoundError';
 function readonly(h){
  if(!h)return h;h=raw(h);if(wrapped.has(h))return wrapped.get(h);
- const p={get name(){return h.name;},get kind(){return h.kind;},queryPermission:(...a)=>h.queryPermission?.(...a)??Promise.resolve('granted'),requestPermission:(...a)=>h.requestPermission?.(...a)??Promise.resolve('granted'),isSameEntry:x=>h.isSameEntry(raw(x))};
+ const p={get name(){return h.name;},get kind(){return h.kind;},queryPermission:(o)=>h.queryPermission?.(mode==='view'?{mode:'read'}:o)??Promise.resolve('granted'),requestPermission:(o)=>h.requestPermission?.(mode==='view'?{mode:'read'}:o)??Promise.resolve('granted'),isSameEntry:x=>h.isSameEntry(raw(x))};
  if(h.kind==='directory'){
   p.getDirectoryHandle=async(name,opts)=>readonly(await h.getDirectoryHandle(name));
   p.getFileHandle=async(name,opts)=>readonly(await h.getFileHandle(name));
@@ -38,7 +40,7 @@ async function lease(id,wanted){
  if(!await ready){release();return false;}
  releaseLease=release;leaseTask=task;return true;
 }
-function release(){releaseLease?.();releaseLease=null;leaseTask=null;channel?.close();channel=null;mode=null;library=null;rawRoot=null;base=null;baseId=null;conflict=null;}
+function release(){pendingPaths.clear();needsSync=false;manualSync=false;clearTimeout(syncTimer);releaseLease?.();releaseLease=null;leaseTask=null;channel?.close();channel=null;mode=null;library=null;rawRoot=null;base=null;baseId=null;conflict=null;}
 async function resolveSelected(selected,wanted){
  if(!navigator.locks)throw Error('Web Locks is unavailable. Use current Edge or Chrome on HTTPS.');
  if(wanted==='full')return navigator.locks.request('character-bookshelf-v46:initialize',()=>resolveLibraryLocation(selected));
@@ -48,17 +50,18 @@ async function resolveSelected(selected,wanted){
  if(found.length!==1)throw Error('Select an existing library folder directly. Only Full editing can initialize a new library.');return read(found[0]);
 }
 async function connect(root,manifest,wanted){
+ if(!validMode(wanted))throw Error('Choose a valid workspace mode.');
  if(mode)throw Error('A library is already connected. Open a fresh window to change library or editing mode.');
  const id=libraryId(manifest);
  if(!await lease(id,wanted))throw Error('This library is already open in an incompatible editing mode. Close its editing windows or choose View only.');
  mode=wanted;library=id;rawRoot=raw(root);
- try{channel=new BroadcastChannel(keyFor(id,'updates'));channel.onmessage=e=>{if(e.data?.from!==win&&e.data?.library===library&&e.data?.kind==='changed'){needsSync=true;syncGeneration++;updateBanner();scheduleSync();}};}catch(e){release();throw Error('Cross-window messaging is unavailable.');}
- document.body.dataset.cb46Mode=mode;if($('cb46ChildMode'))$('cb46ChildMode').value=mode==='parallel'?'parallel':'view';updateBanner();return mode==='full'?root:readonly(root);
+ try{channel=new BroadcastChannel(keyFor(id,'updates'));channel.onmessage=e=>{if(e.data?.from!==win&&e.data?.library===library&&e.data?.kind==='changed'){if(typeof e.data.path==='string'&&/\/revisions\//.test(e.data.path))return;pendingPaths.add(typeof e.data.path==='string'?e.data.path:null);needsSync=true;syncGeneration++;updateBanner();scheduleSync();}};}catch(e){release();throw Error('Cross-window messaging is unavailable.');}
+ document.body.dataset.cb46Mode=mode;if($('cb46ChildMode')){$('cb46ChildMode').value=mode==='parallel'?'parallel':'view';$('cb46ChildMode').disabled=mode!=='parallel';}updateBanner();return mode==='full'?root:readonly(root);
 }
 function modeLabel(){return mode==='full'?'Full editing · exclusive':mode==='parallel'?'Parallel profiles · other workspaces read-only':mode==='view'?'View only':'Not connected';}
 function compareProfiles(local,saved){const a=new Map(),b=new Map();const walk=(v,p,m)=>{if(v&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length){for(const k of Object.keys(v))walk(v[k],[...p,k],m);}else m.set(p.join(' / '),v);};walk(local,[],a);walk(saved,[],b);const paths=[...new Set([...a.keys(),...b.keys()])].filter(k=>k!=='updatedAt'&&JSON.stringify(a.get(k))!==JSON.stringify(b.get(k)));const label=k=>k.split(' / ').map(x=>x.replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./,c=>c.toUpperCase())).join(' / ');const format=(m,k)=>label(k)+'\n'+(!m.has(k)?'(not present)':typeof m.get(k)==='string'?m.get(k)||'(empty)':JSON.stringify(m.get(k),null,2));return paths.length?[paths.map(k=>format(a,k)).join('\n\n'),paths.map(k=>format(b,k)).join('\n\n')]:['No differing profile fields. Saved metadata may have changed.','No differing profile fields.'];}
 function updateBanner(){
- if(!$('cb46Status'))return;$('cb46Status').textContent=modeLabel()+(needsSync?' · newer saved data available':'')+(lastJournalError?' · browser draft journal unavailable':'');
+ if(!$('cb46Status'))return;const label=modeLabel();if($('cb46Status').textContent!==label)$('cb46Status').textContent=label;const syncLabel=(manualSync?'Changes elsewhere · Sync from disk':needsSync?'Newer saved data available':'')+(lastJournalError?' · browser draft journal unavailable':'');if($('cb46SyncStatus').textContent!==syncLabel)$('cb46SyncStatus').textContent=syncLabel;
  $('cb46Toolbar').hidden=!mode;$('cb46Snapshot').hidden=mode==='full';$('cb46Open').disabled=!state.root||!state.writer;$('cb46OpenMaps').hidden=true;
  $('cb46TreeNew').hidden=mode!=='parallel';$('cb46TreeOpenHint').hidden=mode!=='parallel';
  $('cb46Conflict').hidden=!conflict;$('cb46Refresh').disabled=!!syncing;
@@ -69,8 +72,8 @@ function route(){return {libraryCreatedAt:library,writerId:state.writer?.id||nul
 function openWorkspace(overrides={}){
  if(!mode||!state.writer){toast('Open a writer first.',true);return;}
  const token=crypto.randomUUID(),url=new URL('index.html',location.href);url.searchParams.set('cb46child',token);
- const requested=overrides.newCharacter?'parallel':($('cb46ChildMode').value||'view');
- if(mode==='full'&&requested!=='view'){toast('The Full editing window owns this library. Open View only, or close it and start a Parallel profiles session.',true);return;}
+ const requested=overrides.newCharacter?'parallel':mode==='parallel'?($('cb46ChildMode').value||'view'):'view';
+ if(mode!=='parallel'&&requested!=='view'){toast('The Full editing window owns this library. Open View only, or close it and start a Parallel profiles session.',true);return;}
  if(mode==='parallel'&&requested==='full'){toast('Close all Parallel profiles windows before starting Full editing.',true);return;}
  const child=window.open(url.href,'cb46-'+token,'popup,width=1180,height=850,resizable=yes,scrollbars=yes');
  if(!child){toast('Pop-up blocked. Allow pop-ups for the QA website.',true);return;}
@@ -80,7 +83,7 @@ async function attachChild(message){
  if(opening||mode)return;opening=true;
  try{
  const root=message.root;if(!root||root.kind!=='directory')throw Error('The folder connection was not transferred. Open a fresh window and select the test folder yourself.');
- if(typeof root.queryPermission==='function'&&await root.queryPermission({mode:'readwrite'})!=='granted')throw Error('Folder permission was not inherited. Select the same QA folder in this window.');
+ if(typeof root.queryPermission==='function'&&await root.queryPermission({mode:message.mode==='view'?'read':'readwrite'})!=='granted')throw Error('Folder permission was not inherited. Select the same QA folder in this window.');
  const manifest=JSON.parse(await (await (await root.getFileHandle('character-archive-manifest.json')).getFile()).text());validateManifest(manifest);
  if(libraryId(manifest)!==message.route.libraryCreatedAt)throw Error('The library identity did not match the opener.');
  const connected=await connect(root,manifest,message.mode);pinnedWriter=message.route.writerId||null;clearRootState();state.root=connected;state.selectedLocation=connected;state.manifest=manifest;
@@ -88,7 +91,7 @@ async function attachChild(message){
  await restorePinned(message.route);updateBanner();
  // A linked window is pinned to its originating writer, not another folder.
  if(message.route.newCharacter&&mode==='parallel'&&state.novel)await createCharacter();
- }catch(e){$('folderError').textContent=e.message;$('folderError').classList.remove('hidden');pendingChild=message;if($('cb46Mode'))$('cb46Mode').value=message.mode; if(!state.root&&mode)release();}
+ }catch(e){$('folderError').textContent=e.message;$('folderError').classList.remove('hidden');pendingChild=message;if($('cb46Mode')){$('cb46Mode').value=message.mode;$('cb46Mode').disabled=true;} if(!state.root&&mode)release();}
  finally{opening=false;}
 }
 async function restorePinned(r){
@@ -100,7 +103,7 @@ async function restorePinned(r){
 window.addEventListener('message',e=>{
  if(e.origin!==location.origin||!e.data||typeof e.data!=='object')return;const m=e.data;
  if(m.kind==='cb46-ready'){const c=children.get(m.token);if(!c||c.child!==e.source||Date.now()>c.expires)return;children.delete(m.token);try{c.child.postMessage({kind:'cb46-connect',token:m.token,root:c.root,route:c.route,mode:c.mode},location.origin);}catch(err){c.child.postMessage({kind:'cb46-connect-failed',token:m.token,route:c.route,mode:c.mode},location.origin);}}
- if((m.kind==='cb46-connect'||m.kind==='cb46-connect-failed')&&m.token===new URLSearchParams(location.search).get('cb46child')&&e.source===window.opener){if(m.kind==='cb46-connect')void attachChild(m);else{pendingChild=m;$('cb46Mode').value=m.mode||'view';$('folderError').textContent='Folder handoff was blocked. Select the exact same QA folder manually.';$('folderError').classList.remove('hidden');}}
+ if((m.kind==='cb46-connect'||m.kind==='cb46-connect-failed')&&m.token===new URLSearchParams(location.search).get('cb46child')&&e.source===window.opener){if(m.kind==='cb46-connect')void attachChild(m);else{pendingChild=m;$('cb46Mode').value=m.mode||'view';$('cb46Mode').disabled=true;$('folderError').textContent='Folder handoff was blocked. Select the exact same QA folder manually.';$('folderError').classList.remove('hidden');}}
 });
 // Journal entries are isolated by deployment path, library identity, and window.
 function journalPrefix(){return namespace+encodeURIComponent(library)+':draft:';}
@@ -110,7 +113,7 @@ function storeJournal(snapshot=null){const j=currentJournal(snapshot);if(!j)retu
 function clearJournal(id){if(!library||!id)return;try{localStorage.removeItem(journalKey(id));}catch{} }
 function listDrafts(){const out=[];if(!library)return out;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k?.startsWith(journalPrefix()))continue;try{const j=JSON.parse(localStorage.getItem(k));if(j?.library===library&&j.kind==='character-bookshelf-window-draft')out.push(j);}catch{}}}catch{lastJournalError=true;updateBanner();}return out.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt));}
 function downloadDrafts(){if(state.active&&hasUnsaved())storeJournal();const drafts=listDrafts();if(state.active&&hasUnsaved()){const current=currentJournal();if(current){const i=drafts.findIndex(j=>j.window===win&&j.record===current.record);if(i>=0)drafts[i]=current;else drafts.unshift(current);}}const payload={type:'character-bookshelf-window-draft-recovery',version:1,library,createdAt:dateNow(),note:'Separate unsaved character drafts; not a live bookshelf. Review before importing. A draft may be duplicated or already saved. Browser quota or closure may limit recovery.',drafts};downloadBlob(new Blob([JSON.stringify(payload,null,2)+'\n'],{type:'application/json'}),'CB-4.6-Window-Drafts-'+Date.now()+'.json');toast(drafts.length+' journaled draft(s) downloaded.');}
-async function downloadSnapshot(){if(!library)return;try{const z=new JSZip();const files=new Map(memoryRecovery.files);for(const [path,bytes] of files)z.file('last-observed/'+path,bytes);const drafts=listDrafts();const j=state.active&&hasUnsaved()?currentJournal():null;if(j){const i=drafts.findIndex(x=>x.window===win&&x.record===j.record);if(i>=0)drafts[i]=j;else drafts.push(j);}z.file('window-drafts.json',JSON.stringify({type:'character-bookshelf-window-draft-recovery',version:1,library,createdAt:dateNow(),drafts},null,2));z.file('RECOVERY_README.txt','Full Test 1 — this is a recovery reference, NOT a directly openable library. last-observed contains cached files from this window, which may be older than another window’s disk data. Imported manuscript and map reference images are excluded. Drafts are separate and never merged automatically. Browser journal failures may limit other-window recovery. Snapshot status: '+memoryRecovery.partialReason);downloadBlob(await z.generateAsync({type:'blob'}),'CB-4.6-Window-Snapshot-'+Date.now()+'.zip');toast('Separate window recovery snapshot downloaded.');}catch(e){toast('Recovery ZIP failed: '+e.message,true);}}
+async function downloadSnapshot(){if(!library)return;try{const z=new JSZip();const files=new Map(memoryRecovery.files);for(const [path,bytes] of files)z.file('last-observed/'+path,bytes);const drafts=listDrafts();const j=state.active&&hasUnsaved()?currentJournal():null;if(j){const i=drafts.findIndex(x=>x.window===win&&x.record===j.record);if(i>=0)drafts[i]=j;else drafts.push(j);}z.file('window-drafts.json',JSON.stringify({type:'character-bookshelf-window-draft-recovery',version:1,library,createdAt:dateNow(),drafts},null,2));z.file('RECOVERY_README.txt','Full Test 2 — this is a recovery reference, NOT a directly openable library. last-observed contains cached files from this window, which may be older than another window’s disk data. Imported manuscript and map reference images are excluded. Drafts are separate and never merged automatically. Browser journal failures may limit other-window recovery. Snapshot status: '+memoryRecovery.partialReason);downloadBlob(await z.generateAsync({type:'blob'}),'CB-4.6-Window-Snapshot-'+Date.now()+'.zip');toast('Separate window recovery snapshot downloaded.');}catch(e){toast('Recovery ZIP failed: '+e.message,true);}}
 async function loadJournal(j){
  if(mode!=='parallel'||!state.active||j.record!==state.active.id||j.writerId!==state.writer?.id||j.novelId!==state.novel?.id||j.filename!==state.active._filename||state.saving||busy||navBusy)return;
  if(!confirm('Load this journal as an unsaved local profile? It will not overwrite the disk until you explicitly save or resolve a conflict.'))return;
@@ -142,7 +145,7 @@ async function parallelFlush(){
    const p=state.writer.folder+'/'+state.novel.folder+'/characters/'+c._filename;memoryRecovery.pending.delete(p);invalidateSearchIndex();renderStorageStatus();$('lastSavedLabel').textContent='Saved '+new Date(now).toLocaleString();emit(p);
   }
   clearJournal(c.id);clearConflict();$('retrySaveBtn').classList.add('hidden');$('downloadUnsavedBtn').classList.add('hidden');status('Saved to folder');return true;
- });}catch(e){storeJournal();storageFailed(e);status('Save failed — draft retained','bad');$('retrySaveBtn').classList.remove('hidden');$('downloadUnsavedBtn').classList.remove('hidden');toast('Profile save failed: '+e.message+'. Keep this window open or download window drafts.',true);return false;}})();state.saving=job;try{return await job;}finally{if(state.saving===job)state.saving=null;}
+ });}catch(e){storeJournal();storageFailed(e);status('Save failed — draft retained','bad');$('retrySaveBtn').classList.remove('hidden');$('downloadUnsavedBtn').classList.remove('hidden');toast('Profile save failed: '+e.message+'. Keep this window open or download window drafts.',true);return false;}})();state.saving=job;try{return await job;}finally{if(state.saving===job)state.saving=null;if(needsSync&&!hasUnsaved()&&!conflict)scheduleSync();}
 }
 async function useLatest(keep){if(!conflict||busy||!state.active)return;busy=true;try{
  const c=state.active,h=await actualProfileHandle(c),latest=await readBytes(h);if(!sameBytes(latest,conflict.bytes)){setConflict(latest);toast('Saved version changed again. Review both versions.',true);return;}
@@ -165,36 +168,77 @@ const originalFlush=flushProfile;flushProfile=async function(){if(mode==='parall
 const originalWrite=writeHandle;writeHandle=async function(h,c){if(mode&&mode!=='full')deny();await originalWrite(h,c);if(mode==='full')emit(await recoveryPath(h));};
 const originalRemove=removeTrackedEntry;removeTrackedEntry=async function(d,n,o){if(mode&&mode!=='full')deny();await originalRemove(d,n,o);if(mode==='full')emit(null);};
 const originalStage=setStage;setStage=function(s){originalStage(s);if(mode)updateBanner();};
-const originalView=setWorkspaceView;setWorkspaceView=function(v){originalView(v);if(mode)updateBanner();};
+const originalView=setWorkspaceView;setWorkspaceView=function(v){originalView(v);if(mode){updateBanner();if(needsSync)scheduleSync();}};
 const priorTree=renderTree;renderTree=function(...args){const result=priorTree(...args);if(mode){for(const node of $('treeNodes').querySelectorAll('.treeNode:not(.tree44GroupCard)')){const id=node.dataset.nodeId;if(!id)continue;const b=el('button','cb46NodeWindow','↗');b.type='button';b.title='Open profile in another window';b.setAttribute('aria-label','Open profile in another window');b.onclick=e=>{e.stopPropagation();openWorkspace({view:'editor',characterId:id});};node.append(b);}}return result;};
-const priorRefresh=refreshCurrentView;refreshCurrentView=async function(){if(refreshJob)return refreshJob;if(mode==='parallel'&&(conflict||hasUnsaved())){toast('Resolve or download the unsaved draft before refreshing.',true);return false;}navBusy++;const generation=syncGeneration;const job=(async()=>{const ok=await priorRefresh();if(ok){needsSync=syncGeneration!==generation;updateBanner();}return ok;})();refreshJob=job;try{return await job;}finally{refreshJob=null;navBusy--;if(needsSync&&!memoryRecovery.lastFailure)scheduleSync();}};
-function safeToSync(){return mode&&mode!=='full'&&state.root&&state.writer&&!syncing&&!busy&&!opening&&!navBusy&&!hasUnsaved()&&!state.saving&&!conflict&&!treeUnsaved()&&!memoryRecovery.pending.size&&!document.querySelector('dialog[open]')&&!document.activeElement?.matches('input,textarea,select,[contenteditable=true]')&&document.visibilityState==='visible'&&['tree','characters','editor','bookshelf'].includes(pageType());}
-function scheduleSync(){clearTimeout(syncTimer);syncTimer=setTimeout(async()=>{if(!needsSync||!safeToSync())return;syncing=true;updateBanner();try{const scroll=document.querySelector('.mainPanel')?.scrollTop||0;await refreshCurrentView();const main=document.querySelector('.mainPanel');if(main)main.scrollTop=scroll;}finally{syncing=false;updateBanner();}},450);}
+const priorRefresh=refreshCurrentView;refreshCurrentView=async function(){if(refreshJob)return refreshJob;if(mode==='parallel'&&(conflict||hasUnsaved())){toast('Resolve or download the unsaved draft before refreshing.',true);return false;}navBusy++;const generation=syncGeneration;const job=(async()=>{const ok=await priorRefresh();if(ok&&syncGeneration===generation){pendingPaths.clear();manualSync=false;needsSync=false;updateBanner();}return ok;})();refreshJob=job;try{return await job;}finally{refreshJob=null;navBusy--;if(needsSync&&!manualSync&&!memoryRecovery.lastFailure)scheduleSync();}};
+function safeToSync(){return mode&&mode!=='full'&&state.root&&state.writer&&!syncing&&!busy&&!opening&&!navBusy&&!hasUnsaved()&&!state.saving&&!conflict&&!treeUnsaved()&&!memoryRecovery.pending.size&&!document.querySelector('dialog[open]')&&!document.activeElement?.matches('input,textarea,select,[contenteditable=true]')&&document.visibilityState==='visible';}
+const treeSignature=c=>JSON.stringify([c.name,c.basic?.yearBorn,c.basic?.yearDied,c.story?.role,c.relationships?.links,c.portraitFile]);
+async function quietProfileSync(){
+ const prefix=state.writer?.folder+'/'+state.novel?.folder+'/characters/';
+ const page=pageType(), generation=syncGeneration, paths=[...pendingPaths];
+ if(!state.novel||!['tree','characters','editor','timeline'].includes(page)){manualSync=true;return;}
+ let treeChanged=false,listChanged=false,editorChanged=false,galleryChanged=false,timelineChanged=false;
+ const staged=[];
+ for(const path of paths){
+  if(!path||!path.startsWith(prefix)||!path.endsWith('.json')||path.slice(prefix.length).includes('/')){manualSync=true;continue;}
+  const filename=path.slice(prefix.length),old=state.characters.find(c=>c._filename===filename);
+  try{const h=await state.charsDir.getFileHandle(filename),bytes=await readBytes(h),data=JSON.parse(new TextDecoder().decode(bytes));
+   if(typeof data.id!=='string'||!data.id||typeof data.name!=='string'||(old&&old.id!==data.id)||(!old&&state.characters.some(c=>c.id===data.id)))throw Error('Profile identity changed');
+   staged.push({path,old,next:{...data,_handle:h,_filename:filename},bytes});
+  }catch(e){manualSync=true;}
+ }
+ if(generation!==syncGeneration||navBusy||busy||hasUnsaved()||state.saving||conflict||page!==pageType()||prefix!==state.writer?.folder+'/'+state.novel?.folder+'/characters/'||document.activeElement?.matches('input,textarea,select,[contenteditable=true]'))return;
+ for(const {path,old,next,bytes} of staged){
+  pendingPaths.delete(path);
+  if(old&&JSON.stringify(diskProfile(old))===JSON.stringify(diskProfile(next)))continue;
+  const active=state.active?.id===next.id;
+  if(old)state.characters=state.characters.map(c=>c.id===next.id?next:c);else state.characters.push(next);
+  recoveryStore(path,bytes,++memoryRecovery.writeSerial);invalidateSearchIndex();
+  if(active){state.active=next;if(mode==='parallel')updateActiveBaseline(bytes,next);editorChanged=true;}
+  undoByPage.delete([state.manifest.createdAt,state.writer.id,state.novel.id,'editor',next.id].join('/'));
+  listChanged ||= !old||old.name!==next.name;
+  treeChanged ||= !old||treeSignature(old)!==treeSignature(next);
+  galleryChanged ||= !old||old.name!==next.name||old.story?.role!==next.story?.role||old.portraitFile!==next.portraitFile||old.updatedAt!==next.updatedAt||JSON.stringify(old.tags)!==JSON.stringify(next.tags);
+  timelineChanged ||= !old||old.name!==next.name;
+ }
+ state.characters.sort((a,b)=>a.name.localeCompare(b.name));
+ if(listChanged)renderCharacterList();
+ if(page==='tree'&&treeChanged)renderTree();
+ if(page==='characters'&&galleryChanged)await showCharacters();
+ if(page==='timeline'&&timelineChanged)renderTimeline();
+ if(page==='editor'&&editorChanged){const scroll=window.scrollY,closed=[...$('sections').querySelectorAll('details:not([open])')].map(d=>d.id);renderEditor();for(const id of closed)if($(id))$(id).open=false;window.scrollTo(0,scroll);}
+ else if(page==='editor'&&treeChanged)manualSync=true;
+ updateUndoButton();markRestricted();
+ needsSync=pendingPaths.size>0||manualSync;
+}
+function scheduleSync(){clearTimeout(syncTimer);syncTimer=setTimeout(async()=>{if(!needsSync||!safeToSync()||!pendingPaths.size)return;syncing=true;const started=syncGeneration;document.body.dataset.cb46Syncing='yes';updateBanner();try{await quietProfileSync();}catch(e){manualSync=true;}finally{syncing=false;delete document.body.dataset.cb46Syncing;updateBanner();if(syncGeneration!==started)scheduleSync();}},450);}
 window.addEventListener('focus',()=>{if(needsSync)scheduleSync();});document.addEventListener('visibilitychange',()=>{if(needsSync)scheduleSync();});document.addEventListener('focusout',()=>{if(needsSync)scheduleSync();});
 // In restricted modes, positive allowlist for interaction. Folder wrappers are
 // an independent disk-write barrier; no map iframe is launched in these modes.
 const navIds=new Set(('brandHomeBtn storageStatusBtn footerStorageBtn globalSearchBtn refreshViewBtn retrySaveBtn downloadUnsavedBtn editorBackCharactersBtn editorTreeBtn editorTimelineBtn editorBackBookshelfBtn exportPdfCharacterBtn exportDocxCharacterBtn bookshelfBtn seriesNavBtn novelSelect novelCharactersBtn searchInput bookshelfViewModeBtn bookshelfSeriesBtn seriesBackShelfBtn novelBackToShelfBtn gallerySort novelTreeBtn novelTimelineBtn novelManuscriptBtn novelNotesBtn exportPdfNovelBtn exportDocxNovelBtn galleryTagFilter notesBackBtn treeShelfBtn treeCharactersBtn treeTimelineBtn exportTreePngBtn exportTreePdfBtn tree44Minus tree44Plus tree44Fit tree44Full tree44MiniToggle timelineShelfBtn timelineCharsBtn timelineTreeBtn timelineAllMode timelineCharacterMode timelineCharacterFilter manuscriptShelfBtn manuscriptNovelBtn readerSmallerBtn readerLargerBtn manuscriptPdfPage manuscriptPdfGo manuscriptPdfOpen manuscriptPrevMatch manuscriptNextMatch searchShelfBtn globalSearchInput runSearchBtn profileShelfBtn profileNovelBtn profileTreeBtn profileTimelineBtn closeStorageStatusBtn closeRecoveryDialogBtn downloadRecoveryReportBtn footerTutorialBtn gettingStartedBtn tutorialPopBtn tutorialCloseBtn releaseNotesBtn closeReleaseHistoryBtn selectFolderBtn msHighlightFilter msShowAdditionLabels').split(' '));
 const safeDynamic='.writerCard,.bookCover,.bookSeriesLink,.manuscriptShelfButton,.characterCard,.characterItem,.treeNodeOpen:not(.tree44GroupCard .treeNodeOpen),.linkButton,[data-jump],.cb46NodeWindow,#cb46Toolbar *,#cb46Conflict *,#cb46DraftDialog *';
 function permitted(target){if(!mode||mode==='full')return true;const t=target.closest('button,input,textarea,select,label,[contenteditable=true],a');if(!t)return true;if(t.tagName==='LABEL'&&t.htmlFor&&$(t.htmlFor))return permitted($(t.htmlFor));if(t.closest('#cb46Toolbar,#cb46Conflict,#cb46DraftDialog'))return true;if(navIds.has(t.id)||t.matches(safeDynamic))return true;if(t.closest('#msNav')&&t.dataset.mode==='reader')return true;if(mode==='parallel'){if(t.matches('#sections [data-field] input,#sections [data-field] textarea,#sections .tagsEditor input'))return true;if(['newCharacterBtn','novelViewNewCharacterBtn','cb46TreeNew','nameInput','cancelNameBtn'].includes(t.id)||t.closest('#nameForm'))return true;}return false;}
-function intercept(e){if(!mode)return;if(e.type==='click'&&pinnedWriter&&e.target.closest('#switchWriterBtn,#topSwitchWriterBtn')){e.preventDefault();e.stopImmediatePropagation();toast('This linked workspace is pinned to its original writer.',true);return;}if(e.type==='click'&&e.target.closest('#changeFolderBtn,#reselectFolderBtn')){e.preventDefault();e.stopImmediatePropagation();toast('For Full Test 1, close this workspace and open a new window to switch libraries.',true);return;}
+function intercept(e){if(!mode)return;if(e.type==='click'&&pinnedWriter&&e.target.closest('#switchWriterBtn,#topSwitchWriterBtn')){e.preventDefault();e.stopImmediatePropagation();toast('This linked workspace is pinned to its original writer.',true);return;}if(e.type==='click'&&e.target.closest('#changeFolderBtn,#reselectFolderBtn')){e.preventDefault();e.stopImmediatePropagation();toast('For Full Test 2, close this workspace and open a new window to switch libraries.',true);return;}
  if(mode==='full')return;
- if((navBusy>0||(busy&&!e.target.closest('#nameDialog,#cb46Conflict,#cb46DraftDialog')))&&['click','beforeinput','input','change','submit','pointerdown'].includes(e.type)&&e.target.closest('button,input,textarea,select,label,[contenteditable=true],a')){e.preventDefault();e.stopImmediatePropagation();return;}
+ if((navBusy>0||syncing||(busy&&!e.target.closest('#nameDialog,#cb46Conflict,#cb46DraftDialog')))&&['click','beforeinput','input','change','submit','pointerdown'].includes(e.type)&&e.target.closest('button,input,textarea,select,label,[contenteditable=true],a')){e.preventDefault();e.stopImmediatePropagation();return;}
  if(e.type==='drop'||e.type==='dragover'){e.preventDefault();e.stopImmediatePropagation();return;}
  if(e.type==='keydown'&&(e.ctrlKey||e.metaKey)&&['s','z','y'].includes(e.key.toLowerCase())){e.preventDefault();e.stopImmediatePropagation();if(e.key.toLowerCase()==='s'&&mode==='parallel')void flushProfile();return;}
  if(e.type==='pointerdown'&&e.target.closest('.treeNodeHandle,.tree44GroupDrag')){e.preventDefault();e.stopImmediatePropagation();return;}
  if(e.type==='submit'&&!(mode==='parallel'&&e.target.id==='nameForm')){e.preventDefault();e.stopImmediatePropagation();return;}
- if(!permitted(e.target)){if(e.type==='click'||e.type==='beforeinput'||e.type==='change'||e.type==='input'||e.type==='pointerdown'||e.type==='keydown'){if(e.type==='keydown'&&['Tab','Escape','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();if(e.type==='click')toast('This workspace is read-only in '+modeLabel()+'. Use Full editing in a separate session.',true);}}
+ if(!permitted(e.target)){if(e.target.matches('textarea[readonly],input[readonly]')&&['click','pointerdown','keydown'].includes(e.type))return;if(e.type==='click'||e.type==='beforeinput'||e.type==='change'||e.type==='input'||e.type==='pointerdown'||e.type==='keydown'){if(e.type==='keydown'&&['Tab','Escape','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();e.stopImmediatePropagation();if(e.type==='click')toast('This workspace is read-only in '+modeLabel()+'. Use Full editing in a separate session.',true);}}
 }
 for(const evt of ['click','pointerdown','beforeinput','input','change','keydown','submit','drop','dragover'])document.addEventListener(evt,intercept,true);
-function markRestricted(){if(!mode||mode==='full')return;for(const t of document.querySelectorAll('button,input,textarea,select,label[for],a')){if(t.closest('#cb46Toolbar,#cb46Conflict,#cb46DraftDialog'))continue;const allowed=permitted(t);if(t.dataset.cb46Restricted!==(allowed?'no':'yes'))t.dataset.cb46Restricted=allowed?'no':'yes';}}
-let markTimer;const observer=new MutationObserver(()=>{clearTimeout(markTimer);markTimer=setTimeout(markRestricted,40);});
+function markRestricted(){if(!mode||mode==='full')return;for(const t of document.querySelectorAll('button,input,textarea,select,label[for],a')){if(t.closest('#cb46Toolbar,#cb46Conflict,#cb46DraftDialog'))continue;const allowed=permitted(t);if(t.dataset.cb46Restricted!==(allowed?'no':'yes'))t.dataset.cb46Restricted=allowed?'no':'yes';if(!allowed){if(t.matches('textarea,input:not([type]),input[type=text],input[type=search],input[type=number]'))t.readOnly=true;else if(t.matches('button,input,select'))t.disabled=true;}}}
+const priorEditor=renderEditor;renderEditor=function(...a){const result=priorEditor(...a);markRestricted();return result;};
+let markTimer;const observer=new MutationObserver(records=>{if(!mode||mode==='full'||!records.some(r=>[...r.addedNodes].some(n=>n.nodeType===1)))return;clearTimeout(markTimer);markTimer=setTimeout(markRestricted,40);});
 function install(){
+ if(APP_VERSION!==VERSION){$('folderError').textContent='Mixed release files detected. Close all QA windows and reload the complete update.';$('folderError').classList.remove('hidden');return;}
  $('selectFolderBtn').disabled=false;
  $('cb46Open').onclick=()=>openWorkspace();$('cb46TreeNew').onclick=()=>openWorkspace({view:'characters',characterId:null,newCharacter:true});$('cb46Refresh').onclick=()=>void refreshCurrentView();$('cb46Drafts').onclick=showDrafts;$('cb46DraftDownload').onclick=downloadDrafts;$('cb46Snapshot').onclick=()=>void downloadSnapshot();$('cb46DraftClose').onclick=()=>$('cb46DraftDialog').close();$('cb46UseDisk').onclick=()=>void useLatest(false);$('cb46KeepLocal').onclick=()=>void useLatest(true);$('cb46ConflictDownload').onclick=downloadDrafts;
  observer.observe(document.body,{subtree:true,childList:true});
- const token=new URLSearchParams(location.search).get('cb46child');if(token&&window.opener)window.opener.postMessage({kind:'cb46-ready',token},location.origin);
+ const token=new URLSearchParams(location.search).get('cb46child');if(token){$('cb46Mode').value='view';$('cb46Mode').disabled=true;if(window.opener)window.opener.postMessage({kind:'cb46-ready',token},location.origin);}
  updateBanner();
 }
-window.CB46={requestedMode:()=>$('cb46Mode').value,resolveSelected,connect,release,updateBanner,openWorkspace,mode:()=>mode,readonly,raw,restorePinned,attachChild,hasConnection:()=>!!mode,connected(){updateBanner();markRestricted();},onSelectError(){if(!state.root&&mode)release();},selectedFallback:()=>pendingChild};
+window.CB46={requestedMode:()=>{const wanted=pendingChild?.mode||$('cb46Mode').value;if(!validMode(wanted))throw Error('Choose a valid workspace mode.');return wanted;},resolveSelected,connect,release,updateBanner,openWorkspace,mode:()=>mode,readonly,raw,restorePinned,attachChild,hasConnection:()=>!!mode,connected(){updateBanner();markRestricted();},onSelectError(){if(!state.root&&mode)release();},selectedFallback:()=>pendingChild};
 document.addEventListener('DOMContentLoaded',install);
 })();

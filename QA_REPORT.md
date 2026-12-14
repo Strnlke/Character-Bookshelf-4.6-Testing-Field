@@ -1,3 +1,32 @@
+# QA Report — Character Bookshelf 4.6 Full Test 2
+
+## v4.6 Full Test 2 — Permission clarity and quiet synchronization (QA only)
+
+**December 13, 2026 | Base: Full Test 1; stable rollback v4.5.10. Not production approved.**
+
+Chief QA reported successful Full editing operation, slight navigation slowdown, a sub-second blank Timeline transition, flashing and refresh notifications in a linked window, and apparent editing in all windows despite View only being selected. The exact live Edge permission failure was not independently reproduced. Inspection established that FT1's mode toolbar could scroll away and its child-mode selector did not set the current mode; its auto-sync called the legacy full refresh, clearing Undo broadly and rebuilding the page. FT2 makes those distinctions explicit and hardens permissions rather than assuming the report was only confusion.
+
+### Changes
+- The startup selector now requires an explicit mode before connecting. The fixed, measured header displays the actual mode. The separate **New window mode (not current)** selector controls children only. Full editing and View only launch view-only children; Parallel profiles can launch parallel or view-only children. Close all connected editors and reconnect to change mode; the release does not introduce live mode switching. Linked fallback retains its assigned mode. Mixed application/core versions fail closed at startup when the version check runs.
+- Direct and linked View only connections use read permission; directory wrappers remove create options and block disk writes/removals. Restricted inputs are genuinely read-only or disabled, and capture-phase event and save guards remain. Existing read-only text can be selected and copied. Full editing remains unrestricted. Parallel mode still limits mutation to profile text/creation; other library operations remain gated.
+- Auto-sync receives changed paths and reads only current-novel profile files. Verified profile data updates in memory, redraws the affected view only when needed and leaves the tree intact for note-only changes. Dirty/focused editors are not overwritten. Structural changes, other-novel paths, missing or mismatched files and unsupported views show **Changes elsewhere · Sync from disk**; an explicit sync is required for those changes. This is a deliberate staged limitation, not universal live sync.
+- Automatic profile updates no longer call the legacy Refresh view path or its toast. Only the changed profile's editor Undo scope is invalidated; unrelated scopes are retained. Explicit manual refresh still invalidates potentially stale Undo as in v4.5.10. Do not restore stale undo after an external change.
+- Reduced repeated banner writes and mutation-observer work (particularly in Full editing); ignore revision-copy notifications and suppress the Timeline entry animation. Timing on TinyDS has not been benchmarked. The reported slowdown and blank transition need user retest. No weakening of verified saves, locks, or journaling to optimize speed.
+- No mandatory disk-format change, new manuscript/map behavior, docking or visual overhaul. Existing limitations on locks across profiles/machines/older releases still apply.
+
+### Developer verification
+65/65 Node regression tests passed (two version assertions updated for FT2). 38/38 Chromium DOM integration checks passed using simulated handles, Web Locks, storage, broadcasts and child attachment, including direct and linked View only fields, disabled delete, fixed mode indicator, blocked model mutation, quiet sync, retained unrelated Undo, note-only tree stability, explicit structural refresh notice, concurrent conflicts, draft export, simulated interruption and rollback with untouched v4.5.10. Zero unexpected page errors in that run. Native Chromium origin navigation was blocked before assertions by ERR_BLOCKED_BY_ADMINISTRATOR. No native Edge, actual USB, physical performance, or full legacy browser-suite rerun is claimed for FT2. FT1 legacy results below are historical only. The user-reported issues remain pending live acceptance.
+
+### Chief QA acceptance sequence
+1. Close all FT1 QA windows after exporting any needed unsaved drafts. Preserve a separate TinyDS backup; disconnect CB Flash. Deploy the FT2 delta over the complete FT1 Testing Field (not production). Reopen in isolated QA browser context; confirm 4.6 Full Test 2 in fixed header/footer.
+2. **View only first:** choose View only explicitly before selecting TinyDS, then select a writer and novel. Confirm current mode reads View only. Try typing in character notes, deleting, editing tree/timeline and writing desk; no changes should save. Open a linked workspace; confirm View only in both and independent navigation. Close one, verify the other remains usable.
+3. Close viewers. Open Full editing and a linked View only window. Edit one character in Full editing; verify the viewer updates its displayed profile without an automatic refresh toast, or the tree stays stable if its display has not changed. Structural changes may require Sync from disk. Verify Full editing still saves, and report Timeline transition/latency.
+4. Only after this passes, close all and reconnect in Parallel profiles. Continue conflict, recovery, USB and real rollback testing. Prefer a separate regular Edge QA profile for persistent crash journals. InPrivate clears them after the final window closes.
+
+**Disposition: QA candidate only; do not publish to production.**
+
+## Historical Full Test 1 QA (not rerun in full)
+
 # QA Report — Character Bookshelf 4.6 Full Test 1
 
 **Disposition: staged QA candidate; not production-approved.**

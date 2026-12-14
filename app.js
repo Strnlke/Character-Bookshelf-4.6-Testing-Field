@@ -62,9 +62,10 @@ function toast(message, isError = false) {
   t.classList.remove('hidden');
   toastTimer = setTimeout(() => t.classList.add('hidden'), 6000);
 }
-const APP_VERSION = '4.6 Full Test 1';
+const APP_VERSION = '4.6 Full Test 2';
 // Summaries verified against the release archives and their README files.
 const RELEASE_HISTORY = [
+  ['4.6 Full Test 2','Workspace permission and synchronization corrections',['Visible current mode; read-only controls and write barriers','Quiet profile synchronization; explicit refresh for structural changes','QA only']],
   ['4.6 Full Test 1','Multi-window integration — experimental',['Independent linked workspaces and concurrent character profiles','Exclusive full editing for other library changes; separate browser draft journals','No saved library schema migration; QA use only']],
   ['4.5.10','Timeline full-screen & export defaults',['Restore actual full-screen expansion in Hourly and Graph views','Manuscript Page breaks (Word / PDF) unchecked by default']],
   ['4.5.9','Direct novel JSON transfer',['Import JSON or ZIP directly into the existing bookshelf','Export a complete novel as JSON or ZIP; keep existing duplicate and verification safeguards']],
@@ -648,8 +649,9 @@ async function refreshCurrentView() {
   try {
     // This is the IN-APP Refresh View button, not F5. Try saving pending edits
     // first, then reload only after all writes have been verified.
-    if(typeof state.root.queryPermission==='function'&&await state.root.queryPermission({mode:'readwrite'})!=='granted'){
-      if(await state.root.requestPermission({mode:'readwrite'})!=='granted')throw Error('Storage permission was not granted.');
+    const accessMode=window.CB46?.mode()==='view'?'read':'readwrite';
+    if(typeof state.root.queryPermission==='function'&&await state.root.queryPermission({mode:accessMode})!=='granted'){
+      if(await state.root.requestPermission({mode:accessMode})!=='granted')throw Error('Storage permission was not granted.');
     }
     if(!(await flush()))throw Error('Pending profile or tree edits could not be saved.');
     await retryPendingWrites();
@@ -1090,13 +1092,14 @@ async function selectFolder() {
     return;
   }
   try {
-    const selected = await window.showDirectoryPicker({ mode: 'readwrite' });
-    if (typeof selected.queryPermission === 'function' && await selected.queryPermission({ mode: 'readwrite' }) !== 'granted') {
-      if (await selected.requestPermission({ mode: 'readwrite' }) !== 'granted') {
+    const requestedMode=CB46.requestedMode();
+    const accessMode=requestedMode==='view'?'read':'readwrite';
+    const selected = await window.showDirectoryPicker({ mode: accessMode });
+    if (typeof selected.queryPermission === 'function' && await selected.queryPermission({ mode: accessMode }) !== 'granted') {
+      if (await selected.requestPermission({ mode: accessMode }) !== 'granted') {
         toast('Folder write permission was not granted.', true); return;
       }
     }
-    const requestedMode=window.CB46?.requestedMode()||'full';
     const { root, manifest, existing } = window.CB46 ? await CB46.resolveSelected(selected,requestedMode) : await resolveLibraryLocation(selected);
     const fallback=window.CB46?.selectedFallback();
     if(fallback?.route?.libraryCreatedAt&&manifest.createdAt!==fallback.route.libraryCreatedAt)throw Error('Select the same library as the originating workspace.');
@@ -1114,7 +1117,7 @@ async function selectFolder() {
     status(existing ? 'Existing library opened' : 'Character Bookshelf folder created');
     renderWriterCards();
     setStage('writer');
-    void scanForWriterFolders();
+    if(requestedMode==='full')void scanForWriterFolders();
     toast(existing ? 'Existing library opened: ' + root.name + '.' : 'Created the Character Bookshelf folder.');
     if (routeToRestore) {if(fallback&&window.CB46)await CB46.restorePinned(routeToRestore);else await restoreNavigation(routeToRestore);}
     window.CB46?.connected();
@@ -1517,7 +1520,7 @@ async function chooseWriter(id) {
     setStage('workspace');
     status('Library ready');
     await showBookshelf();
-    maybeShowBackupReminder();
+    if(!window.CB46||CB46.mode()==='full')maybeShowBackupReminder();
   } catch (error) { toast('Could not open writer: ' + error.message, true); }
 }
 function renderNovelSelect() {
@@ -1980,6 +1983,7 @@ function makeField(label, value, update, long = false, undoInfo = null) {
   let group = null;
   input.addEventListener('focus',()=>{group='field-'+(++fieldFocusSerial);});
   input.addEventListener('input', () => {
+    if (window.CB46?.mode()==='view') { input.value=undoInfo ? (undoInfo.character[undoInfo.section]?.[undoInfo.key]??'') : (value??''); return; }
     if (undoInfo) {
       if (!group) group='field-'+(++fieldFocusSerial);
       const { character, section, key }=undoInfo;

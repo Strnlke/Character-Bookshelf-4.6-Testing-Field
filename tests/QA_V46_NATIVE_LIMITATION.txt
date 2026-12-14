@@ -1,6 +1,5 @@
-Native browser test blocked before assertions; not passed.
 Traceback (most recent call last):
-  File "/tmp/cb46/tests/browser-v46-multiwindow.py", line 33, in <module>
+  File "/tmp/cb46t2/tests/browser-v46-multiwindow.py", line 33, in <module>
     p=ctx.new_page();wire(p);p.goto(url);ready(p);p.evaluate(fixture);attach(p,'full');check('full mode opens existing library without migration',p.evaluate("state.manifest.version===1&&state.characters.length===2&&CB46.mode()==='full'"));p.evaluate("chooseCharacter('alice-qa')");note(p).fill('Full editing baseline');check('full mode existing autosave succeeds',p.evaluate('flush()') and p.evaluate(read,'Alice.json')['freeform']['notes']=='Full editing baseline')
                              ~~~~~~^^^^^
   File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
@@ -32,13 +31,13 @@ Traceback (most recent call last):
     ^
   File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
     raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
-playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:34453/new/index.html
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:33357/new/index.html
 Call log:
-  - navigating to "http://127.0.0.1:34453/new/index.html", waiting until "load"
+  - navigating to "http://127.0.0.1:33357/new/index.html", waiting until "load"
 
 PAGE ERRORS []
 Traceback (most recent call last):
-  File "/tmp/cb46/tests/browser-v46-multiwindow.py", line 33, in <module>
+  File "/tmp/cb46t2/tests/browser-v46-multiwindow.py", line 33, in <module>
     p=ctx.new_page();wire(p);p.goto(url);ready(p);p.evaluate(fixture);attach(p,'full');check('full mode opens existing library without migration',p.evaluate("state.manifest.version===1&&state.characters.length===2&&CB46.mode()==='full'"));p.evaluate("chooseCharacter('alice-qa')");note(p).fill('Full editing baseline');check('full mode existing autosave succeeds',p.evaluate('flush()') and p.evaluate(read,'Alice.json')['freeform']['notes']=='Full editing baseline')
                              ~~~~~~^^^^^
   File "/opt/pyvenv/lib/python3.13/site-packages/playwright/sync_api/_generated.py", line 9050, in goto
@@ -70,7 +69,7 @@ Traceback (most recent call last):
     ^
   File "/opt/pyvenv/lib/python3.13/site-packages/playwright/_impl/_connection.py", line 559, in wrap_api_call
     raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
-playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:34453/new/index.html
+playwright._impl._errors.Error: Page.goto: net::ERR_BLOCKED_BY_ADMINISTRATOR at http://127.0.0.1:33357/new/index.html
 Call log:
-  - navigating to "http://127.0.0.1:34453/new/index.html", waiting until "load"
+  - navigating to "http://127.0.0.1:33357/new/index.html", waiting until "load"
 

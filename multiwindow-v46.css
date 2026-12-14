@@ -7,3 +7,10 @@
 body[data-cb46-mode=parallel] [data-cb46-restricted=yes],body[data-cb46-mode=view] [data-cb46-restricted=yes]{opacity:.45;cursor:not-allowed!important}
 body[data-cb46-mode=parallel] .treeNodeHandle,body[data-cb46-mode=view] .treeNodeHandle,body[data-cb46-mode=parallel] .tree44GroupDrag,body[data-cb46-mode=view] .tree44GroupDrag{pointer-events:none;opacity:.35}
 @media(max-width:700px){.cb46Compare{grid-template-columns:1fr}.cb46Toolbar{padding:8px}.cb46Conflict{margin:8px}}
+
+/* Keep current mode visible within measured fixed header. */
+.topbar{flex-wrap:wrap}.topbar>.cb46Toolbar{flex:0 0 100%;width:100%;margin:0;padding:6px 8px;border:1px solid #34475d;border-radius:8px;gap:6px;z-index:auto}.cb46Toolbar #cb46Status{font-weight:700;color:#eaf3ff}.cb46Toolbar .cb46Actions{gap:5px}.cb46Toolbar select{max-width:160px;padding:5px;font-size:12px}.cb46Toolbar .helper{font-size:11px}.cb46Toolbar button{padding:5px 8px}.cb46ModePill{border:1px solid #56779a;border-radius:5px;padding:3px 6px;background:#203852}#cb46SyncStatus{font-size:12px;color:#d8b978}#cb46SyncStatus:empty{display:none}
+body[data-cb46-mode] .timelineView{animation:none}
+body[data-cb46-syncing] .bookshelfView,body[data-cb46-syncing] .novelView,body[data-cb46-syncing] .treeView{animation:none}
+body[data-cb46-mode=view] #editor input[readonly],body[data-cb46-mode=view] #editor textarea[readonly]{cursor:text;color:#dce8f6;opacity:1;background:#142133}
+@media(max-width:750px){.topbar>.cb46Toolbar{grid-column:1/-1;grid-row:3;align-items:flex-start}.cb46Toolbar .cb46Actions{width:100%}.cb46Toolbar select{max-width:100%}}

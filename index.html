@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1018">
-  <title>Character Bookshelf — 4.6 Full Test 1</title>
+  <title>Character Bookshelf — 4.6 Full Test 2</title>
   <link rel="stylesheet" href="styles.css?v=4.5.6">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4.5.6">
   <link rel="stylesheet" href="tree-v44.css?v=4.5.6">
   <link rel="stylesheet" href="timeline-v452.css?v=4.5.10">
   <script src="tree-v44.js?v=4.5.6" defer></script>
   <script src="pdf-v456.js?v=4.5.6" defer></script>
-  <script src="app.js?v=4.6-test1" defer></script>
+  <script src="app.js?v=4.6-test2" defer></script>
   <script src="series-v41.js?v=4.2.3" defer></script>
   <script src="manuscript-v41.js?v=4.5.6" defer></script>
   <script src="features-v412.js?v=4.5.6" defer></script>
@@ -27,8 +27,8 @@
   <link rel="stylesheet" href="manuscript-v453.css?v=4.5.6">
   <script src="manuscript-v453.js?v=4.5.10" defer></script>
   <script src="novel-transfer-v458.js?v=4.5.9" defer></script>
-  <link rel="stylesheet" href="multiwindow-v46.css?v=4.6-test1">
-  <script src="multiwindow-v46.js?v=4.6-test1" defer></script>
+  <link rel="stylesheet" href="multiwindow-v46.css?v=4.6-test2">
+  <script src="multiwindow-v46.js?v=4.6-test2" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -45,6 +45,9 @@
       <button id="backupBtn" class="quiet hidden" type="button">Backup &amp; restore</button>
       <button id="changeFolderBtn" class="quiet hidden" type="button">Change folder</button>
     </div>
+  <section id="cb46Toolbar" class="cb46Toolbar" hidden aria-label="Multi-window workspace controls">
+    <div><strong>4.6 · FULL TEST 2</strong><span id="cb46Status" class="cb46ModePill" role="status">Not connected</span><span id="cb46SyncStatus" role="status"></span></div><div class="cb46Actions"><label for="cb46ChildMode" class="helper">New window mode (not current):</label><select id="cb46ChildMode" aria-label="New window editing mode"><option value="view">View only</option><option value="parallel">Parallel profile</option></select><button id="cb46Open" type="button" class="quiet">↗ Open workspace</button><button id="cb46Refresh" type="button" class="quiet">↻ Sync from disk</button><button id="cb46Drafts" type="button" class="quiet">Window drafts</button><button id="cb46DraftDownload" type="button" class="quiet">↓ Draft recovery JSON</button><button id="cb46Snapshot" type="button" class="quiet" hidden>↓ Window recovery ZIP</button><button id="cb46OpenMaps" hidden type="button">World Maps</button></div>
+  </section>
   </header>
   <script>
   /* Keep fixed toolbar spacing synchronized with its actual rendered height.
@@ -62,9 +65,6 @@
   })();
   </script>
 
-  <section id="cb46Toolbar" class="cb46Toolbar" hidden aria-label="Multi-window workspace controls">
-    <div><strong>4.6 · FULL TEST 1</strong><span id="cb46Status" role="status">Not connected</span></div><div class="cb46Actions"><label for="cb46ChildMode" class="helper">New window:</label><select id="cb46ChildMode" aria-label="New window editing mode"><option value="view">View only</option><option value="parallel">Parallel profile</option><option value="full">Full editing (if free)</option></select><button id="cb46Open" type="button" class="quiet">↗ Open workspace</button><button id="cb46Refresh" type="button" class="quiet">↻ Sync from disk</button><button id="cb46Drafts" type="button" class="quiet">Window drafts</button><button id="cb46DraftDownload" type="button" class="quiet">↓ Draft recovery JSON</button><button id="cb46Snapshot" type="button" class="quiet" hidden>↓ Window recovery ZIP</button><button id="cb46OpenMaps" hidden type="button">World Maps</button></div>
-  </section>
   <section id="cb46Conflict" class="cb46Conflict" hidden aria-label="Concurrent profile conflict" role="alert"><strong>Profile conflict — no silent overwrite</strong><p id="cb46ConflictText"></p><div class="cb46Compare"><div><h3>Your unsaved changes</h3><pre id="cb46Local"></pre></div><div><h3>Latest saved values</h3><pre id="cb46Disk"></pre></div></div><div class="cb46Actions"><button id="cb46ConflictDownload" type="button" class="quiet">↓ Download drafts</button><button id="cb46UseDisk" type="button" class="quiet">Use saved version (archive local)</button><button id="cb46KeepLocal" type="button" class="primary">Keep local as next version…</button></div></section>
   <section id="startup" class="startup">
     <div class="startcard" id="folderStep">
@@ -72,7 +72,7 @@
       <p class="eyebrow">STEP 1 OF 2</p>
       <h1>Choose where to keep Character Bookshelf</h1>
       <p>Select your flash drive or a folder on it. The app creates a <strong>Character Bookshelf</strong> folder there, containing each writer’s library. You will select a location again each time you start the app.</p>
-      <div class="cb46Setup"><p class="cb46TestLabel">EXPERIMENTAL BUILD — use a disposable copy on TinyDS</p><label for="cb46Mode">Workspace editing mode</label><select id="cb46Mode"><option value="full">Full editing (one writer window per library)</option><option value="parallel">Parallel profiles (multiple editing windows)</option><option value="view">View only (independent reading)</option></select><p class="helper">Full editing preserves every existing workspace feature. Parallel profiles allows concurrent character text editing and creation; other workspace edits are blocked until you open a separate Full editing session. Linked windows inherit the library and writer. Unsaved character drafts are journaled in this browser when storage is available; InPrivate clears them after its last window closes. Export drafts before closing or clearing browser data.</p></div>
+      <div class="cb46Setup"><p class="cb46TestLabel">EXPERIMENTAL BUILD — use a disposable copy on TinyDS</p><label for="cb46Mode">Mode for this window (choose before connecting)</label><select id="cb46Mode"><option value="" disabled selected>Choose an editing mode…</option><option value="full">Full editing (one writer window per library)</option><option value="parallel">Parallel profiles (multiple editing windows)</option><option value="view">View only (independent reading)</option></select><p class="helper">This selection sets the current window mode. Close and reconnect in a fresh window to change it. Full editing preserves every existing workspace feature. Parallel profiles allows concurrent character text editing and creation; other workspace edits are blocked until you open a separate Full editing session. Linked windows inherit the library and writer. Unsaved character drafts are journaled in this browser when storage is available; InPrivate clears them after its last window closes. Export drafts before closing or clearing browser data.</p></div>
       <button class="primary large" id="selectFolderBtn" type="button" disabled>Select location</button>
       <p class="helper">Runs in Chrome or Edge on HTTPS or localhost. Your files stay in a Character Bookshelf folder on the selected drive—no OneDrive or Microsoft sign-in.</p>
       <p id="folderError" class="errorText hidden" role="alert"></p>
@@ -453,7 +453,7 @@
   <dialog id="revisionHistoryDialog" class="revisionHistoryDialog" aria-labelledby="revisionHistoryHeading"><div class="dialogBody"><h2 id="revisionHistoryHeading">Character Revision History</h2><p class="helper">Saved snapshots from earlier editing sessions. Restoring a revision first backs up your current profile.</p><div id="revisionHistoryList" class="revisionHistoryList"></div><div class="dialogActions"><button id="closeRevisionsBtn" type="button" class="quiet">Close</button></div></div></dialog>
   <footer class="appFooter" id="appFooter">
     <div class="footerBrand"><span class="footerSymbol" aria-hidden="true">✦</span> Character Bookshelf</div>
-    <div class="footerLinks"><button id="footerStorageBtn" type="button" class="footerLink">Storage status</button><button id="releaseNotesBtn" type="button" class="footerLink">Release notes</button><button id="footerTutorialBtn" type="button" class="footerLink">Tutorial</button><span id="footerVersion" class="footerVersion">v4.6 Full Test 1</span></div>
+    <div class="footerLinks"><button id="footerStorageBtn" type="button" class="footerLink">Storage status</button><button id="releaseNotesBtn" type="button" class="footerLink">Release notes</button><button id="footerTutorialBtn" type="button" class="footerLink">Tutorial</button><span id="footerVersion" class="footerVersion">v4.6 Full Test 2</span></div>
   </footer>
   <dialog id="tutorialDialog" class="tutorialDialog" aria-labelledby="tutorialDialogTitle">
     <div class="tutorialDialogBar"><strong id="tutorialDialogTitle">Getting Started · Character Bookshelf</strong><div><button id="tutorialPopBtn" type="button" class="quiet">↗ Pop out</button><button id="tutorialCloseBtn" type="button" class="primary">Close</button></div></div>

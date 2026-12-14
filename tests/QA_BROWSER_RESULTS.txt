@@ -1,9 +1,19 @@
-MOCKED MULTI-WINDOW INTEGRATION (27 checks)
 PASS full mode opens unchanged manifest
 PASS legacy full mode saves through original code
 PASS child attach restores independent pinned route (mock handle)
 PASS viewer filesystem write barrier
 PASS viewer cannot create missing file
+PASS linked viewer actual notes control is read-only
+PASS linked viewer delete control disabled
+PASS visible current mode is fixed in top header
+PASS direct startup selection establishes view-only mode
+PASS direct viewer field is read-only
+PASS synthetic viewer input cannot mutate model or saved record
+PASS quiet sync updates clean linked profile from disk
+PASS automatic profile sync avoids manual refresh and notifications
+PASS quiet sync retains unrelated Undo entry
+PASS note-only save leaves existing tree DOM intact
+PASS non-profile write requests manual sync rather than refresh
 PASS full session excludes parallel session
 PASS parallel parent displays tree
 PASS tree includes new character and profile-window actions
@@ -26,180 +36,3 @@ PASS unmodified v4.5.10 reads same three characters and manifest
 PASS rollback opens exact saved character notes
 PASS v4.5.10 saves after downgrade
 PASS no unexpected page errors
-
-SELECTED LEGACY CORE SUITES (164 checks; no new coordinator)
-
-cb46-browser-v45-profile.log
-PASS legacy profile opens with both years blank
-PASS opening legacy record does not change disk
-PASS new profiles have blank optional year fields
-PASS years persist via existing save path
-PASS age, legacy beliefs, notes and custom metadata remain intact
-PASS revision snapshot preserves original record
-PASS reopen displays both saved dates
-PASS search uses friendly year labels and existing field keys
-PASS profile PDF and DOCX export section model includes both years
-PASS actual DOCX export contains both years and original age
-PASS reviewed import accepts numeric and fictional years
-PASS missing imported years are not proposed for deletion
-PASS reviewed comparison retains existing year values
-PASS unknown, BCE, and fictional years have non-inferred lifespan labels
-PASS tree displays years on existing card
-PASS tree export includes lifespan
-PASS fictional year saves without coercion
-PASS Undo restores preceding date and preserves born year
-PASS clear death year saves blank, not alive or a guessed value
-PASS both year inputs remain visible on mobile viewport
-PASS no browser page errors
-
-cb46-browser-v451-recovery.log
-PASS initial dialog suggests reusable folder
-PASS copy button present and explicit keep-open warning
-PASS failed retry leaves memory intact
-PASS cancel preserves original and pending work
-PASS protected folder refusal shows plain-language retry
-PASS folder picker uses read/write and Documents starting location
-PASS original folder rejected without writes
-PASS original subfolder rejected without writes
-PASS permission denial does not discard work
-PASS failed copy retains memory and prevents continue
-PASS readback mismatch prevents continue
-PASS successful direct recovery enables continue
-PASS unsaved character text preserved
-PASS pending writes included in output
-PASS prior attempts left untouched and separate dated folder created
-PASS repeated recovery creates separate copy
-PASS earlier recovery still has original recovered bytes
-PASS reopen verification failure retains original RAM
-PASS fallback ZIP contains pending and unsaved work
-PASS ZIP is stored without compression
-PASS ZIP request does not claim saved or switch location
-PASS continue connects recovered folder
-PASS recovered profile reopens with unsaved edits
-PASS same backup parent works after switching libraries
-PASS partial snapshot clearly labelled
-PASS second incident new edits saved in separate copy
-PASS partial recovery can be deliberately reopened
-PASS no browser page errors
-
-cb46-browser-v452-timeline.log
-PASS loaded application reports v4.6 Full Test 1
-PASS standard opens by default, list preserved
-PASS opening timeline is read-only, legacy and custom data intact
-PASS graph optional, standard hidden
-PASS graph shows all events including unknown dates
-PASS chronological graph uses actual elapsed years
-PASS sequential graph mode
-PASS graph export valid standalone SVG, includes all records
-PASS legacy dialog fields untouched, precision optional
-PASS hourly opens shared timeline with character lanes collapsed
-PASS hourly has 00:00 through 24:00 and exact point time
-PASS overlapping events get separate lanes
-PASS unspecified time remains available but unplaced
-PASS unscheduled quick list remains collapsed and available
-PASS unplaced event can be edited without scrolling the entire day
-PASS opt-in character lanes show linked event without new records
-PASS collapse returns to shared timeline
-PASS interval changes grid
-PASS zoom changes visual dimensions
-PASS overnight continues next day with exact end
-PASS calendar date navigation isolates date events
-PASS calendar next day
-PASS character filter uses existing links
-PASS hourly full screen fills real viewport
-PASS hourly full screen retains settings and lanes
-PASS hourly canvas viewport grows
-PASS Escape exits actual full screen
-PASS graph full screen fills real viewport
-PASS graph button exits full screen
-PASS event dialog works while expanded
-PASS full screen can exit after event dialog
-PASS hourly export includes overnight, unplaced, shared view
-PASS add from hourly prefills selected story day
-PASS invalid duration rejected without write
-PASS new event saved with exact timing, linked character and color
-PASS reopen loads precision
-PASS editing event updates same record
-PASS undo restores timing through verified existing path
-PASS standard list shows new timed event and original freeform date
-PASS editing legacy event preserves arbitrary fields and does not invent precision
-PASS Character Creator event dialog unchanged, precision hidden and disabled
-PASS Creator add retains linked character and standard fields
-PASS re-enter Timeline resets to standard
-PASS calendar-year mismatch requires deliberate correction
-PASS explicit date supplies blank year
-PASS mobile viewport retains optional hourly navigation and scroll grid
-PASS no data writes from view switching or export
-PASS 500 event graph render-only stress fixture
-500 graph events render ms: 65
-PASS failed tracked timeline write keeps dialog and leaves verified file unchanged
-PASS failed timeline write is retained in existing recovery pending bytes
-PASS retry verifies save and clears pending data
-PASS no browser page errors
-
-cb46-browser-v455-workflow.log
-PASS standard reader remains default
-PASS legacy addition loads without migration
-PASS combined mentions include legacy addition
-PASS mention click jumps into added section and highlights exact text
-PASS original mention still highlights correct original paragraph
-PASS floating editor loads only the addition
-PASS editing updates existing addition and mention count
-PASS Undo edit restores prior text and counts
-PASS removal updates DOM and mention counts
-PASS undo removal survives reopening
-PASS undo removal restores legacy record at original boundary
-PASS clear and undo grouped at toolbar end
-PASS original protection wording appears
-PASS custom insertion opens actual reader with floating panel
-PASS draft saved before navigation
-PASS search locates original passage
-PASS preview shows chosen location without changing data
-PASS Cancel returns to desk with draft and selection intact
-PASS Confirm returns to desk and retains draft
-PASS custom insertion saved at selected boundary
-PASS combined index counts new additions
-PASS failed in-reader edit retains proposed text in recovery
-PASS failed edit leaves verified data unchanged
-PASS edit retry updates only target
-PASS failed custom insertion retains panel and pending addition
-PASS retry commits once and returns to Writing Desk
-PASS all manuscript downloads are in same dialog
-PASS original download is byte-identical
-PASS extended download shows approved formatting note and requires additions
-PASS extended download includes all confirmed additions in order
-PASS custom export may exclude additions
-PASS source bytes remain unchanged after all edits
-PASS no page errors
-
-cb46-browser-v458-transfer.log
-PASS new version and bookshelf import control
-PASS actual previous QA writer ZIP recognized
-PASS cancel writes nothing
-PASS restore dialog offers import instead
-PASS failed import rolls back existing shared indexes byte-for-byte
-PASS failed novel readback never exposes a corrupt bookshelf entry
-PASS book added to Claire not another writer
-PASS all pre-existing novel, writer, map bytes unchanged
-PASS existing series preserved and imported series independent
-PASS existing map record retained, copied maps get new identities
-PASS all novel payload files copied byte-for-byte including original manuscript
-PASS import is registered in existing recovery RAM
-PASS imported novel opens with all profiles and timeline
-PASS export novel control present
-PASS imported manuscript and additions load
-PASS export downloads valid ZIP with one book, no unrelated novel
-PASS export includes original manuscript, revisions, notes, map data
-PASS export compatible backup marker
-PASS duplicate title or ID rejected without replacing book
-PASS failed shared-index write is reported and rolled back
-PASS unrelated file unaffected and no pending writes leaked
-PASS safe retry imports in different writer without overwrite
-PASS Claire stays intact after other import
-PASS path collisions and Windows names rejected
-PASS multi-book writer ZIP offers each book separately
-PASS only selected book imported
-PASS map image and map revision copied with remapped paths and unchanged image bytes
-PASS corrupted ZIP payload rejected by checksum
-PASS existing whole-writer restore still creates a separate writer
-PASS no browser page errors

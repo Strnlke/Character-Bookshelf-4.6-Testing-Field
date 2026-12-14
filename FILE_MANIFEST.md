@@ -1,6 +1,6 @@
-# Character Bookshelf 4.6 Full Test 1 — Complete File Manifest
+# Character Bookshelf 4.6 Full Test 2 — Complete File Manifest
 
-Total files (including manifest): 150
+Total files (including manifest): 151
 
 Manifest self-hash excluded.
 
@@ -29,17 +29,18 @@ Manifest self-hash excluded.
 | `Character_Bookshelf_Project_Knowledge_v4.5.9.md` | 97169 | `26f3d845d425c81264ec3504584a299ea7d5e7fbfe71b1142a82062b5506aa43` |
 | `Character_Bookshelf_Project_Knowledge_v4.5.md` | 62627 | `f1227b5497380c5bcb66921cd5a39b8ca3402e8fc549180b024e0b40ed4da8f9` |
 | `Character_Bookshelf_Project_Knowledge_v4.6_Full_Test_1.md` | 105063 | `e779c62dbcbd33ffac1aad43b0620cec0bead5ad0d0c485a27a69a1e0444546d` |
-| `QA_REPORT.md` | 5514 | `e914d7c8aacf0f10d1d7a0589c92a104a1e85fc510637835baf802035242ba45` |
-| `QA_REPORT.pdf` | 35373 | `b43f506f76b1cda567972239e586dbae1b9b0ef1845ddd6d3f5af7bbc5f724b7` |
-| `README.md` | 51343 | `dbdb1ff4097cf0f55214bc30316c29b83d53187e7cfa27933655ddda537c5d1a` |
-| `RELEASE_HISTORY.md` | 60718 | `6c32570ad1411b62016bd114b07cccfc26cc97f4091d334f7562aa565129d483` |
+| `Character_Bookshelf_Project_Knowledge_v4.6_Full_Test_2.md` | 110551 | `8b3b1ba5159da475b5dfd10eba9d480a86ef4b82d375ec1ff15d689d2a7ac938` |
+| `QA_REPORT.md` | 11039 | `271dee52b3c91de2ffef06679def3d0768c78fa4aa60892ad8406c5256a97937` |
+| `QA_REPORT.pdf` | 4966 | `0084e9539252b434c98d5ede96b1a8548e6232bb64b5afb02507f4539a535301` |
+| `README.md` | 56813 | `a27cfc46c6e5a9d3d1f15d7e24b984baa245ff2bd45d506a1ccbb3176c93f031` |
+| `RELEASE_HISTORY.md` | 66188 | `dc1d893167985cedb11d516e58dba38885ba0650ebcf1b583c89d7317ca86c3f` |
 | `THIRD_PARTY_LICENSES.md` | 1272 | `a73c12e27ee4e512525d5c4fc46747a3d9a1e8f4d58ad618a8ed64cf7bf85822` |
-| `app.js` | 397219 | `0e3c38cffa212a692c99321814b00c6e0eec4b9e5a478d276b88bfabbe9b4c75` |
+| `app.js` | 397768 | `376472600a2779f94aa859007301d64357de06706a00dc7731916dfc2d65c2b1` |
 | `bookshelf-v423.css` | 3432 | `078251c2ff6ef8186f95a35b72bac99282114ebc8043137ac36b006f6c83825b` |
 | `bookshelf-v424.css` | 2735 | `23c809bf825cd12c3e73675eaca74d9468a9c0e487e5e9827a3ae61121d7afe5` |
 | `favicon.svg` | 202 | `6e78a86c9352c38bcd682ed77df113da8e0aa9a420467017a588822e472969d0` |
 | `features-v412.js` | 28706 | `fb236bf6b8747f5e42dabb93d6b1204f2bae725570b9968e67a3c1662e7374fd` |
-| `index.html` | 64927 | `4a51862d9f81936a32d6cb6cd98f0903d131f484ef5cec5bbe1730d9b9b4ec76` |
+| `index.html` | 65153 | `f3018088c4ac1482a0a27be8a1afb4f8537641fa5042bf606324655916ff6e1c` |
 | `manuscript-v41.js` | 7648 | `94f3fbd46e87ff232b6ae2a648bbd021cfe0e960e4fac9ef11405be221c0952d` |
 | `manuscript-v453.css` | 6351 | `2ee74af1d92f52bee12ec77221b1ed07956c8a450060210a4a080df5f1efdfa4` |
 | `manuscript-v453.js` | 54184 | `9ae46f21193854edf7d7afecfc02779486f11237afd153c3b604c5aa9f9e6082` |
@@ -47,15 +48,15 @@ Manifest self-hash excluded.
 | `maps-host-v420.js` | 3450 | `2e1923fe2142dc3e19b9af24572a1af89898a84ccb9883da3be5a6e6fcf57b0f` |
 | `mobile-v413.css` | 9965 | `15dff71b928a767700453645a8a3ac266c37626982fc8bbbca782e49a7f410e8` |
 | `mobile-v413.js` | 2397 | `8ebe665a34eaf526231d660141282332c2b50b4c4c5bb848ce2e560100bb55fc` |
-| `multiwindow-v46.css` | 2311 | `e4679ac74d6bc7504f3c07971afae4624c86eef3f6ed1350d22766b18998e3db` |
-| `multiwindow-v46.js` | 34820 | `e9a80b55588f49d8580193e06de4488c4dce70f3f53d959fd606342d64520d44` |
+| `multiwindow-v46.css` | 3433 | `16cfadde6e4b62204d280fc6a526fff0ee891441d1cea9565856c0a5f696d362` |
+| `multiwindow-v46.js` | 39783 | `f8ad71205382157db09741cf3e207181f7487d91bbf98ed8979b1fd65a99fbdd` |
 | `novel-transfer-v458.js` | 26507 | `8996bb7c4569a865cf54b60cf33a75d52584338a5036ebb51bffc009b17e392c` |
 | `pdf-v456.js` | 7561 | `09856006ae109033df2373a8f8dab1ae129739350f493baba10cde8594e8929d` |
 | `series-v41.js` | 21108 | `4ac80820bfc6eaa61478fe1b6fc7987d59d6ba59ec8e476129fa4b06d1178547` |
 | `styles.css` | 60724 | `d43e44ddf28ea26356111efdb354353d4ce238d0bf27b290effbc3e2e8626b45` |
-| `tests/QA_BROWSER_RESULTS.txt` | 9834 | `5cbc800cf924bc4beb902fb06e1f22709701c3515a4915790001f0f1d9bdc0ec` |
-| `tests/QA_NODE_RESULTS.txt` | 12494 | `a42d8873ee40fff33d0f22643b7e9d9c9647d829a1cda5a334924923996ccbf9` |
-| `tests/QA_V46_NATIVE_LIMITATION.txt` | 4486 | `1af439c94f2966782461f8eca78b018fda9ea6a226e037cf012eb0b2ff65cb92` |
+| `tests/QA_BROWSER_RESULTS.txt` | 1785 | `6a452017b476e2dc9b0e19029613e43775eafa9d8765af0e9ab321668c0d086d` |
+| `tests/QA_NODE_RESULTS.txt` | 12496 | `fec027ffa63884487c00647ac5b171c46209d54d02ef5083a2c23537cc9ae42b` |
+| `tests/QA_V46_NATIVE_LIMITATION.txt` | 4431 | `6bb5674e96068b883fa81cd31c82fa5119778031e8fcc0d5774f6266b2bc66b7` |
 | `tests/browser-v43.py` | 10449 | `f8b92c2f50ddf36494aae2b5ac7764b818cffdb9e95a57a51427bd0d224b951e` |
 | `tests/browser-v432.py` | 14167 | `9852a80ec07018f6c15d6fb2a197d1d5e895199556ab51bbb561d8791d460396` |
 | `tests/browser-v44-maps.py` | 15083 | `a05ee5ddfe0abee66143b0bdeb763fa6976911642ee926ff7ebc00b0552dc427` |
@@ -71,7 +72,7 @@ Manifest self-hash excluded.
 | `tests/browser-v457-tree-png.py` | 7739 | `be35923609689a7a3dbd0af4533efaaaf4835b4ae9e6a74c4ef4c26669b3a52c` |
 | `tests/browser-v458-transfer.py` | 16441 | `247c42d6eeed18f7bd6c06a9f7515f194a50fc85bafca1c5d5d1ab6a556fd3d0` |
 | `tests/browser-v459-json.py` | 10834 | `55f604d899b86039aedc646eb1dea47a726f707a0757dbc17dbe989e2e6ff6d2` |
-| `tests/browser-v46-mocked.py` | 14922 | `3e7393c69e418894192337225c394f8be57524c7cdd9a75222e738a0a0ccbc16` |
+| `tests/browser-v46-mocked.py` | 18033 | `36616e6b78a3af96b4a429744c6e7f03644a35b81f60cd98c93d63da89d473f2` |
 | `tests/browser-v46-multiwindow.py` | 11125 | `efec8eccb885b6deb33f59f8ea2654b243ecc237216de8f97d55fdb7ccb71756` |
 | `tests/cancel-import-v428.test.mjs` | 754 | `831a2cd613a3e596737bad9ce3dee69af9ff90a0ec11630b96551e43c0a229e9` |
 | `tests/cover-title-v425.test.mjs` | 922 | `a8bedbde1e8efbd32dca5b6c53267bd070c6a30202354d3695ac010b97cd6281` |
@@ -84,8 +85,8 @@ Manifest self-hash excluded.
 | `tests/map-startup-v422.test.mjs` | 1116 | `f166a10e81cad8839a83fafa43a17ac9790165803912298b5875267fe5b351a8` |
 | `tests/maps-core-v421.test.mjs` | 2880 | `a7dea0bd84a37590e1f7b3ea80573f6922812b51c757563a9ad966f0b9b87687` |
 | `tests/tree-v44.test.mjs` | 3264 | `c553392e0ab66cdd1cdd2e91f9e10ed220e382cb96cc1dcab28a9fbb20817908` |
-| `tests/visual-v425.test.mjs` | 2054 | `ad10050973ef0a2b01beca5ed34e7edfde3a9fdead0ff094b339072974007023` |
-| `tests/writer-discovery-v426.test.mjs` | 2043 | `d3541c2bd5daeba9064afde79072db294a4f1e4eb6bb55e4ed4a494bf0e84172` |
+| `tests/visual-v425.test.mjs` | 2054 | `9e9a73eb9575d96b7878a7c5f2007e676c66af873d65fb1105fa1a631b12b013` |
+| `tests/writer-discovery-v426.test.mjs` | 2043 | `3d008b18daad78b962de117384ff2645f92a4f8a3ec3a84c3b894ca2a2b189d8` |
 | `timeline-v452.css` | 5310 | `2ec222fb5079c00de7f0f9e37df2cf8200f6d528bfd6b9ebeae9339d8c5f1859` |
 | `tree-v44.css` | 3952 | `18d0ee98c10d3b2f24426e032791165dffd96843e644c6c214b56f2649cee1d2` |
 | `tree-v44.js` | 9764 | `f0d47f8ea3616696c18f6272d3b874da6169b56ea606b9e8b7c32451645a76ca` |
@@ -144,7 +145,7 @@ Manifest self-hash excluded.
 | `tutorial-assets/world-maps-v431-qa.png` | 90852 | `01419e05d6246ef9353245b27097a8ee2e93410be37e0800b72fc7e4f62328c5` |
 | `tutorial-assets/world-maps-v431-tools-qa.png` | 97076 | `a0f5248f42f404c7ed7d49e433ec599d00be74438c3517d0f5f2ec1e001086c3` |
 | `tutorial-assets/world-maps-v432-drag-qa.png` | 85419 | `9244e5e373dc83f0f283c84a5219528ef5e9e63c1f5ff27d9e6e3e64c021ab9c` |
-| `tutorial.html` | 50991 | `a4588cb8182f876113f24936e22758567ea5a86343f0b1731f3883c7046aa7d1` |
+| `tutorial.html` | 51312 | `38b63b142dfeb5ab3025b1e5551be7079ac6ad6e95a4a7f6e9032fa83117aed9` |
 | `ui-v414.css` | 2304 | `ec4ea230ae49a80e20fe0af60667924c1ec3f1ae8e6c9c992f283c9a309b0b2b` |
 | `ui-v414.js` | 2172 | `ba6b086be6dcec2910b61c20762b7754d288493058406e8d4244d7c38583c30b` |
 | `world-maps-core.mjs` | 4659 | `58c573d97064dba809e03d1f6944e5feab7afeaf06e6df6f80d0ad5b5fe6c313` |

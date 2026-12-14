@@ -62,9 +62,10 @@ function toast(message, isError = false) {
   t.classList.remove('hidden');
   toastTimer = setTimeout(() => t.classList.add('hidden'), 6000);
 }
-const APP_VERSION = '4.5.10';
+const APP_VERSION = '4.6 Full Test 1';
 // Summaries verified against the release archives and their README files.
 const RELEASE_HISTORY = [
+  ['4.6 Full Test 1','Multi-window integration — experimental',['Independent linked workspaces and concurrent character profiles','Exclusive full editing for other library changes; separate browser draft journals','No saved library schema migration; QA use only']],
   ['4.5.10','Timeline full-screen & export defaults',['Restore actual full-screen expansion in Hourly and Graph views','Manuscript Page breaks (Word / PDF) unchecked by default']],
   ['4.5.9','Direct novel JSON transfer',['Import JSON or ZIP directly into the existing bookshelf','Export a complete novel as JSON or ZIP; keep existing duplicate and verification safeguards']],
   ['4.5.8','Novel Import & Export',['Transfer individual novels into an existing writer bookshelf','Review and verify ZIP contents; preserve existing novels and copy associated maps independently']],
@@ -477,6 +478,7 @@ async function retryRecoveryOriginal(){
   }finally{recoveryControls(false);}
 }
 async function openRecoveredLibrary() {
+  if(window.CB46?.hasConnection()&&CB46.mode()!=='full'){toast('Open a recovered library in a fresh Full editing session.',true);return;}
   if(typeof ms455Unconfirmed==='function'&&ms455Unconfirmed()){toast('Finish or cancel the open manuscript editor before switching libraries. You can close this recovery window and keep your writing.',true);return;}
   const root=memoryRecovery.lastRecoveryHandle;if(!root||recoveryBusy)return;
   recoveryControls(true);
@@ -1073,6 +1075,8 @@ function validateManifest(manifest) {
   }
 }
 async function selectFolder() {
+  if(!window.CB46){toast('Multi-window safeguards did not load. Reload the QA application before connecting a folder.',true);return;}
+  if(window.CB46?.hasConnection()){toast('Close this workspace and open a fresh window to change libraries or editing mode.',true);return;}
   if(writerFolderBusy){toast('Finish importing the writer before changing libraries.',true);return;}
   $('folderError').classList.add('hidden');
   if (!window.isSecureContext || typeof window.showDirectoryPicker !== 'function') {
@@ -1092,11 +1096,16 @@ async function selectFolder() {
         toast('Folder write permission was not granted.', true); return;
       }
     }
-    const { root, manifest, existing } = await resolveLibraryLocation(selected);
-    const routeToRestore = savedNavigation();
+    const requestedMode=window.CB46?.requestedMode()||'full';
+    const { root, manifest, existing } = window.CB46 ? await CB46.resolveSelected(selected,requestedMode) : await resolveLibraryLocation(selected);
+    const fallback=window.CB46?.selectedFallback();
+    if(fallback?.route?.libraryCreatedAt&&manifest.createdAt!==fallback.route.libraryCreatedAt)throw Error('Select the same library as the originating workspace.');
+    if(fallback?.root&&typeof root.isSameEntry==='function'&&!await root.isSameEntry(fallback.root))throw Error('Select the exact same QA library as the originating window.');
+    const routeToRestore = fallback?.route||savedNavigation();
+    const connected=window.CB46?await CB46.connect(root,manifest,requestedMode):root;
     clearRootState();
-    state.root = root;
-    state.selectedLocation = selected;
+    state.root = connected;
+    state.selectedLocation = window.CB46&&requestedMode!=='full'?CB46.readonly(selected):selected;
     state.manifest = manifest;
     beginVolatileRecovery();
     $('folderName').textContent = root.name + (selected === root ? ' (existing library)' : ' (inside ' + selected.name + ')');
@@ -1107,8 +1116,10 @@ async function selectFolder() {
     setStage('writer');
     void scanForWriterFolders();
     toast(existing ? 'Existing library opened: ' + root.name + '.' : 'Created the Character Bookshelf folder.');
-    if (routeToRestore) await restoreNavigation(routeToRestore);
+    if (routeToRestore) {if(fallback&&window.CB46)await CB46.restorePinned(routeToRestore);else await restoreNavigation(routeToRestore);}
+    window.CB46?.connected();
   } catch (error) {
+    window.CB46?.onSelectError();
     if (error.name === 'AbortError') return;
     $('folderError').textContent = 'Cannot open folder: ' + error.message;
     $('folderError').classList.remove('hidden');

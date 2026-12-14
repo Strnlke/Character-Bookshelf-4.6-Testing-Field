@@ -18,7 +18,7 @@ try:
   def save():p.click('#timelineEventForm [type=submit]');p.wait_for_selector('#timelineEventDialog',state='hidden')
   def open_event(id):p.locator(f'#timelineVisual [data-event-id="{id}"]').first.click();p.wait_for_selector('#timelineEventDialog[open]')
   def file_event(id):return evaluate('async id=>(await qaRead()).events.find(e=>e.id===id)',id)
-  check('loaded application reports v4.5.10',evaluate('APP_VERSION')=='4.5.10')
+  check('loaded application reports v4.6 Full Test 1',evaluate('APP_VERSION')=='4.6 Full Test 1')
   check('standard opens by default, list preserved',p.locator('#timelineEntries').is_visible() and p.locator('#timelineVisual').is_hidden() and p.locator('.timelineCard').count()==7)
   check('opening timeline is read-only, legacy and custom data intact',evaluate('async()=>JSON.stringify((await qaRead()).events)===JSON.stringify(qaOriginal)'))
   p.screenshot(path='/tmp/cb454-regression-timeline-v452-standard-qa.png')

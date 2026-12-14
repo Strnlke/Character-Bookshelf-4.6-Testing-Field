@@ -2,391 +2,391 @@ TAP version 13
 # Subtest: saved map Cancel has no dependency on form validation
 ok 1 - saved map Cancel has no dependency on form validation
   ---
-  duration_ms: 1.359286
+  duration_ms: 1.426552
   type: 'test'
   ...
 # Subtest: compact title condition is based on cover width, not universal
 ok 2 - compact title condition is based on cover width, not universal
   ---
-  duration_ms: 1.175017
+  duration_ms: 1.448324
   type: 'test'
   ...
 # Subtest: uploaded artwork and spine titles remain intact
 ok 3 - uploaded artwork and spine titles remain intact
   ---
-  duration_ms: 0.25758
+  duration_ms: 0.213821
   type: 'test'
   ...
 # Subtest: 120 contours across five roughness levels are bounded, connected and varied
 ok 4 - 120 contours across five roughness levels are bounded, connected and varied
   ---
-  duration_ms: 3160.934778
+  duration_ms: 1883.928183
   type: 'test'
   ...
 # Subtest: clusters retain the requested count, separate islands and unequal island sizes
 ok 5 - clusters retain the requested count, separate islands and unequal island sizes
   ---
-  duration_ms: 1799.622363
+  duration_ms: 822.965217
   type: 'test'
   ...
 # Subtest: stored pre-update landmass coordinates survive validate and independent copy without regeneration
 ok 6 - stored pre-update landmass coordinates survive validate and independent copy without regeneration
   ---
-  duration_ms: 93.782491
+  duration_ms: 43.999557
   type: 'test'
   ...
 # Subtest: coastlines vary by seed; repeat seed deterministic
 ok 7 - coastlines vary by seed; repeat seed deterministic
   ---
-  duration_ms: 347.235314
+  duration_ms: 235.474206
   type: 'test'
   ...
 # Subtest: roughness and island counts alter geometry
 ok 8 - roughness and island counts alter geometry
   ---
-  duration_ms: 390.779113
+  duration_ms: 271.125268
   type: 'test'
   ...
 # Subtest: legacy shapes valid; newly generated landmass schema 2
 ok 9 - legacy shapes valid; newly generated landmass schema 2
   ---
-  duration_ms: 127.408776
+  duration_ms: 53.594434
   type: 'test'
   ...
 # Subtest: closed geometry normalizes points and rejects degenerate boundary
 ok 10 - closed geometry normalizes points and rejects degenerate boundary
   ---
-  duration_ms: 0.565045
+  duration_ms: 0.641033
   type: 'test'
   ...
 # Subtest: smooth paths close or stay open as requested
 ok 11 - smooth paths close or stay open as requested
   ---
-  duration_ms: 0.584584
+  duration_ms: 0.674382
   type: 'test'
   ...
 # Subtest: route length and endpoint snapping
 ok 12 - route length and endpoint snapping
   ---
-  duration_ms: 0.303168
+  duration_ms: 0.345438
   type: 'test'
   ...
 # Subtest: expanded objects reject schema 1 and invalid coordinates
 ok 13 - expanded objects reject schema 1 and invalid coordinates
   ---
-  duration_ms: 0.723615
+  duration_ms: 0.762505
   type: 'test'
   ...
 # Subtest: unknown building and missing custom boundary rejected
 ok 14 - unknown building and missing custom boundary rejected
   ---
-  duration_ms: 0.557203
+  duration_ms: 0.39967
   type: 'test'
   ...
 # Subtest: copy/recovery preserve independent geometry and calibration
 ok 15 - copy/recovery preserve independent geometry and calibration
   ---
-  duration_ms: 1.258152
+  duration_ms: 0.93241
   type: 'test'
   ...
 # Subtest: combine promotes legacy target without modifying source
 ok 16 - combine promotes legacy target without modifying source
   ---
-  duration_ms: 0.729052
+  duration_ms: 0.826632
   type: 'test'
   ...
 # Subtest: duplicate road offsets points, building resize independent
 ok 17 - duplicate road offsets points, building resize independent
   ---
-  duration_ms: 0.340174
+  duration_ms: 0.466781
   type: 'test'
   ...
 # Subtest: rotate road preserves length
 ok 18 - rotate road preserves length
   ---
-  duration_ms: 0.194234
+  duration_ms: 0.208232
   type: 'test'
   ...
 # Subtest: schema2 JSON discovery and independent import
 ok 19 - schema2 JSON discovery and independent import
   ---
-  duration_ms: 0.922635
+  duration_ms: 1.017127
   type: 'test'
   ...
 # Subtest: invalid calibration rejected
 ok 20 - invalid calibration rejected
   ---
-  duration_ms: 0.307114
+  duration_ms: 0.177627
   type: 'test'
   ...
 # Subtest: building templates valid; geometry cap enforced
 ok 21 - building templates valid; geometry cap enforced
   ---
-  duration_ms: 1.445356
+  duration_ms: 0.797979
   type: 'test'
   ...
 # Subtest: discovers original map JSON in a separate writer folder without writing
 ok 22 - discovers original map JSON in a separate writer folder without writing
   ---
-  duration_ms: 24.666958
+  duration_ms: 4.966668
   type: 'test'
   ...
 # Subtest: standalone JSON import keeps image unlinked without its source folder
 ok 23 - standalone JSON import keeps image unlinked without its source folder
   ---
-  duration_ms: 2.764111
+  duration_ms: 0.65931
   type: 'test'
   ...
 # Subtest: invalid file, fake image hash and unsafe image paths are rejected
 ok 24 - invalid file, fake image hash and unsafe image paths are rejected
   ---
-  duration_ms: 5.558888
+  duration_ms: 3.551073
   type: 'test'
   ...
 # Subtest: UI exposes separately labeled saved-map import and source-folder/JSON selection
 ok 25 - UI exposes separately labeled saved-map import and source-folder/JSON selection
   ---
-  duration_ms: 0.817516
+  duration_ms: 0.717888
   type: 'test'
   ...
 # Subtest: real SHA-256 rejects tampered original images before import
 ok 26 - real SHA-256 rejects tampered original images before import
   ---
-  duration_ms: 13.525337
+  duration_ms: 9.607596
   type: 'test'
   ...
 # Subtest: all release JavaScript files parse, and module entry point imports
 ok 27 - all release JavaScript files parse, and module entry point imports
   ---
-  duration_ms: 743.363148
+  duration_ms: 516.085061
   type: 'test'
   ...
 # Subtest: stamp enlarge then shrink retains position and original size
 ok 28 - stamp enlarge then shrink retains position and original size
   ---
-  duration_ms: 1.042487
+  duration_ms: 0.774063
   type: 'test'
   ...
 # Subtest: shape and text resize reversibly without shifting center
 ok 29 - shape and text resize reversibly without shifting center
   ---
-  duration_ms: 0.364401
+  duration_ms: 0.367241
   type: 'test'
   ...
 # Subtest: duplicate retains properties, creates new independent ID and shifts only position
 ok 30 - duplicate retains properties, creates new independent ID and shifts only position
   ---
-  duration_ms: 0.31767
+  duration_ms: 0.221282
   type: 'test'
   ...
 # Subtest: duplicated pencil stroke shifts its path and does not mutate original
 ok 31 - duplicated pencil stroke shifts its path and does not mutate original
   ---
-  duration_ms: 0.47631
+  duration_ms: 0.334983
   type: 'test'
   ...
 # Subtest: full-page toolbar exposes Fit, uses navigate by default and has no Select/Pan buttons
 ok 32 - full-page toolbar exposes Fit, uses navigate by default and has no Select/Pan buttons
   ---
-  duration_ms: 0.566467
+  duration_ms: 0.363726
   type: 'test'
   ...
 # Subtest: user facing RAM recovery is displayed in decimal MB
 ok 33 - user facing RAM recovery is displayed in decimal MB
   ---
-  duration_ms: 2.087157
+  duration_ms: 1.63818
   type: 'test'
   ...
 # Subtest: bookshelf introduces optional mode toggle and preserves series grouping
 ok 34 - bookshelf introduces optional mode toggle and preserves series grouping
   ---
-  duration_ms: 2.709118
+  duration_ms: 3.690271
   type: 'test'
   ...
 # Subtest: World Maps entry point parses AS AN ES MODULE (regression v4.2.1)
 ok 35 - World Maps entry point parses AS AN ES MODULE (regression v4.2.1)
   ---
-  duration_ms: 59.085933
+  duration_ms: 56.017823
   type: 'test'
   ...
 # Subtest: World Maps is loaded with map core in app HTML
 ok 36 - World Maps is loaded with map core in app HTML
   ---
-  duration_ms: 1.723216
+  duration_ms: 0.525389
   type: 'test'
   ...
 # Subtest: Existing map index schema remains unchanged
 ok 37 - Existing map index schema remains unchanged
   ---
-  duration_ms: 0.280745
+  duration_ms: 0.156786
   type: 'test'
   ...
 # Subtest: blank map retains valid independent canvas geometry
 ok 38 - blank map retains valid independent canvas geometry
   ---
-  duration_ms: 12.514877
+  duration_ms: 10.323496
   type: 'test'
   ...
 # Subtest: cluster stamps count as one saved object
 ok 39 - cluster stamps count as one saved object
   ---
-  duration_ms: 0.35725
+  duration_ms: 0.283526
   type: 'test'
   ...
 # Subtest: independent copy does not share annotations
 ok 40 - independent copy does not share annotations
   ---
-  duration_ms: 0.811817
+  duration_ms: 0.752319
   type: 'test'
   ...
 # Subtest: compatible map copies can be combined
 ok 41 - compatible map copies can be combined
   ---
-  duration_ms: 0.612516
+  duration_ms: 2.099042
   type: 'test'
   ...
 # Subtest: duplicates are skipped in repeated imports
 ok 42 - duplicates are skipped in repeated imports
   ---
-  duration_ms: 1.099693
+  duration_ms: 1.342366
   type: 'test'
   ...
 # Subtest: selected-only annotation import respects IDs
 ok 43 - selected-only annotation import respects IDs
   ---
-  duration_ms: 0.42304
+  duration_ms: 0.956006
   type: 'test'
   ...
 # Subtest: incompatible maps refuse merges
 ok 44 - incompatible maps refuse merges
   ---
-  duration_ms: 1.09162
+  duration_ms: 1.108885
   type: 'test'
   ...
 # Subtest: recovery drops source bytes but retains name/fingerprint/objects
 ok 45 - recovery drops source bytes but retains name/fingerprint/objects
   ---
-  duration_ms: 0.526887
+  duration_ms: 0.537217
   type: 'test'
   ...
 # Subtest: no writing-library schema changes
 ok 46 - no writing-library schema changes
   ---
-  duration_ms: 0.68801
+  duration_ms: 0.680552
   type: 'test'
   ...
 # Subtest: explicit shared parentage only; direction normalized and originals unchanged
 ok 47 - explicit shared parentage only; direction normalized and originals unchanged
   ---
-  duration_ms: 25.24059
+  duration_ms: 26.519961
   type: 'test'
   ...
 # Subtest: shared linking only adds missing parents and rejects conflicting types
 ok 48 - shared linking only adds missing parents and rejects conflicting types
   ---
-  duration_ms: 6.194718
+  duration_ms: 1.409867
   type: 'test'
   ...
 # Subtest: collapsed group hides internal nodes only; external endpoint retains member name
 ok 49 - collapsed group hides internal nodes only; external endpoint retains member name
   ---
-  duration_ms: 2.477577
+  duration_ms: 0.415003
   type: 'test'
   ...
 # Subtest: group validation avoids duplicates and removes stale members from view
 ok 50 - group validation avoids duplicates and removes stale members from view
   ---
-  duration_ms: 0.447977
+  duration_ms: 0.750617
   type: 'test'
   ...
 # Subtest: labels do not overlap other labels or cards on fixture
 ok 51 - labels do not overlap other labels or cards on fixture
   ---
-  duration_ms: 34.715899
+  duration_ms: 7.480833
   type: 'test'
   ...
 # Subtest: synthetic graph projection and routing with 10 characters
 ok 52 - synthetic graph projection and routing with 10 characters
   ---
-  duration_ms: 6.468052
+  duration_ms: 4.732657
   type: 'test'
   ...
 # Subtest: synthetic graph projection and routing with 50 characters
 ok 53 - synthetic graph projection and routing with 50 characters
   ---
-  duration_ms: 69.080498
+  duration_ms: 67.692733
   type: 'test'
   ...
 # Subtest: synthetic graph projection and routing with 100 characters
 ok 54 - synthetic graph projection and routing with 100 characters
   ---
-  duration_ms: 231.784621
+  duration_ms: 102.980275
   type: 'test'
   ...
 # Subtest: synthetic graph projection and routing with 250 characters
 ok 55 - synthetic graph projection and routing with 250 characters
   ---
-  duration_ms: 559.135531
+  duration_ms: 290.922044
   type: 'test'
   ...
 # Subtest: synthetic graph projection and routing with 500 characters
 ok 56 - synthetic graph projection and routing with 500 characters
   ---
-  duration_ms: 19.961538
+  duration_ms: 13.698729
   type: 'test'
   ...
 # Subtest: relationship route detours around unrelated cards
 ok 57 - relationship route detours around unrelated cards
   ---
-  duration_ms: 1.389391
+  duration_ms: 0.96557
   type: 'test'
   ...
 # Subtest: compact-only cover label, original title, spine title and accessible tooltip supported
 ok 58 - compact-only cover label, original title, spine title and accessible tooltip supported
   ---
-  duration_ms: 9.934113
+  duration_ms: 8.023237
   type: 'test'
   ...
 # Subtest: stamp popover only shows for selected stamps and is not inside scrollable toolbar
 ok 59 - stamp popover only shows for selected stamps and is not inside scrollable toolbar
   ---
-  duration_ms: 0.994434
+  duration_ms: 2.009357
   type: 'test'
   ...
 # Subtest: versions match and legacy index schema remains unchanged
 ok 60 - versions match and legacy index schema remains unchanged
   ---
-  duration_ms: 2.835508
+  duration_ms: 5.517586
   type: 'test'
   ...
 # Subtest: writer discovery recognizes legacy book and series metadata without requiring a writer marker
 ok 61 - writer discovery recognizes legacy book and series metadata without requiring a writer marker
   ---
-  duration_ms: 1.921216
+  duration_ms: 1.621996
   type: 'test'
   ...
 # Subtest: user approves registration; existing writer folder is not overwritten or merged
 ok 62 - user approves registration; existing writer folder is not overwritten or merged
   ---
-  duration_ms: 0.941714
+  duration_ms: 0.575203
   type: 'test'
   ...
 # Subtest: external writer folder copy is preflighted, independent, and failure cleaned up
 ok 63 - external writer folder copy is preflighted, independent, and failure cleaned up
   ---
-  duration_ms: 0.475359
+  duration_ms: 0.570847
   type: 'test'
   ...
 # Subtest: UI offers scan, folder choose, drag/drop, and a review dialog
 ok 64 - UI offers scan, folder choose, drag/drop, and a review dialog
   ---
-  duration_ms: 0.456451
+  duration_ms: 0.409215
   type: 'test'
   ...
 # Subtest: version is updated and all existing map source paths remain unchanged
 ok 65 - version is updated and all existing map source paths remain unchanged
   ---
-  duration_ms: 0.525044
+  duration_ms: 0.30609
   type: 'test'
   ...
 1..65
@@ -397,4 +397,4 @@ ok 65 - version is updated and all existing map source paths remain unchanged
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 5205.00594
+# duration_ms 2907.657091
